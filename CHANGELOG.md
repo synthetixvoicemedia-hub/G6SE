@@ -1,5 +1,17 @@
 # Changelog
 
+## Beta 0.2.3 (2026-12-05)
+
+- "Surprise me" button: opens a random outfit that is tested on PS5.
+- Removed the 33 generic game-set outfits. Ready-made outfits are now mission looks, costumes and custom or modded builds only.
+- New custom outfit for Lucia: Night Shift (hospital gown + night vision).
+- Discord links in the header and footer.
+
+## Beta 0.2.2 (2026-12-05)
+
+- Fixed the look on older Safari and other older browsers (cards, borders and colours were missing).
+- Compressed save zips now open in browsers without built-in unzip support.
+
 ## Beta 0.2.1 (2026-12-05)
 
 - Proof tags on every piece and ready-made outfit: Tested on PS5, In player wardrobe, Guess, Not tested.

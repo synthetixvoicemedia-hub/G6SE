@@ -13,13 +13,13 @@
    PICTURE: the Leonida sunset banner up top; below it the live rack and outfit sheet
    COLOUR and TYPE: neutral grey grounds, white cards, sunset magenta accent, violet support; Inter throughout
    LAYOUT: banner, frosted sticky toolbar, rack | outfit sheet over 900px, sticky outfit bar on phones */
-:root{color-scheme:light dark;--bg:light-dark(#f4f3f7,#0c0911);--card:light-dark(#ffffff,#17131d);--fill:light-dark(#efedf3,#221c2a);--ink:light-dark(#17121c,#f5f0f8);--mute:light-dark(#6b6474,#a59cb0);--line:light-dark(#e6e2ec,#2b2434);--acc:light-dark(#d1127f,#ff5db9);--onacc:light-dark(#ffffff,#22061a);--tint:light-dark(#fce8f3,#3a1530);--vio:light-dark(#6d3fd6,#b79cff);--warn:light-dark(#8f4a00,#ffb872);--bad:light-dark(#c0241c,#ff8a80);--shc:light-dark(rgba(30,10,40,.07),transparent);--sh:0 1px 2px var(--shc),0 10px 28px var(--shc)}
+:root{color-scheme:light dark;--bg:#f4f3f7;--card:#ffffff;--fill:#efedf3;--ink:#17121c;--mute:#6b6474;--line:#e6e2ec;--acc:#d1127f;--onacc:#ffffff;--tint:#fce8f3;--vio:#6d3fd6;--warn:#8f4a00;--bad:#c0241c;--shc:rgba(30,10,40,.07);--sh:0 1px 2px var(--shc),0 10px 28px var(--shc);--ld1:transparent;--ld2:#fff1d6;--ld3:#ece5ff;--ld4:#e3f6ec;--ld5:#17703f;--cm1:rgba(209,18,127,0.55);--cm2:rgba(244,243,247,0.78);--cm3:rgba(255,255,255,0.82);--cm4:rgba(255,255,255,0.88)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c0911;--card:#17131d;--fill:#221c2a;--ink:#f5f0f8;--mute:#a59cb0;--line:#2b2434;--acc:#ff5db9;--onacc:#22061a;--tint:#3a1530;--vio:#b79cff;--warn:#ffb872;--bad:#ff8a80;--shc:transparent;--ld1:var(--line);--ld2:#3d2c08;--ld3:#2a2145;--ld4:#123222;--ld5:#7fe0a7;--cm1:rgba(255,93,185,0.55);--cm2:rgba(12,9,17,0.78);--cm3:rgba(23,19,29,0.82);--cm4:rgba(23,19,29,0.88)}}:root[data-theme=dark]{--bg:#0c0911;--card:#17131d;--fill:#221c2a;--ink:#f5f0f8;--mute:#a59cb0;--line:#2b2434;--acc:#ff5db9;--onacc:#22061a;--tint:#3a1530;--vio:#b79cff;--warn:#ffb872;--bad:#ff8a80;--shc:transparent;--ld1:var(--line);--ld2:#3d2c08;--ld3:#2a2145;--ld4:#123222;--ld5:#7fe0a7;--cm1:rgba(255,93,185,0.55);--cm2:rgba(12,9,17,0.78);--cm3:rgba(23,19,29,0.82);--cm4:rgba(23,19,29,0.88)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,-apple-system,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;letter-spacing:-.006em}
 .hero{max-width:1300px;margin:auto;padding:16px max(5vw,16px) 0}
 .hero img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;border-radius:22px;background:#1a0b2e}
-.bar{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);border-bottom:1px solid transparent}
+.bar{position:sticky;top:0;z-index:6;background:var(--cm2);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);border-bottom:1px solid transparent}
 .bar>div{max-width:1300px;margin:auto;padding:12px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
 .brand{display:flex;gap:12px;align-items:center;margin-right:auto}
 .brand img{width:44px;height:44px;border-radius:11px;flex:none}
@@ -32,16 +32,16 @@ h1{font:700 19px/1.15 Inter,sans-serif;margin:0;letter-spacing:-.02em}
 main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;padding:8px max(5vw,16px) 96px;max-width:1300px;margin:auto}
 h2{font:700 22px/1.15 Inter,sans-serif;margin:0 0 12px;letter-spacing:-.025em}
 h3{font:600 12px Inter,sans-serif;color:var(--mute);margin:16px 0 2px}
-.panel{background:var(--card);border-radius:22px;padding:20px;box-shadow:var(--sh);border:1px solid light-dark(transparent,var(--line))}
+.panel{background:var(--card);border-radius:22px;padding:20px;box-shadow:var(--sh);border:1px solid var(--ld1)}
 #ticket{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto}
 #bar{display:none}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}#ticket{position:static;max-height:none}.steps{display:none}.hero img{border-radius:16px}
-  #bar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:7;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(20,5,30,.22);padding:8px 8px 8px 16px;justify-content:space-between;align-items:center;gap:10px;font-weight:600;font-size:15px}
+  #bar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:7;background:var(--cm3);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(20,5,30,.22);padding:8px 8px 8px 16px;justify-content:space-between;align-items:center;gap:10px;font-weight:600;font-size:15px}
   #bar button{background:var(--acc);color:var(--onacc);border:0;border-radius:12px;min-height:44px;padding:8px 16px;font:600 15px Inter,sans-serif}}
 input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--fill);border:1px solid transparent;border-radius:12px;padding:10px 14px;min-height:44px;width:100%}
 select{appearance:none;-webkit-appearance:none;padding-right:36px;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 19px) 50%,calc(100% - 14px) 50%;background-size:5px 5px;background-repeat:no-repeat;text-overflow:ellipsis}
 input::placeholder,textarea::placeholder{color:var(--mute)}
-:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:2px}
+:focus-visible{outline:3px solid var(--cm1);outline-offset:2px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:10px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .chip{border:0;background:var(--fill);color:var(--ink);border-radius:999px;padding:8px 14px;font:500 14px Inter,sans-serif;min-height:40px;cursor:pointer;white-space:nowrap}
@@ -64,7 +64,7 @@ label.tog input:checked{background:var(--acc)}label.tog input:checked::after{lef
 .it b{display:block;font-weight:600;overflow-wrap:anywhere;letter-spacing:-.01em}
 .meta{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-top:2px}
 .tag{font-size:12px;font-weight:500;border-radius:6px;padding:1px 7px;background:var(--fill);color:var(--mute);white-space:nowrap}
-.tag.x{background:light-dark(#fff1d6,#3d2c08);color:var(--warn)}.tag.c{background:light-dark(#ece5ff,#2a2145);color:var(--vio)}
+.tag.x{background:var(--ld2);color:var(--warn)}.tag.c{background:var(--ld3);color:var(--vio)}
 .btn{border:0;border-radius:12px;padding:10px 18px;min-height:44px;font:600 15px Inter,sans-serif;cursor:pointer;background:var(--acc);color:var(--onacc);white-space:nowrap}
 .btn.ghost{background:var(--tint);color:var(--acc)}
 .btn.red{background:none;color:var(--bad)}
@@ -92,7 +92,7 @@ ol{padding-left:20px;margin:6px 0}li{margin:4px 0}code{overflow-wrap:anywhere;ba
 a{color:var(--acc)}
 #status{font-size:14px;color:var(--acc);min-height:20px}
 #kind button{flex:1 1 0;padding:8px 6px;font-size:13px;white-space:normal;line-height:1.2}
-.tag.own{background:light-dark(#e3f6ec,#123222);color:light-dark(#17703f,#7fe0a7)}
+.tag.own{background:var(--ld4);color:var(--ld5)}
 body.simple .adv{display:none!important}body:not(.simple) .simple-only{display:none!important}
 .guide{margin:0 0 6px;padding:12px 14px 12px 34px;background:var(--fill);border-radius:14px;font-size:14px;color:var(--mute)}.guide li{margin:2px 0}.guide b{color:var(--ink);font-weight:600}
 #mode button{padding:8px 12px}
@@ -119,14 +119,14 @@ body.dragging #savep{box-shadow:0 0 0 3px var(--acc)}
 .svcard .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
 .svcard .acts .btn{min-height:38px;padding:6px 12px;font-size:14px}
 .svcard select{min-height:38px;padding-block:5px;font-size:14px;flex:1 1 130px;width:auto}
-.svdock{position:sticky;bottom:12px;z-index:5;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:14px;padding:10px 12px 10px 16px;border-radius:16px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--sh);border:1px solid var(--line)}
+.svdock{position:sticky;bottom:12px;z-index:5;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:14px;padding:10px 12px 10px 16px;border-radius:16px;background:var(--cm4);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--sh);border:1px solid var(--line)}
 .svdock.idle{position:static;box-shadow:none}
 .linkbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--tint);border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:14px}
 #savep,#ticket,#rack{scroll-margin-top:84px}.bmap{display:flex;flex-wrap:wrap;gap:4px}.bm{font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 8px;background:var(--tint);color:var(--acc)}.bm.off{background:none;border:1px dashed var(--line);color:var(--mute);font-weight:500}.bm.q{background:none;color:var(--mute);font-weight:500}
 .badge-b{display:inline-block;vertical-align:middle;font-size:11px;font-weight:700;letter-spacing:.02em;border-radius:999px;padding:2px 8px;margin-left:6px;background:var(--tint);color:var(--acc)}
 .svpieces input{font-size:14px;min-height:34px;padding:4px 8px;width:100%}
 .howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;list-style:none;counter-reset:h;margin:12px 0 0;padding:0}.howto li{counter-increment:h;font-size:13px;color:var(--mute);background:var(--tint);border-radius:12px;padding:8px 10px 8px 34px;position:relative;margin:0}.howto li::before{content:counter(h);position:absolute;left:10px;top:8px;width:18px;height:18px;border-radius:50%;background:var(--acc);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}.howto b{color:var(--ink)}.howto[hidden]{display:none}
-.note.bad{color:#d92d20;font-weight:600}.bmc{display:inline-block;background:#ffdd00;color:#111;font-weight:700;padding:10px 16px;border-radius:12px;text-decoration:none;font-size:14px}.bmc:hover{filter:brightness(.95)}.bmc.top{padding:7px 12px;border-radius:999px;font-size:13px;white-space:nowrap;flex:none}@media(max-width:560px){.bmc.top span{display:none}.bmc.top::after{content:"Tip"}}.safety{border:2px solid var(--warn);font-size:14px;line-height:1.45}.safety details{margin-top:6px}.safety summary{cursor:pointer;font-weight:600}.safety ul{margin:6px 0 0 18px;padding:0}.safety li{margin:3px 0}
+.note.bad{color:#d92d20;font-weight:600}.bmc{display:inline-block;background:#ffdd00;color:#111;font-weight:700;padding:10px 16px;border-radius:12px;text-decoration:none;font-size:14px}.bmc:hover{filter:brightness(.95)}.dsc{display:inline-block;background:#5865f2;color:#fff;font-weight:700;padding:10px 16px;border-radius:12px;text-decoration:none;font-size:14px}.dsc:hover{filter:brightness(.95)}.dsc.top{padding:7px 12px;border-radius:999px;font-size:13px;white-space:nowrap;flex:none}@media(max-width:560px){.dsc.top span{display:none}.dsc.top{padding:7px 10px}}.bmc.top{padding:7px 12px;border-radius:999px;font-size:13px;white-space:nowrap;flex:none}@media(max-width:560px){.bmc.top span{display:none}.bmc.top::after{content:"Tip"}}.safety{border:2px solid var(--warn);font-size:14px;line-height:1.45}.safety details{margin-top:6px}.safety summary{cursor:pointer;font-weight:600}.safety ul{margin:6px 0 0 18px;padding:0}.safety li{margin:3px 0}
 .tag.ok{background:#e7f8ef;color:#067647}
 .rtop{display:flex;gap:12px;align-items:flex-start}.ph{width:64px;height:96px;object-fit:cover;border-radius:12px;flex:none}.fig{flex:none;background:var(--tint);border-radius:12px;padding:4px}
 #readyp{margin-top:4px}.it .top img.pic{float:left;width:64px;height:64px;border-radius:10px;object-fit:cover;margin:0 10px 4px 0;background:#191826}.opic{width:72px;height:96px;object-fit:cover;border-radius:10px;flex:none}#readyFilter{display:flex;flex-wrap:wrap}#readyFilter button{flex:1 1 auto;padding:8px 12px}.rnotes{display:block!important}.rnotes li{display:list-item;margin:2px 0}#readyGrid .svcard{gap:10px}
@@ -136,7 +136,8 @@ footer{max-width:1300px;margin:-64px auto 0;padding:0 max(5vw,16px) 110px;font-s
 </style></head><body class="simple">
 <div class="hero"><img src="banner.jpg" alt="G6SE Outfit Saves Editor, created by AnonP42" width="1800" height="600"></div>
 <header class="bar"><div>
-  <div class="brand"><div><h1>G6SE <span class="badge-b">Beta 0.2.1</span></h1><p class="steps">Drop in your save, edit its outfits, download it back</p></div></div>
+  <div class="brand"><div><h1>G6SE <span class="badge-b">Beta 0.2.3</span></h1><p class="steps">Drop in your save, edit its outfits, download it back</p></div></div>
+  <a class="dsc top" href="https://discord.gg/YCwBGYkCqS" target="_blank" rel="noopener" aria-label="Join the G6SE Discord">💬 <span>Discord</span></a>
   <a class="bmc top" href="https://buymeacoffee.com/g6se" target="_blank" rel="noopener" aria-label="Support G6SE: buy me a coffee">☕ <span>Buy me a coffee</span></a>
   <div class="seg" id="mode" role="group" aria-label="Mode"><button data-mode="simple" aria-pressed="true">Simple</button><button data-mode="adv" aria-pressed="false">Advanced</button></div>
   <div class="seg who" role="group" aria-label="Character"><button id="wJ" aria-pressed="true">Jason</button><button id="wL" aria-pressed="false">Lucia</button></div>
@@ -148,7 +149,7 @@ footer{max-width:1300px;margin:-64px auto 0;padding:0 max(5vw,16px) 110px;font-s
   <li>✓ Outfits and pieces tagged "Tested on PS5". Everything else is untested: it may not show, or the game may swap it for default clothes.</li>
   <li>✓ Slot 1 is the outfit being worn and the hidden slot never shows in game, so both are locked. Each character can show 10 saved outfits.</li>
   <li>ℹ️ Tags tell you how sure we are: <b>✓ Tested on PS5</b> (seen working in game), <b>In player wardrobe</b> (in the character's own item list, should work), <b>Guess</b> (from a game file name, may not work).</li>
-  <li>⚠️ Game patch 1.003.000 changed how the game handles temporary clothing, and some players report saved outfits vanishing after it. Tests here were done before that patch. Xbox players also report that saved outfits with Ultimate Edition clothes disappear or get stuck in the car trunk since the patch, so keep edition clothes out of saved outfits for now. If outfits don't show, tell us your game version.</li>
+  <li>⚠️ Game patch 1.003.000 changed how the game handles temporary clothing, and some players report saved outfits vanishing after it. Tests here were done before that patch. Xbox players also report that saved outfits with Ultimate Edition clothes disappear or get stuck in the car trunk since the patch, so keep edition clothes out of saved outfits for now. If outfits don't show, tell us your game version on <a href="https://discord.gg/YCwBGYkCqS" target="_blank" rel="noopener">Discord</a>.</li>
   <li>✗ Pieces that belong only to NPCs are dropped by the game, so they are not listed. Pieces known only from game file names are hidden unless you switch to Advanced and pick "game files".</li>
   </ul></details></section></div>
 <div class="savewrap"><section class="panel" id="savep" aria-label="Your save">
@@ -176,7 +177,7 @@ footer{max-width:1300px;margin:-64px auto 0;padding:0 max(5vw,16px) 110px;font-s
 </section></div>
 <div class="savewrap"><section class="panel" id="readyp" aria-label="Ready-made outfits">
   <div class="savetop"><div><h2 style="margin:0" id="readyHead">Ready-made outfits</h2><div class="meta" id="readyInfo"></div></div>
-    <div class="seg" id="readyFilter" role="group" aria-label="Show"><button data-rf="all" aria-pressed="true">All</button><button data-rf="tested" aria-pressed="false">Tested on PS5</button><button data-rf="story" aria-pressed="false">Costumes</button><button data-rf="mission" aria-pressed="false">Mission looks</button><button data-rf="game" aria-pressed="false">Game sets</button><button data-rf="community" aria-pressed="false">Community</button></div></div>
+    <div class="seg" id="readyFilter" role="group" aria-label="Show"><button data-rf="all" aria-pressed="true">All</button><button data-rf="tested" aria-pressed="false">Tested on PS5</button><button data-rf="story" aria-pressed="false">Costumes</button><button data-rf="mission" aria-pressed="false">Mission looks</button><button data-rf="community" aria-pressed="false">Custom &amp; modded</button></div><button class="btn" id="rndBtn" style="margin-top:8px">🎲 Surprise me: random tested outfit</button></div>
   <div id="readyGrid" class="svgrid"></div>
 </section></div>
 <main>
@@ -259,11 +260,43 @@ footer{max-width:1300px;margin:-64px auto 0;padding:0 max(5vw,16px) 110px;font-s
     </details>
   </aside>
 </main>
-<footer><p style="margin:0 0 12px"><a class="bmc" href="https://buymeacoffee.com/g6se" target="_blank" rel="noopener">☕ Support G6SE: buy me a coffee</a></p><b>G6SE</b> Beta 0.2.1 · <b>Free to use</b>, made by AnonP42. A fan-made tool, not affiliated with or endorsed by Rockstar Games, Take-Two or Sony. Grand Theft Auto is a trademark of Take-Two Interactive. Use at your own risk and keep a backup of your save.<br>Licence: G6SE uses data from GPL-3.0 projects, so G6SE is shared under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL-3.0</a>. Its full source is this page.<br>
-Wardrobe catalogue, ready-made outfits and PS5 test findings from <a href="https://github.com/NotHGM/save-garage">Save Garage</a> (GPL-3.0) by NotHGM and its contributors (outfit research by marczukmichal, outfits shared by slaysohard). "Game sets" outfits from <a href="https://github.com/NeonTideVI/neon-tide">Neon Tide</a> (GPL-3.0). "Player can wear" checks from <a href="https://six.mics.dev">GTA VI Explorer</a> by Mic Scripts.
+<footer><p style="margin:0 0 12px"><a class="bmc" href="https://buymeacoffee.com/g6se" target="_blank" rel="noopener">☕ Support G6SE: buy me a coffee</a> <a class="dsc" href="https://discord.gg/YCwBGYkCqS" target="_blank" rel="noopener">💬 Join the Discord</a></p><b>G6SE</b> Beta 0.2.3 · <b>Free to use</b>, made by AnonP42. A fan-made tool, not affiliated with or endorsed by Rockstar Games, Take-Two or Sony. Grand Theft Auto is a trademark of Take-Two Interactive. Use at your own risk and keep a backup of your save.<br>Licence: G6SE uses data from GPL-3.0 projects, so G6SE is shared under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL-3.0</a>. Its full source is this page.<br>
+Wardrobe catalogue, ready-made outfits and PS5 test findings from <a href="https://github.com/NotHGM/save-garage">Save Garage</a> (GPL-3.0) by NotHGM and its contributors (outfit research by marczukmichal, outfits shared by slaysohard). Outfit research from <a href="https://github.com/NeonTideVI/neon-tide">Neon Tide</a> (GPL-3.0). "Player can wear" checks from <a href="https://six.mics.dev">GTA VI Explorer</a> by Mic Scripts.
 Names from the <a href="https://github.com/NotHGM/gta6-hash-database">GTA 6 hash database</a> (MIT). Wardrobe structure notes from <a href="https://github.com/holdmysocks/SixNG">SixNG</a>.
 Extra costume piece names cracked for this tool from public model names.</footer>
 <div id="bar"><span id="barTxt">No pieces yet</span><button id="barBtn">View outfit</button></div>
+<script>
+/* Built-in unzip for browsers without DecompressionStream (older Safari) */
+function inflateRaw(src){
+  let pos=0,bit=0,cnt=0,out=new Uint8Array(Math.max(1024,src.length*4)),op=0;
+  const need=n=>{if(op+n>out.length){const o=new Uint8Array(Math.max(out.length*2,op+n));o.set(out);out=o}};
+  const bits=n=>{while(cnt<n){if(pos>=src.length)throw new Error('zip data ended early');bit|=src[pos++]<<cnt;cnt+=8}const v=bit&((1<<n)-1);bit>>>=n;cnt-=n;return v};
+  const build=lens=>{const count=new Uint16Array(16),offs=new Uint16Array(16),sym=new Uint16Array(lens.length);
+    for(const l of lens)count[l]++;count[0]=0;for(let i=1;i<16;i++)offs[i]=offs[i-1]+count[i-1];
+    for(let i=0;i<lens.length;i++)if(lens[i])sym[offs[lens[i]]++]=i;return{count,sym}};
+  const decode=t=>{let code=0,first=0,idx=0;for(let len=1;len<16;len++){code|=bits(1);const c=t.count[len];
+      if(code-c<first)return t.sym[idx+(code-first)];idx+=c;first+=c;first<<=1;code<<=1}throw new Error('bad zip data')};
+  const LB=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258],
+        LE=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0],
+        DB=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577],
+        DE=[0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13],
+        ORD=[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
+  let fl=null,fd=null,last;
+  do{last=bits(1);const type=bits(2);
+    if(type===0){bit=0;cnt=0;const len=src[pos]|src[pos+1]<<8;pos+=4;need(len);out.set(src.subarray(pos,pos+len),op);op+=len;pos+=len}
+    else if(type===1||type===2){let lt,dt;
+      if(type===1){if(!fl){const l=new Uint8Array(288);l.fill(8,0,144);l.fill(9,144,256);l.fill(7,256,280);l.fill(8,280);fl=build(l);fd=build(new Uint8Array(30).fill(5))}lt=fl;dt=fd}
+      else{const hl=bits(5)+257,hd=bits(5)+1,hc=bits(4)+4,cl=new Uint8Array(19);for(let i=0;i<hc;i++)cl[ORD[i]]=bits(3);
+        const ct=build(cl),lens=new Uint8Array(hl+hd);let i=0;
+        while(i<hl+hd){const s=decode(ct);if(s<16)lens[i++]=s;else{let r,v=0;if(s===16){if(!i)throw new Error('bad zip data');v=lens[i-1];r=3+bits(2)}else if(s===17)r=3+bits(3);else r=11+bits(7);
+            if(i+r>hl+hd)throw new Error('bad zip data');while(r--)lens[i++]=v}}
+        lt=build(lens.subarray(0,hl));dt=build(lens.subarray(hl))}
+      for(;;){const s=decode(lt);if(s<256){need(1);out[op++]=s}else if(s===256)break;else{
+          const k=s-257;if(k>28)throw new Error('bad zip data');const len=LB[k]+bits(LE[k]),ds=decode(dt);if(ds>29)throw new Error('bad zip data');
+          const dist=DB[ds]+bits(DE[ds]);if(dist>op)throw new Error('bad zip data');need(len);for(let j=0;j<len;j++,op++)out[op]=out[op-dist]}}}
+    else throw new Error('bad zip data')}while(!last);
+  return out.slice(0,op)}
+</script>
 <script>
 /*SAVELIB*/
 const SaveLib=(()=>{
@@ -339,8 +372,8 @@ const ZipIO=(()=>{ // read any zip (stored or deflate), write a stored zip with 
       const m=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
       const name=td.decode(b.subarray(p+46,p+46+nl));p+=46+nl+el+cl;
       const st=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true),raw=b.subarray(st,st+cs);
-      let data;if(m===0)data=raw.slice();else if(m===8){if(typeof DecompressionStream==='undefined')throw new Error('This browser cannot open compressed zips. Try Chrome, Edge or a recent Safari, or unzip it first and drop in the save file.');
-        data=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}
+      let data;if(m===0)data=raw.slice();else if(m===8){if(typeof DecompressionStream==='undefined')data=inflateRaw(raw);
+        else data=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}
       else throw new Error('This .zip uses an unsupported compression method ('+m+'). Unzip it first and drop in the save file.');
       out.push({name,data,dir:name.endsWith('/')})}
     return out}
@@ -398,7 +431,7 @@ const titleOpts=cur=>{const T=D.gameTitles||[],known=T.some(x=>x[0]===cur);
     `<optgroup label="More game titles (not tested yet)">${T.filter(x=>!x[2]).map(([h,n])=>`<option value="${h}"${h===cur?' selected':''}>${esc(n)}</option>`).join('')}</optgroup>`};
 let RF='all',TESTED=new Set();
 const rsrc=o=>o.src==='leonida'?'mission':o.src==='modded'?'community':(o.src==='neon'||o.src==='mics')?'game':'story';
-const RSRC={story:'Costume',mission:'Mission look',community:'Community',game:'Game set'};
+const RSRC={story:'Costume',mission:'Mission look',community:'Custom / modded',game:'Game set'};
 function renderReady(){if(!D)return;{const sel=$('oslot'),v=sel.value,_w=whoKey();sel.innerHTML=[...D.outfitSlots].sort((x,y)=>(slotNum(_w,x[0])||99)-(slotNum(_w,y[0])||99)).map(([s],i)=>{const cur=(typeof SV!=='undefined'&&SV.S)?svCur(_w,s):null;return `<option value="${s}"${s===D.hiddenSlot||(typeof SV!=='undefined'&&(SV.active||{})[_w]===s)?' disabled':''}>${slotLbl(_w,s)}${cur?(cur.kits.length?' · '+esc(outName(cur.label,cur.name)):' · empty'):''}</option>`}).join('');if(v)sel.value=v}const w=whoKey(),all=D.outfits.filter(o=>o.who===w),list=all.filter(o=>RF==='all'||(RF==='tested'?o.tested:rsrc(o)===RF)).sort((a,b)=>(b.tested?1:0)-(a.tested?1:0)),has=typeof SV!=='undefined'&&SV.S;
   for(const b of $('readyFilter').children)b.setAttribute('aria-pressed',b.dataset.rf===RF);
   $('readyHead').textContent=`Ready-made outfits for ${whoName(w)}`;
@@ -704,6 +737,7 @@ $('type').onchange=e=>{st.type=e.target.value;st.shown=PAGE;render()};
 $('tests').onclick=()=>{for(const o of D.tests){st.lib=st.lib.filter(x=>x.id!==o.id);st.lib.push({...o})}persist();renderTicket();flash('Added 4 test outfits each for Jason and Lucia.');};
 $('more').onclick=()=>{st.shown+=PAGE;render()};
 $('barBtn').onclick=()=>$('ticket').scrollIntoView({behavior:'smooth'});
+$('rndBtn').onclick=()=>{if(!D)return;const w=whoKey(),L=D.outfits.filter(o=>o.who===w&&o.tested&&!/^Nudist/.test(o.name));if(!L.length)return;const o=L[Math.floor(Math.random()*L.length)];RF='all';renderReady();const b=document.querySelector('[data-ropen="'+o.id+'"]');if(b)b.click()};
 $('undo').onclick=()=>{const p=st.undo.pop();if(p){st.kits=JSON.parse(p);render()}};
 $('tpl').onchange=e=>{const o=D.outfits.find(x=>x.id===e.target.value);if(!o)return;push();st.kits=o.kits.map(([id,state])=>({id,state}));st.editing=null;$('oname').value=o.name+' remix';$('oslot').value=o.slot;e.target.value='';render();};
 $('clear').onclick=()=>{if(st.kits.length)push();st.kits=[];st.editing=null;render()};
@@ -736,7 +770,7 @@ async function saveBlob(name,blob){const dl=window.claude?await window.claude.us
   if(dl)return dl.save({filename:name,data:blob});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
 $('expBtn').onclick=async()=>{if(!st.lib.length){flash('No outfits to export yet.');return}
   const names={};for(const o of st.lib)for(const [id] of o.kits){const it=BY[id],k=it?gkey(it):id;if(st.nick[k])names[id]=st.nick[k]}
-  const data={app:'G6SE',version:'0.2.1',outfits:st.lib.map(o=>({id:o.id,who:o.who,slot:o.slot,name:o.name,label:o.label||'cbe62f7c',kits:o.kits})),names};
+  const data={app:'G6SE',version:'0.2.3',outfits:st.lib.map(o=>({id:o.id,who:o.who,slot:o.slot,name:o.name,label:o.label||'cbe62f7c',kits:o.kits})),names};
   try{await saveBlob('G6SE outfits.json',new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));flash(`Exported ${st.lib.length} outfit${st.lib.length===1?'':'s'}.`)}catch(e){flash(e&&e.code==='declined'?'Export cancelled.':'Export did not go through. Try on a computer browser.')}};
 $('impFile').onchange=e=>{importFiles([...e.target.files]);e.target.value=''};
 let XN=null;

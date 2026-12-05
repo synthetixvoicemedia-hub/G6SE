@@ -4,12 +4,14 @@
 
 **G6SE** is a free, browser-based outfit editor for GTA VI saves on PS5. Drop in a decrypted save, edit Jason's and Lucia's saved-outfit slots, and download it back. Nothing is uploaded: the save is read and written in your browser.
 
-**Status:** Beta 0.2.1 · free to use · [☕ Support G6SE](https://buymeacoffee.com/g6se)
+**Use it now:** https://synthetixvoicemedia-hub.github.io/G6SE/
+
+**Status:** Beta 0.2.3 · free to use · [☕ Support G6SE](https://buymeacoffee.com/g6se) · [💬 Discord](https://discord.gg/YCwBGYkCqS)
 
 ## What it does
 
 - Edits the 10 saved-outfit slots each for Jason and Lucia.
-- 93 ready-made outfits: mission looks, costumes and community builds (Mascot with fox or cat head, Operation Savage Glory, Cartel Heist, Soldier, Diver and more).
+- 61 ready-made outfits: mission looks, costumes and custom or modded builds, with a "Surprise me" button that picks a random tested one (Mascot with fox or cat head, Operation Savage Glory, Cartel Heist, Soldier, Diver and more).
 - 6,300+ clothing pieces with the game's real names and colours.
 - Lets you name an outfit with any of 3,982 in-game text names.
 - Warns you about pieces known to hide an outfit.
@@ -51,7 +53,7 @@ Then open `http://localhost:8000`. It also works on GitHub Pages as-is (Settings
 ## Credits
 
 - Wardrobe catalogue, ready-made outfits and PS5 findings: [Save Garage](https://github.com/NotHGM/save-garage) (GPL-3.0) by NotHGM and contributors (outfit research by marczukmichal, outfits shared by slaysohard).
-- "Game sets" outfits: [Neon Tide](https://github.com/NeonTideVI/neon-tide) (GPL-3.0).
+- Outfit research: [Neon Tide](https://github.com/NeonTideVI/neon-tide) (GPL-3.0).
 - Names: [GTA 6 hash database](https://github.com/NotHGM/gta6-hash-database) (MIT).
 - Wardrobe structure notes: [SixNG](https://github.com/holdmysocks/SixNG).
 - "Player can wear" checks: [GTA VI Explorer](https://six.mics.dev) by Mic Scripts.
