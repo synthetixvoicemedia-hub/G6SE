@@ -1,0 +1,65 @@
+# G6SE · GTA 6 Save Editor
+
+![G6SE](banner.jpg)
+
+**G6SE** is a free, browser-based outfit editor for GTA VI saves on PS5. Drop in a decrypted save, edit Jason's and Lucia's saved-outfit slots, and download it back. Nothing is uploaded: the save is read and written in your browser.
+
+**Status:** Beta 0.2.1 · free to use · [☕ Support G6SE](https://buymeacoffee.com/g6se)
+
+## What it does
+
+- Edits the 10 saved-outfit slots each for Jason and Lucia.
+- 93 ready-made outfits: mission looks, costumes and community builds (Mascot with fox or cat head, Operation Savage Glory, Cartel Heist, Soldier, Diver and more).
+- 6,300+ clothing pieces with the game's real names and colours.
+- Lets you name an outfit with any of 3,982 in-game text names.
+- Warns you about pieces known to hide an outfit.
+
+## How to use it
+
+1. Back up your save first (PS Plus cloud or a copy on a PC).
+2. Decrypt your GTA VI save with GarlicSaves.
+3. Open G6SE and drop in the `.zip` GarlicSaves gives you.
+4. Edit any outfit slot, then download the updated `.zip`.
+5. Encrypt and resign it with GarlicSaves, then send it back with GarlicTransfer.
+
+## How sure are we? Proof tags
+
+| Tag | Meaning |
+| --- | --- |
+| ✓ Tested on PS5 | Seen working in the game |
+| In player wardrobe | In the character's own item list in the game data; should work |
+| Guess | Built from a game file name; may not work (hidden unless Advanced mode is on) |
+| Not tested | A ready-made outfit nobody has confirmed in game yet |
+
+Things worth knowing:
+
+- One rejected piece hides the whole outfit.
+- NPC-only pieces are dropped by the game, so they are not listed.
+- Masks can fall off on save and load. Wearing the outfit from the car trunk keeps them.
+- Game patch 1.003.000 changed how temporary clothing is handled. Some players report saved outfits vanishing after it. Tests here were done before that patch.
+
+## Run it yourself
+
+G6SE is a static page. Serve this folder with any web server, for example:
+
+```
+python3 -m http.server 8000
+```
+
+Then open `http://localhost:8000`. It also works on GitHub Pages as-is (Settings → Pages → deploy from the `main` branch, root folder).
+
+## Credits
+
+- Wardrobe catalogue, ready-made outfits and PS5 findings: [Save Garage](https://github.com/NotHGM/save-garage) (GPL-3.0) by NotHGM and contributors (outfit research by marczukmichal, outfits shared by slaysohard).
+- "Game sets" outfits: [Neon Tide](https://github.com/NeonTideVI/neon-tide) (GPL-3.0).
+- Names: [GTA 6 hash database](https://github.com/NotHGM/gta6-hash-database) (MIT).
+- Wardrobe structure notes: [SixNG](https://github.com/holdmysocks/SixNG).
+- "Player can wear" checks: [GTA VI Explorer](https://six.mics.dev) by Mic Scripts.
+
+## Licence
+
+G6SE uses data from GPL-3.0 projects, so it is shared under the [GNU GPL-3.0](LICENSE).
+
+## Disclaimer
+
+Made by AnonP42. A fan-made tool, not affiliated with or endorsed by Rockstar Games, Take-Two Interactive or Sony. Grand Theft Auto is a trademark of Take-Two Interactive. This repository contains no game files. Use at your own risk and always keep a backup of your save.
