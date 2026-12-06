@@ -1,5 +1,10 @@
 # Changelog
 
+## Beta 0.2.4 (2026-12-05)
+
+- 196 pieces are now added in the wear state the game itself uses for them (from Save Garage 1.51.0 data), so custom outfits are less likely to be hidden.
+- New tag "Removed by the game on PS5" on untested pieces that a PS5 test dropped from the wardrobe.
+
 ## Beta 0.2.3 (2026-12-05)
 
 - "Surprise me" button: opens a random outfit that is tested on PS5.

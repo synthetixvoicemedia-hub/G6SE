@@ -136,7 +136,7 @@ footer{max-width:1300px;margin:-64px auto 0;padding:0 max(5vw,16px) 110px;font-s
 </style></head><body class="simple">
 <div class="hero"><img src="banner.jpg" alt="G6SE Outfit Saves Editor, created by AnonP42" width="1800" height="600"></div>
 <header class="bar"><div>
-  <div class="brand"><div><h1>G6SE <span class="badge-b">Beta 0.2.3</span></h1><p class="steps">Drop in your save, edit its outfits, download it back</p></div></div>
+  <div class="brand"><div><h1>G6SE <span class="badge-b">Beta 0.2.4</span></h1><p class="steps">Drop in your save, edit its outfits, download it back</p></div></div>
   <a class="dsc top" href="https://discord.gg/YCwBGYkCqS" target="_blank" rel="noopener" aria-label="Join the G6SE Discord">💬 <span>Discord</span></a>
   <a class="bmc top" href="https://buymeacoffee.com/g6se" target="_blank" rel="noopener" aria-label="Support G6SE: buy me a coffee">☕ <span>Buy me a coffee</span></a>
   <div class="seg" id="mode" role="group" aria-label="Mode"><button data-mode="simple" aria-pressed="true">Simple</button><button data-mode="adv" aria-pressed="false">Advanced</button></div>
@@ -260,7 +260,7 @@ footer{max-width:1300px;margin:-64px auto 0;padding:0 max(5vw,16px) 110px;font-s
     </details>
   </aside>
 </main>
-<footer><p style="margin:0 0 12px"><a class="bmc" href="https://buymeacoffee.com/g6se" target="_blank" rel="noopener">☕ Support G6SE: buy me a coffee</a> <a class="dsc" href="https://discord.gg/YCwBGYkCqS" target="_blank" rel="noopener">💬 Join the Discord</a></p><b>G6SE</b> Beta 0.2.3 · <b>Free to use</b>, made by AnonP42. A fan-made tool, not affiliated with or endorsed by Rockstar Games, Take-Two or Sony. Grand Theft Auto is a trademark of Take-Two Interactive. Use at your own risk and keep a backup of your save.<br>Licence: G6SE uses data from GPL-3.0 projects, so G6SE is shared under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL-3.0</a>. Its full source is this page.<br>
+<footer><p style="margin:0 0 12px"><a class="bmc" href="https://buymeacoffee.com/g6se" target="_blank" rel="noopener">☕ Support G6SE: buy me a coffee</a> <a class="dsc" href="https://discord.gg/YCwBGYkCqS" target="_blank" rel="noopener">💬 Join the Discord</a></p><b>G6SE</b> Beta 0.2.4 · <b>Free to use</b>, made by AnonP42. A fan-made tool, not affiliated with or endorsed by Rockstar Games, Take-Two or Sony. Grand Theft Auto is a trademark of Take-Two Interactive. Use at your own risk and keep a backup of your save.<br>Licence: G6SE uses data from GPL-3.0 projects, so G6SE is shared under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL-3.0</a>. Its full source is this page.<br>
 Wardrobe catalogue, ready-made outfits and PS5 test findings from <a href="https://github.com/NotHGM/save-garage">Save Garage</a> (GPL-3.0) by NotHGM and its contributors (outfit research by marczukmichal, outfits shared by slaysohard). Outfit research from <a href="https://github.com/NeonTideVI/neon-tide">Neon Tide</a> (GPL-3.0). "Player can wear" checks from <a href="https://six.mics.dev">GTA VI Explorer</a> by Mic Scripts.
 Names from the <a href="https://github.com/NotHGM/gta6-hash-database">GTA 6 hash database</a> (MIT). Wardrobe structure notes from <a href="https://github.com/holdmysocks/SixNG">SixNG</a>.
 Extra costume piece names cracked for this tool from public model names.</footer>
@@ -510,7 +510,7 @@ function variantId(g,n){const f=g.f,v=String(n).padStart(3,'0'),id=joaat(`garmen
 const push=()=>{st.undo.push(JSON.stringify(st.kits));if(st.undo.length>30)st.undo.shift()};
 function addPiece(id){const it=BY[id];if(!it)return;const sib=it.ty?st.kits.findIndex(k=>{const o=BY[k.id];return o&&gkey(o)===gkey(it)}):-1;
   const same=SIMPLE&&it.s?st.kits.findIndex(k=>BY[k.id]?.s===it.s):-1;
-  push();if(sib>=0)st.kits[sib].id=id;else if(same>=0)st.kits[same]={id,state:BASE};else{if(st.kits.length>=40){st.undo.pop();return flash('40 pieces is the limit.')}st.kits.push({id,state:BASE})}render();}
+  push();if(sib>=0)st.kits[sib].id=id;else if(same>=0)st.kits[same]={id,state:(D.wear&&D.wear[id])||BASE};else{if(st.kits.length>=40){st.undo.pop();return flash('40 pieces is the limit.')}st.kits.push({id,state:(D.wear&&D.wear[id])||BASE})}render();}
 let FMAP=null;
 function resolve(id){if(BY[id])return BY[id];
   if(!FMAP){FMAP=new Map();for(const g of GROUPS)if(g.files)for(let n=1;n<=24;n++){const v=String(n).padStart(3,'0');FMAP.set(joaat(`garment_s01_${g.f.ty}_${g.f.rig}r1_${g.f.m}_${v}`),[g,v])}}
@@ -534,7 +534,7 @@ function render(){if(!D)return;fillTypes();$('scopeNote').textContent={safe:'Onl
       :vv.map(x=>`<button class="chip sm${x.src==='g'?' likely':''}" data-add="${esc(x.id)}" aria-pressed="${inK.has(x.id)}" title="${esc(x.src==='g'?'Likely colour, not seen in a save yet · '+x.id:(x.cn?x.cn+' · ':'')+x.id)}">${g.mixed&&x.t?esc(x.t+(x.cn?' ('+x.cn+')':'')):x.cn?esc(x.cn):x.v?+x.v:'•'}</button>`).join('');
     return `<div class="it"><div class="top"><div>${f.pic?`<img class="pic" src="img/${esc(f.pic)}.jpg" alt="" loading="lazy">`:''}<b>${esc(gTitle(g))}</b><div class="meta">${f.src==='m'?'<span class="tag x">NPC find</span>':''}
       ${nick?`<span>${esc(baseTitle(f))}</span>`:''}${slotLabel(f)?`<span class="tag">${esc(slotLabel(f))}</span>`:`<span class="tag">${esc(f.cat)}</span>`}
-      ${mine(f)?'':`<span class="tag x">${esc(WHO[f.who[0]])}'s</span>`}${vv.some(x=>TESTED.has(x.id))?'<span class="tag ok" title="Part of an outfit seen working in the game on a PS5">✓ Tested on PS5</span>':''}${ownG?'<span class="tag own" title="Listed in this character\'s own wardrobe in the game data. Not tested on PS5 unless tagged.">In player wardrobe</span>':g.files?'':'<span class="tag c">Modded · not ownable</span>'}${vv.some(x=>x.vf===2)?'<span class="tag ok" title="Seen in a save the game itself wrote">✓ Seen in a real save</span>':''}${g.files?'<span class="tag x" title="Built from a game file name. Not confirmed to exist for this character.">Guess</span>':''}${(f.nk===1||f.nk===3)&&!SIMPLE?'<span class="tag">name recovered</span>':''}
+      ${mine(f)?'':`<span class="tag x">${esc(WHO[f.who[0]])}'s</span>`}${vv.some(x=>TESTED.has(x.id))?'<span class="tag ok" title="Part of an outfit seen working in the game on a PS5">✓ Tested on PS5</span>':''}${ownG?'<span class="tag own" title="Listed in this character\'s own wardrobe in the game data. Not tested on PS5 unless tagged.">In player wardrobe</span>':g.files?'':'<span class="tag c">Modded · not ownable</span>'}${vv.some(x=>x.vf===2)?'<span class="tag ok" title="Seen in a save the game itself wrote">✓ Seen in a real save</span>':''}${g.files?'<span class="tag x" title="Built from a game file name. Not confirmed to exist for this character.">Guess</span>':''}${D.dropped&&!vv.some(x=>TESTED.has(x.id))&&vv.some(x=>D.dropped.includes(x.id))?'<span class="tag x" title="A PS5 test removed this piece from the wardrobe after loading. It may not stay in an outfit.">Removed by the game on PS5</span>':''}${(f.nk===1||f.nk===3)&&!SIMPLE?'<span class="tag">name recovered</span>':''}
       ${g.md&&g.md[0]?`<span>${esc(g.md[0])}</span>`:''}${vv.length>1?`<span>${vv.length} colours</span>`:g.files||SIMPLE?'':`<code>${esc(f.id)}</code>`}</div>
       ${g.looks&&!SIMPLE?`<div class="meta">Looks in game files: ${esc(g.md[1].join(' / '))}</div>`:''}</div>
       <div class="row" style="margin:0">${many?`<button class="btn ghost" data-open="${esc(g.key)}" aria-expanded="${open}">Colours</button>`:''}<button class="btn ${has?'ghost':''}" data-add="${esc((has||vv[0]||f).id)}" ${has?'disabled':''}>${has?'Added':'Add'}</button></div></div>
@@ -743,7 +743,7 @@ $('tpl').onchange=e=>{const o=D.outfits.find(x=>x.id===e.target.value);if(!o)ret
 $('clear').onclick=()=>{if(st.kits.length)push();st.kits=[];st.editing=null;render()};
 $('rawAdd').onclick=()=>{const v=$('raw').value.trim();if(!v)return;const id=/^(0x)?[0-9a-f]{8}$/i.test(v)?v.toLowerCase().replace(/^0x/,''):joaat(v);
   if(st.kits.some(k=>k.id===id))return flash('That piece is already in the outfit.');
-  if(!BY[id])BY[id]={id,who:'JL',cat:'costume',src:'x',st:[],g:1};push();st.kits.push({id,state:BASE});$('raw').value='';flash('Added '+id+'.');render();};
+  if(!BY[id])BY[id]={id,who:'JL',cat:'costume',src:'x',st:[],g:1};push();st.kits.push({id,state:(D.wear&&D.wear[id])||BASE});$('raw').value='';flash('Added '+id+'.');render();};
 $('save').onclick=()=>{if(!st.kits.length)return;const who=whoKey();
   const o={id:st.editing||(who[0]+'-'+Date.now().toString(36)),who,slot:$('oslot').value,label:$('olabel').value||'cbe62f7c',name:$('oname').value.trim()||'Custom outfit',kits:st.kits.map(k=>[k.id,k.state])};
   const clash=st.lib.find(x=>x.id!==o.id&&x.who===who&&x.slot===o.slot);
@@ -770,7 +770,7 @@ async function saveBlob(name,blob){const dl=window.claude?await window.claude.us
   if(dl)return dl.save({filename:name,data:blob});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
 $('expBtn').onclick=async()=>{if(!st.lib.length){flash('No outfits to export yet.');return}
   const names={};for(const o of st.lib)for(const [id] of o.kits){const it=BY[id],k=it?gkey(it):id;if(st.nick[k])names[id]=st.nick[k]}
-  const data={app:'G6SE',version:'0.2.3',outfits:st.lib.map(o=>({id:o.id,who:o.who,slot:o.slot,name:o.name,label:o.label||'cbe62f7c',kits:o.kits})),names};
+  const data={app:'G6SE',version:'0.2.4',outfits:st.lib.map(o=>({id:o.id,who:o.who,slot:o.slot,name:o.name,label:o.label||'cbe62f7c',kits:o.kits})),names};
   try{await saveBlob('G6SE outfits.json',new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));flash(`Exported ${st.lib.length} outfit${st.lib.length===1?'':'s'}.`)}catch(e){flash(e&&e.code==='declined'?'Export cancelled.':'Export did not go through. Try on a computer browser.')}};
 $('impFile').onchange=e=>{importFiles([...e.target.files]);e.target.value=''};
 let XN=null;
