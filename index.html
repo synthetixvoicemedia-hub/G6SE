@@ -6,7 +6,7 @@
 <meta property="og:title" content="G6SE · GTA 6 Save Editor"><meta property="og:description" content="Free outfit editor for GTA VI saves on PS5. Mission looks, costumes and custom outfits."><meta property="og:image" content="banner.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23e6007a'/%3E%3Ctext x='50' y='68' font-size='52' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EG6%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a calm, precise tool, the polish of a banking app with a Vice City sunset behind it
    IDEA: the wardrobe screen of a premium app: grouped lists, segmented controls, one accent
@@ -133,16 +133,93 @@ body.dragging #savep{box-shadow:0 0 0 3px var(--acc)}
 #libHint[hidden],#saveEmpty[hidden],#saveOther[hidden]{display:none}#saveOther{margin-top:14px}#saveStatus:empty{display:none}#saveStatus{margin-top:10px}
 @media(max-width:900px){.svdock{bottom:calc(76px + env(safe-area-inset-bottom))}}
 footer{max-width:1300px;margin:-64px auto 0;padding:0 max(5vw,16px) 110px;font-size:13px;color:var(--mute)}
-</style></head><body class="simple">
-<div class="hero"><img src="banner.jpg" alt="G6SE Outfit Saves Editor, created by AnonP42" width="1800" height="600"></div>
-<header class="bar"><div>
-  <div class="brand"><div><h1>G6SE <span class="badge-b">Beta 0.2.5</span></h1><p class="steps">Drop in your save, edit its outfits, download it back</p></div></div>
-  <a class="dsc top" href="https://discord.gg/YCwBGYkCqS" target="_blank" rel="noopener" aria-label="Join the G6SE Discord">💬 <span>Discord</span></a>
-  <a class="bmc top" href="https://buymeacoffee.com/g6se" target="_blank" rel="noopener" aria-label="Support G6SE: buy me a coffee">☕ <span>Buy me a coffee</span></a>
-  <div class="seg" id="mode" role="group" aria-label="Mode"><button data-mode="simple" aria-pressed="true">Simple</button><button data-mode="adv" aria-pressed="false">Advanced</button></div>
-  <div class="seg who" role="group" aria-label="Character"><button id="wJ" aria-pressed="true">Jason</button><button id="wL" aria-pressed="false">Lucia</button></div>
-</div></header>
-<div class="savewrap"><section class="panel safety" aria-label="Before you start">
+/* ===== 0.3 look: Leonida after dark. Sunset gradient on ink, racing-italic headings ===== */
+:root{--sun:linear-gradient(100deg,#ff9a56,#ff3d8f 48%,#8b5cf6);--disp:"Barlow Condensed","Arial Narrow",Inter,sans-serif}
+:root[data-theme=dark]{--bg:#0b0812;--card:#151020;--fill:#211930;--ink:#f7f2fb;--mute:#aa9fba;--line:#2c2240;--acc:#ff5fae;--onacc:#25041a;--tint:#36132f;--body:#33284a;--side:#100b1a;--cm4:rgba(28,20,44,.94);--cm3:rgba(28,20,44,.94);--glow:rgba(255,61,143,.16)}
+:root[data-theme=light]{--bg:#f7f3f8;--body:#ddd3e6;--side:#fff;--glow:rgba(255,61,143,.10)}
+body{background:radial-gradient(900px 480px at 85% -140px,var(--glow),transparent) no-repeat var(--bg)}
+h2,.side h1,#viewName,.rname{font-family:var(--disp);font-style:italic;font-weight:800;letter-spacing:.005em}
+h2{font-size:30px}
+body[data-view=save] .v:not(.v-save),body[data-view=outfits] .v:not(.v-outfits),body[data-view=build] .v:not(.v-build),body[data-view=mine] .v:not(.v-mine){display:none!important}
+.side{position:fixed;left:0;top:0;bottom:0;width:224px;background:var(--side);border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:28px;z-index:8}
+.side .brand{margin:0;padding:0 10px;gap:8px}.side h1{font-size:40px;line-height:1;background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:5px}
+#nav{display:grid;gap:4px}#nav button{position:relative;display:flex;align-items:center;gap:12px;border:0;background:none;color:var(--mute);font:600 15px Inter,sans-serif;padding:0 12px;min-height:48px;border-radius:12px;cursor:pointer;text-align:left}
+#nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}
+#nav button:hover{background:var(--fill);color:var(--ink)}#nav button[aria-current]{background:var(--tint);color:var(--acc)}
+#navDot{width:9px;height:9px;border-radius:50%;background:#ffb35c;margin-left:auto}#navDot[hidden]{display:none}
+.side-ft{margin-top:auto;display:grid;gap:12px}.side-ft .seg button{flex:1;padding:8px 6px}.links{display:flex;gap:8px;align-items:center}.links a{flex:1;text-align:center}
+.app{margin-left:224px;display:flex;flex-direction:column;padding-bottom:40px}
+.app>*{width:100%;max-width:1320px;margin-left:auto;margin-right:auto}
+.topbar{position:sticky;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;padding:14px 32px;background:var(--cm2);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+#viewName{font-size:28px;line-height:1}
+.who button{min-width:84px}.who button[aria-pressed=true]{background:var(--sun);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.hero,.savewrap,main,footer{padding-left:32px;padding-right:32px}.savewrap{padding-top:8px;padding-bottom:8px}
+.hero{order:1;padding-top:4px}.hero img{aspect-ratio:4.2/1;border-radius:20px}body.loaded .hero{display:none}
+.topbar{order:0}.sv-main{order:2}.sv-safe{order:1}main,.v-outfits,.v-mine{order:2}footer.v{order:9;margin-top:24px;padding-bottom:40px}
+.panel{border:1px solid var(--line);border-radius:20px}
+#readyp,#savep{padding:24px}
+.safety{border:0;border-left:4px solid #ffb35c;border-radius:14px}
+.drop{border-color:var(--acc);background:var(--tint);padding:36px 28px}.drop b{font:italic 800 28px/1.1 var(--disp)}.dropic{background:var(--sun);color:#fff;width:64px;height:64px;border-radius:18px}
+.howto li{background:var(--fill)}
+.btn{background:var(--acc)}.btn:hover:not([disabled]){filter:brightness(1.08)}.btn.ghost{background:var(--fill);color:var(--ink)}.btn.red{background:none}
+#saveDl{background:var(--sun);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.savetop .who{display:none}.savetop>div:first-child{flex:1 1 320px}
+.otools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-bottom:18px}.otools #readyFilter{grid-column:1/-1}.otools #rndBtn{margin:0!important}
+#readyp{background:none;border:0;box-shadow:none;padding:8px 0}#readyGrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,236px),1fr));gap:18px;align-items:start}
+.svcard.ready{padding:0;gap:0!important;overflow:hidden;border-radius:18px}
+.stage{position:relative;height:210px;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,rgba(255,79,154,.26),transparent 62%),var(--fill)}
+.stage.mission{background:radial-gradient(circle at 50% 42%,rgba(139,92,246,.34),transparent 62%),var(--fill)}.stage.community{background:radial-gradient(circle at 50% 42%,rgba(255,154,86,.28),transparent 62%),var(--fill)}
+.stage .fig{height:176px;width:auto;background:none;padding:0}.stage .opic{width:100%;height:210px;border-radius:0;object-position:50% 20%}
+.pill{position:absolute;left:12px;top:12px;font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;background:#0f3d28;color:#8df0b8}.pill.x{background:#3f2c0a;color:#ffd08a}
+.rbody{padding:16px;display:grid;gap:8px}.rname{font-size:24px;line-height:1.05}.rd{border:0}.rd summary{min-height:36px;font-size:13px;color:var(--mute);font-weight:500}
+.svcard.ready .acts .btn{flex:1 1 auto}.svcard.ready .acts .heart{flex:0 0 46px;font-size:18px;padding:0}.svcard.ready .acts select{flex:1 1 100%}
+@media(prefers-reduced-motion:no-preference){.svcard.ready{transition:transform .18s,border-color .18s}.svcard.ready:hover{transform:translateY(-3px);border-color:var(--acc)}}
+.fig{width:48px;height:98px;background:none}.svcard .hd b{font-size:16px}
+main{max-width:1320px;padding-top:8px;padding-bottom:40px;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr)}
+#ticket{top:76px;max-height:calc(100vh - 96px)}
+.fit{display:flex;gap:18px;align-items:center;margin:0 0 14px;padding:14px 18px;border-radius:16px;background:radial-gradient(circle at 18% 50%,rgba(255,79,154,.28),transparent 55%),var(--fill)}.fit .fig{height:190px;width:94px;flex:none}#fitTxt{display:grid;gap:8px}#fitTxt b{font:italic 800 26px/1 var(--disp)}
+#fitPut{margin-bottom:8px}#fitPut[hidden]{display:none}
+#list{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}#list .it,#list>.it:first-child{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--bg)}#list .it .top{grid-template-columns:minmax(0,1fr);height:100%;align-content:space-between}#list .row .btn{flex:1}#list .empty{grid-column:1/-1}
+#status{position:fixed;z-index:20;left:50%;bottom:96px;transform:translateX(-50%);max-width:min(520px,calc(100vw - 32px));width:max-content;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:500;box-shadow:0 12px 40px rgba(0,0,0,.4)}#status:empty{display:none}
+.svdock{position:fixed;left:calc(224px + 32px);right:32px;bottom:16px;margin:0;z-index:9;width:auto;border-color:var(--acc)}.svdock[hidden]{display:none}#svCount{flex:1 1 200px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+body.hasdock .app{padding-bottom:110px}
+#saveStatus{margin:0 0 12px}
+@media(max-width:900px){
+ .side{left:0;right:0;top:auto;bottom:0;width:auto;padding:0 8px env(safe-area-inset-bottom);border:0;border-top:1px solid var(--line);display:block}.side .brand{display:none}
+ #nav{grid-template-columns:repeat(4,1fr);gap:0}#nav button{flex-direction:column;gap:2px;font-size:11px;padding:8px 0;min-height:60px;justify-content:center}#nav button[aria-current],#nav button:hover{background:none}#navDot{position:absolute;top:8px;left:calc(50% + 12px)}
+ .app>.side-ft{order:8;margin-top:16px;padding:0 16px}
+ .app{margin-left:0;padding-bottom:90px}.topbar{padding:10px 16px}.who button{min-width:70px}.hero,.savewrap,main,footer{padding-left:16px;padding-right:16px}.hero img{aspect-ratio:3/1}
+ .drop{padding:22px 18px}.howto{grid-template-columns:1fr}.panel{padding:16px}#savep{padding:16px}#areas{margin:10px -16px;padding:2px 16px}
+ main{grid-template-columns:minmax(0,1fr)}#readyGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stage,.stage .opic{height:160px}.stage .fig{height:132px}.rbody{padding:12px}.rname{font-size:20px}.pill{left:8px;top:8px;font-size:11px}
+ #readyFilter{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#readyFilter button{flex:none}.otools #rndBtn{grid-column:1/-1}.otools{grid-template-columns:1fr}
+ #bar{display:none}body[data-view=build] #bar{display:flex;bottom:calc(70px + env(safe-area-inset-bottom))}body #bar.none{display:none!important}
+ .svdock{left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom));padding:8px 10px 8px 14px;flex-wrap:nowrap}.svdock #saveReset{padding:8px}.svdock .row{flex-wrap:nowrap}#svCount{flex:1 1 0}#saveDl{padding:8px 12px;font-size:14px}
+ body.hasdock #bar{bottom:calc(142px + env(safe-area-inset-bottom))!important}body.hasdock .app{padding-bottom:220px}#status{bottom:150px}
+}
+#saveEmpty[hidden]{display:none!important}.badge-b{white-space:nowrap;margin:0}.side .brand{gap:6px;padding:0 4px}:root[data-theme=dark] .tag.ok{background:#0f3d28;color:#8df0b8}
+.otools #rq{order:0}.otools #rndBtn{order:1}.otools #readyFilter{order:2}
+@media(min-width:901px){body.hasdock #ticket{max-height:calc(100vh - 170px)}}
+@media(max-width:900px){#ticket{position:static;max-height:none;overflow:visible}body.hasdock #bar{display:none!important}body.hasdock .app{padding-bottom:190px}.svdock{flex-wrap:wrap;gap:4px;padding:8px 12px}#svCount{flex:1 1 100%}.svdock .row{width:100%}#saveDl{flex:1}.svcard.ready .acts .btn:not(.heart){flex:1 1 0;padding:8px 4px}}
+@media(max-width:900px){.stage .fig{height:114px;margin-top:34px}}
+</style><script>try{document.documentElement.dataset.theme=localStorage.getItem('ob-theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script></head><body class="simple" data-view="save">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g6sun" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="245"><stop offset="0" stop-color="#ffb35c"/><stop offset=".45" stop-color="#ff4f9a"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs></svg>
+<header class="side">
+  <div class="brand"><h1>G6SE</h1><span class="badge-b">Beta 0.3.0</span></div>
+  <nav id="nav" aria-label="Sections">
+    <button data-go="save" aria-current="page"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5zM8 3v6h7V3M8 21v-7h8v7"/></svg><span>My save</span><i id="navDot" hidden></i></button>
+    <button data-go="outfits"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Outfits</span></button>
+    <button data-go="build"><svg viewBox="0 0 24 24"><path d="M10 7a2 2 0 1 1 2 2v3M12 12l9 6H3z"/></svg><span>Builder</span></button>
+    <button data-go="mine"><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/></svg><span>Collection</span></button>
+  </nav>
+  <div class="side-ft">
+    <div class="seg" id="mode" role="group" aria-label="Mode"><button data-mode="simple" aria-pressed="true">Simple</button><button data-mode="adv" aria-pressed="false">Advanced</button></div>
+    <div class="links"><a class="dsc top" href="https://discord.gg/YCwBGYkCqS" target="_blank" rel="noopener">Discord</a><a class="bmc top" href="https://buymeacoffee.com/g6se" target="_blank" rel="noopener">Tip</a><button id="themeBtn" class="x-btn" aria-label="Switch light or dark">◐</button></div>
+  </div>
+</header>
+<div class="app">
+<div class="topbar"><span id="viewName">My save</span><div class="seg who" role="group" aria-label="Character"><button id="wJ" aria-pressed="true">Jason</button><button id="wL" aria-pressed="false">Lucia</button></div></div>
+<div class="hero v v-save"><img src="banner.jpg" alt="G6SE Outfit Saves Editor, created by AnonP42" width="1800" height="600"></div>
+<div class="savewrap v v-save sv-safe"><section class="panel safety" aria-label="Before you start">
   <b>⚠️ Before you start: back up your save.</b> Upload it to PS Plus cloud storage (or copy it to a PC) before you edit, so you can always go back. Test new outfits in a spare slot first. Use at your own risk.
   <details><summary>What's tested on PS5</summary><ul>
   <li>✓ The full trip: this editor, then GarlicSaves (encrypt and resign), then GarlicTransfer. Edited saves load fine.</li>
@@ -153,7 +230,7 @@ footer{max-width:1300px;margin:-64px auto 0;padding:0 max(5vw,16px) 110px;font-s
   <li>🎭 Masks: a PS5 test (6 Dec) found every mask came off when the outfit was worn from Saved Outfits in the wardrobe, while glasses and caps stayed on. Add the outfit to a car trunk and wear it from there to keep masks, air tanks and bandanas.</li>
   <li>✗ Pieces that belong only to NPCs are dropped by the game, so they are not listed. Pieces known only from game file names are hidden unless you switch to Advanced and pick "game files".</li>
   </ul></details></section></div>
-<div class="savewrap"><section class="panel" id="savep" aria-label="Your save">
+<div class="savewrap v v-save sv-main"><section class="panel" id="savep" aria-label="Your save"><div id="saveStatus" role="status" class="meta"></div>
   <div id="drop" class="drop" tabindex="0" role="button" aria-label="Choose your decrypted save file">
     <div class="dropic" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></div>
     <div><b>Drop your decrypted save here</b><span>The .zip from GarlicSaves, or the save file inside it. Tap to choose. It's read in your browser and never uploaded.</span></div>
@@ -167,26 +244,23 @@ footer{max-width:1300px;margin:-64px auto 0;padding:0 max(5vw,16px) 110px;font-s
     <p id="saveEmpty" class="linkbar" style="display:block" hidden></p>
     <div id="saveSlots" class="svgrid"></div>
     <details id="saveOther" hidden></details>
-    <div class="svdock" id="saveActions"><span id="svCount" class="meta" style="margin:0">No changes yet</span>
-      <div class="row" style="margin:0"><button class="btn red" id="saveReset">Undo all</button><button class="btn" id="saveDl">Download updated save</button></div></div>
     <details><summary>More</summary>
       <div class="row"><button class="btn ghost" id="saveImport">Copy this save's outfits to My outfits</button></div>
       <p class="meta" style="display:block">If you dropped in GarlicSaves' .zip, the download is the same zip with your outfits written in. If you dropped in the bare save, the download is a .zip with it inside: unzip it first. Then put the save back the way you usually do (for example Garlic transfer). Keep a copy of your original save. Before writing, the editor checks that only the slots you changed are different; if anything else would change, it stops and writes nothing.</p>
     </details>
   </div>
-  <div id="saveStatus" role="status" class="meta"></div>
 </section></div>
-<div class="savewrap"><section class="panel" id="readyp" aria-label="Ready-made outfits">
+<div class="savewrap v v-outfits"><section class="panel" id="readyp" aria-label="Ready-made outfits">
   <div class="savetop"><div><h2 style="margin:0" id="readyHead">Ready-made outfits</h2><div class="meta" id="readyInfo"></div></div>
-    <div class="seg" id="readyFilter" role="group" aria-label="Show"><button data-rf="all" aria-pressed="true">All</button><button data-rf="tested" aria-pressed="false">Tested on PS5</button><button data-rf="story" aria-pressed="false">Costumes</button><button data-rf="mission" aria-pressed="false">Mission looks</button><button data-rf="community" aria-pressed="false">Custom &amp; modded</button></div><button class="btn" id="rndBtn" style="margin-top:8px">🎲 Surprise me: random tested outfit</button></div>
+</div><div class="otools"><input id="rq" type="search" placeholder="Search outfits" aria-label="Search outfits"><div class="seg" id="readyFilter" role="group" aria-label="Show"><button data-rf="all" aria-pressed="true">All</button><button data-rf="tested" aria-pressed="false">Tested on PS5</button><button data-rf="story" aria-pressed="false">Costumes</button><button data-rf="mission" aria-pressed="false">Mission looks</button><button data-rf="community" aria-pressed="false">Custom &amp; modded</button></div><button class="btn" id="rndBtn" style="margin-top:8px">🎲 Surprise me</button></div>
   <div id="readyGrid" class="svgrid"></div>
 </section></div>
-<main>
+<main class="v v-build">
   <section class="panel" id="rack" aria-label="Catalogue">
     <h2>The rack</h2>
-    <ol class="guide simple-only"><li><b>Pick a character</b> at the top.</li><li><b>Tap pieces</b> below. A new piece replaces whatever was in the same spot.</li><li><b>Put it in your save</b> using a slot at the top of the page, then download.</li></ol>
+    <ol class="guide simple-only"><li><b>Pick a character</b> at the top.</li><li><b>Tap pieces</b> below. A new piece replaces whatever was in the same spot.</li><li><b>Put it in a save slot</b> from the fitting room, then download.</li></ol>
     <div class="two">
-      <input id="q" type="search" placeholder="Search: jeans, a hash, or a MetaForge picture name" aria-label="Search">
+      <input id="q" type="search" placeholder="Search pieces" aria-label="Search">
       <select id="tpl" aria-label="Start from an existing outfit"></select>
     </div>
     <div class="seg" id="kind" role="group" aria-label="Kind of piece" style="display:flex;margin:4px 0 2px"><button data-kind="all" aria-pressed="true">All pieces</button><button data-kind="own" aria-pressed="false">Wardrobe items</button><button data-kind="mod" aria-pressed="false">Modded pieces</button></div>
@@ -214,7 +288,7 @@ footer{max-width:1300px;margin:-64px auto 0;padding:0 max(5vw,16px) 110px;font-s
   </section>
   <aside class="panel" id="ticket" aria-label="Your outfit">
     <h2>Fitting room</h2>
-    <div id="linkbar"></div>
+    <div class="fit"><div id="fitFig"></div><div id="fitTxt"></div></div><div id="linkbar"></div>
     <div class="two">
       <input id="oname" maxlength="40" placeholder="Outfit name" aria-label="Outfit name" value="My outfit">
       <select id="oslot" aria-label="Outfit slot"></select>
@@ -223,12 +297,13 @@ footer{max-width:1300px;margin:-64px auto 0;padding:0 max(5vw,16px) 110px;font-s
     <input id="nmq" type="search" placeholder="Search 3,982 more game names (not tested)" aria-label="Search more game names" style="margin-bottom:6px"><div id="nmres" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px"></div>
     <div class="chips" id="missing"></div>
     <div id="kits"></div>
-    <div class="row"><button class="btn" id="save">Save to my outfits</button><button class="btn ghost" id="undo" disabled>Undo</button><button class="btn red" id="clear">Clear</button></div>
-    <div id="status" role="status"></div>
-    <h2 style="margin-top:22px">My outfits</h2>
+    <select id="fitPut" aria-label="Put this outfit in a save slot" hidden></select><div class="row"><button class="btn" id="save">Save to my outfits</button><button class="btn ghost" id="undo" disabled>Undo</button><button class="btn red" id="clear">Clear</button></div>
+  </aside>
+</main>
+<div class="savewrap v v-mine"><section class="panel" id="minep" aria-label="My outfits"><h2>My outfits</h2>
     <div class="row" style="margin:0 0 8px"><button class="btn ghost" id="impBtn">Import outfits (.json)</button><button class="btn ghost" id="expBtn">Export my outfits (.json)</button><input id="impFile" type="file" accept=".json,application/json" multiple hidden><input id="photoFile" type="file" accept="image/*" hidden></div>
     <div class="lib" id="lib"></div>
-    <p class="meta" id="libHint" style="margin-top:6px">Load your save at the top of the page to put these straight into a slot.</p>
+    <p class="meta" id="libHint" style="margin-top:6px">Load your save in My save to put these straight into a slot.</p>
     <details id="exp"><summary>Get the file for Save Garage</summary>
       <p class="meta">Copy this and save it as <code>custom_outfits.json</code> in Save Garage's <code>engine</code> folder.</p>
       <textarea id="json" readonly aria-label="Export JSON"></textarea>
@@ -259,12 +334,15 @@ footer{max-width:1300px;margin:-64px auto 0;padding:0 max(5vw,16px) 110px;font-s
     <details><summary>Names and pictures</summary>
       <p class="meta" style="display:block">Names here are the game's internal ones. Shop names such as "Suede Sneakers" exist in the game's text, but nobody has linked them to item hashes yet, and no public image set is keyed by hash. Use Rename on any piece once you have seen it in the game; your names are saved in this browser and included in the export. For photos by shop name, see <a href="https://game8.co/games/GTA-6/archives/637324">Game8's list of all clothes</a>.</p>
     </details>
-  </aside>
-</main>
-<footer><p style="margin:0 0 12px"><a class="bmc" href="https://buymeacoffee.com/g6se" target="_blank" rel="noopener">☕ Support G6SE: buy me a coffee</a> <a class="dsc" href="https://discord.gg/YCwBGYkCqS" target="_blank" rel="noopener">💬 Join the Discord</a></p><b>G6SE</b> Beta 0.2.5 · <b>Free to use</b>, made by AnonP42. A fan-made tool, not affiliated with or endorsed by Rockstar Games, Take-Two or Sony. Grand Theft Auto is a trademark of Take-Two Interactive. Use at your own risk and keep a backup of your save.<br>Licence: G6SE uses data from GPL-3.0 projects, so G6SE is shared under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL-3.0</a>. Its full source is this page.<br>
+</section></div>
+<footer class="v v-save v-mine"><p style="margin:0 0 12px"><a class="bmc" href="https://buymeacoffee.com/g6se" target="_blank" rel="noopener">☕ Support G6SE: buy me a coffee</a> <a class="dsc" href="https://discord.gg/YCwBGYkCqS" target="_blank" rel="noopener">💬 Join the Discord</a></p><b>G6SE</b> Beta 0.3.0 · <b>Free to use</b>, made by AnonP42. A fan-made tool, not affiliated with or endorsed by Rockstar Games, Take-Two or Sony. Grand Theft Auto is a trademark of Take-Two Interactive. Use at your own risk and keep a backup of your save.<br>Licence: G6SE uses data from GPL-3.0 projects, so G6SE is shared under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL-3.0</a>. Its full source is this page.<br>
 Wardrobe catalogue, ready-made outfits and PS5 test findings from <a href="https://github.com/NotHGM/save-garage">Save Garage</a> (GPL-3.0) by NotHGM and its contributors (outfit research by marczukmichal, outfits shared by slaysohard). Outfit research from <a href="https://github.com/NeonTideVI/neon-tide">Neon Tide</a> (GPL-3.0). "Player can wear" checks from <a href="https://six.mics.dev">GTA VI Explorer</a> by Mic Scripts.
 Names from the <a href="https://github.com/NotHGM/gta6-hash-database">GTA 6 hash database</a> (MIT). Wardrobe structure notes from <a href="https://github.com/holdmysocks/SixNG">SixNG</a>.
 Extra costume piece names cracked for this tool from public model names.</footer>
+</div>
+<div class="svdock" id="saveActions"><span id="svCount" class="meta" style="margin:0">No changes yet</span>
+      <div class="row" style="margin:0"><button class="btn red" id="saveReset">Undo all</button><button class="btn" id="saveDl">Download updated save</button></div></div>
+<div id="status" role="status"></div>
 <div id="bar"><span id="barTxt">No pieces yet</span><button id="barBtn">View outfit</button></div>
 <script>
 /* Built-in unzip for browsers without DecompressionStream (older Safari) */
@@ -415,32 +493,26 @@ function outfitIssues(who,kits,slot){const out=[],w=who==='jason'||who==='J'?'J'
   return out}
 const issuesHtml=list=>list.map(([k,t])=>`<div class="note${k==='bad'?' bad':''}">${k==='bad'?'⚠️ ':''}${esc(t)}</div>`).join('');
 function figure(kits){const c={};for(const [id] of kits){const a=areaKey(resolve(id));c[a]=(c[a]||0)+1}
-  const on=a=>c[a]||(c.full&&['top','bottom','arms','legs'].includes(a)),f=a=>on(a)?'var(--acc)':'var(--line)',unk=c.costume&&!c.top&&!c.bottom&&!c.full;
-  const fill=(a,extra='')=>`fill="${f(a)}"${unk&&!on(a)?' stroke="var(--acc)" stroke-dasharray="2 2" fill-opacity=".35"':''}${extra}`;
-  return `<svg class="fig" viewBox="0 0 60 120" width="48" height="96" aria-hidden="true">
-  <circle cx="30" cy="13" r="9" ${fill('head')}/>${c.eyes?'<rect x="23" y="10" width="14" height="4" rx="2" fill="var(--ink)"/>':''}
-  <rect x="18" y="25" width="24" height="34" rx="6" ${fill('top')}/>
-  <rect x="9" y="27" width="8" height="30" rx="4" ${fill(c.full?'full':'top')}/><rect x="43" y="27" width="8" height="30" rx="4" ${fill(c.full?'full':'top')}/>
-  <circle cx="13" cy="62" r="4" ${fill('hands')}/><circle cx="47" cy="62" r="4" ${fill('hands')}/>
-  ${c.under?'<rect x="21" y="55" width="18" height="7" rx="3" fill="var(--acc)" opacity=".75"/>':''}
-  <rect x="19" y="60" width="10" height="44" rx="5" ${fill('bottom')}/><rect x="31" y="60" width="10" height="44" rx="5" ${fill('bottom')}/>
-  <rect x="16" y="105" width="13" height="8" rx="4" ${fill('feet')}/><rect x="31" y="105" width="13" height="8" rx="4" ${fill('feet')}/>
-  ${c.jewel?'<circle cx="30" cy="26" r="2.5" fill="#f5b400"/>':''}</svg>`}
+  const on=a=>c[a]||(c.full&&['top','bottom'].includes(a)),unk=c.costume&&!c.top&&!c.bottom&&!c.full;
+  const p=a=>on(a)?'fill="url(#g6sun)"':unk?'fill="url(#g6sun)" fill-opacity=".3"':'fill="var(--body)"';
+  const side=`<path d="M38 54Q27 57 25 76L18 118Q18 126 24 126Q29 125 31 118L39 86Z" ${p('top')}/><circle cx="22" cy="134" r="6.500" ${p('hands')}/><path d="M41 127H59L57 172 54 222H43L39 172Z" ${p('bottom')}/><path d="M43 225H55V236Q55 240 50 240H36Q33 233 43 225Z" ${p('feet')}/>`;
+  return `<svg class="fig" viewBox="0 0 120 245" aria-hidden="true"><rect x="54" y="38" width="12" height="14" fill="var(--body)"/><ellipse cx="60" cy="25" rx="15" ry="18" ${p('head')}/>${c.eyes?'<rect x="46" y="20" width="28" height="7" rx="3.500" fill="var(--ink)"/>':''}<path d="M40 53Q60 45 80 53L78 92Q77 110 80 124H40Q43 110 42 92Z" ${p('top')}/>${side}<g transform="translate(120 0) scale(-1 1)">${side}</g>${c.under?'<path d="M41 122H79L76 136 60 142 44 136Z" fill="#ff4f9a"/>':''}${c.jewel?'<path d="M50 52Q60 68 70 52" fill="none" stroke="#ffd166" stroke-width="2.500"/>':''}${c.gear?'<rect x="40" y="112" width="40" height="8" rx="3" fill="#ffd166"/>':''}</svg>`}
 const titleOpts=cur=>{const T=D.gameTitles||[],known=T.some(x=>x[0]===cur);
   return (cur&&!known&&cur!=='00000000'?`<option value="${cur}" selected>Current name (${cur})</option>`:'')+
     `<optgroup label="Shown on PS5 (tested)">${T.filter(x=>x[2]).map(([h,n])=>`<option value="${h}"${h===cur?' selected':''}>${esc(n)}</option>`).join('')}</optgroup>`+
     `<optgroup label="More game titles (not tested yet)">${T.filter(x=>!x[2]).map(([h,n])=>`<option value="${h}"${h===cur?' selected':''}>${esc(n)}</option>`).join('')}</optgroup>`};
-let RF='all',TESTED=new Set();
+let RF='all',RQ='',TESTED=new Set();
 const rsrc=o=>o.src==='leonida'?'mission':o.src==='modded'?'community':(o.src==='neon'||o.src==='mics')?'game':'story';
 const RSRC={story:'Costume',mission:'Mission look',community:'Custom / modded',game:'Game set'};
 function renderReady(){if(!D)return;{const sel=$('oslot'),v=sel.value,_w=whoKey();sel.innerHTML=[...D.outfitSlots].sort((x,y)=>(slotNum(_w,x[0])||99)-(slotNum(_w,y[0])||99)).map(([s],i)=>{const cur=(typeof SV!=='undefined'&&SV.S)?svCur(_w,s):null;return `<option value="${s}"${s===D.hiddenSlot||(typeof SV!=='undefined'&&(SV.active||{})[_w]===s)?' disabled':''}>${slotLbl(_w,s)}${cur?(cur.kits.length?' · '+esc(outName(cur.label,cur.name)):' · empty'):''}</option>`}).join('');if(v)sel.value=v}const w=whoKey(),all=D.outfits.filter(o=>o.who===w),list=all.filter(o=>RF==='all'||(RF==='tested'?o.tested:rsrc(o)===RF)).sort((a,b)=>(b.tested?1:0)-(a.tested?1:0)),has=typeof SV!=='undefined'&&SV.S;
   for(const b of $('readyFilter').children)b.setAttribute('aria-pressed',b.dataset.rf===RF);
   $('readyHead').textContent=`Ready-made outfits for ${whoName(w)}`;
-  $('readyInfo').textContent=`${all.length} outfits from real saves. ${has?'Pick a slot to put one in your save.':'Load your save above to put one straight into a slot, or open one in the fitting room to change it first.'}`;
-  $('readyGrid').innerHTML=list.map(o=>{const iss=outfitIssues(w,o.kits);return `<div class="svcard ready"><div class="rtop">${o.pic?`<img class="opic" src="img/${esc(o.pic)}.jpg" alt="">`:figure(o.kits)}<div style="min-width:0"><b>${esc(o.name)}</b><div class="meta" style="margin:2px 0 0"><span class="tag ${rsrc(o)==='mission'?'ok':rsrc(o)==='community'?'x':'c'}">${RSRC[rsrc(o)]}</span>${o.tested?' <span class="tag ok" title="Seen working in the game on a PS5">✓ Tested on PS5</span>':' <span class="tag x" title="Nobody has confirmed this one in the game yet. It may not show.">Not tested</span>'}${/^(sg150|g6se)-/.test(o.id)?' <span class="tag c">New</span>':''} ${o.kits.length} pieces</div>${bodyMap(o.kits)}</div></div>
-    ${issuesHtml(iss)}${(o.notes||[]).length?`<ul class="meta rnotes" style="margin:0;padding-left:18px">${o.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}
-    <div class="acts">${has?`<select data-rput="${esc(o.id)}" aria-label="Put ${esc(o.name)} in a slot"><option value="">Put in slot…</option>${[...SaveLib.SLOTS].sort((a,b)=>(slotNum(w,a)||99)-(slotNum(w,b)||99)).map((sl,n)=>{const c=svCur(w,sl),worn=(SV.active||{})[w]===sl;return `<option value="${sl}"${worn||sl===D.hiddenSlot?' disabled':''}>${slotLbl(w,sl)}${worn||sl===D.hiddenSlot?'':' · '+(c.kits.length?esc(outName(c.label,c.name)):'empty')}</option>`}).join('')}</select>`:''}
-    <button class="btn ghost" data-ropen="${esc(o.id)}">Open</button><button class="btn ghost" data-rkeep="${esc(o.id)}">Save to My outfits</button></div></div>`}).join('')||'<div class="meta">None in this group.</div>';}
+  $('readyInfo').textContent=`${all.length} outfits from real saves. ${has?'Pick a slot to put one in your save.':'Load your save in My save to put one straight into a slot, or customize one first.'}`;
+  const q2=RQ.trim().toLowerCase(),show=q2?list.filter(o=>o.name.toLowerCase().includes(q2)):list;
+  $('readyGrid').innerHTML=show.map(o=>{const iss=outfitIssues(w,o.kits);return `<article class="svcard ready"><div class="stage ${rsrc(o)}">${o.pic?`<img class="opic" src="img/${esc(o.pic)}.jpg" alt="" loading="lazy">`:figure(o.kits)}<span class="pill ${o.tested?'ok':'x'}" title="${o.tested?'Seen working in the game on a PS5':'Nobody has confirmed this one in the game yet. It may not show.'}">${o.tested?'✓ Tested on PS5':'Not tested'}</span></div>
+    <div class="rbody"><b class="rname">${esc(o.name)}</b><div class="meta">${RSRC[rsrc(o)]} · ${o.kits.length} pieces${/^(sg150|g6se)-/.test(o.id)?' <span class="tag c">New</span>':''}</div>${issuesHtml(iss)}
+    <details class="rd"><summary>Details</summary>${bodyMap(o.kits)}${(o.notes||[]).length?`<ul class="meta rnotes">${o.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}</details>
+    <div class="acts">${has?`<select data-rput="${esc(o.id)}" aria-label="Put ${esc(o.name)} in a slot"><option value="">Put in slot…</option>${[...SaveLib.SLOTS].sort((a,b)=>(slotNum(w,a)||99)-(slotNum(w,b)||99)).map(sl=>{const c=svCur(w,sl),lock=(SV.active||{})[w]===sl||sl===D.hiddenSlot;return `<option value="${sl}"${lock?' disabled':''}>${slotLbl(w,sl)}${lock?'':' · '+(c.kits.length?esc(outName(c.label,c.name)):'empty')}</option>`}).join('')}</select>`:''}<button class="btn" data-ropen="${esc(o.id)}">Customize</button><button class="btn ghost heart" data-rkeep="${esc(o.id)}" aria-label="Save ${esc(o.name)} to your collection" title="Save to your collection">♡</button></div></div></article>`}).join('')||'<div class="empty">No outfits match. Try another word or filter.</div>';}
 function bodyMap(kits){const c={};for(const [id] of kits){const a=areaKey(resolve(id));c[a]=(c[a]||0)+1}
   const has=a=>c[a]||(a!=='feet'&&a!=='head'&&c.full);const out=[];
   for(const a of ['head','eyes','top','bottom','full','hands','feet','under','jewel','gear','special','costume'])if(c[a])out.push(`<span class="bm on">${AREA_NAME[a]}${c[a]>1?' ×'+c[a]:''}</span>`);
@@ -554,7 +626,7 @@ function renderTicket(){
       ${md&&md[1].length&&!SIMPLE?`<div class="meta">This model's looks in the game files: ${esc(md[1].join(' / '))}</div>`:''}
       ${SIMPLE?'':warnings(it,k).map(w=>`<div class="note">${esc(w)}</div>`).join('')}</div>`}).join('')}
   $('kits').innerHTML=html||'<div class="empty">Add pieces from the rack, or remix a saved outfit.</div>';
-  const have=new Set(ks.map(areaOf));
+  renderFit();const have=new Set(ks.map(areaOf));
   $('missing').innerHTML=(st.kits.length?CORE.filter(a=>!have.has(a)).map(a=>`<button class="chip miss" data-area="${a}">Add ${AREAS.find(x=>x[0]===a)[1].toLowerCase()}</button>`).join(''):'')+issuesHtml(outfitIssues(st.who,st.kits.map(k=>[k.id,k.state])));
   $('save').disabled=!st.kits.length;$('undo').disabled=!st.undo.length;
   $('save').textContent=st.editing?'Update outfit':'Save to my outfits';
@@ -630,7 +702,7 @@ function renderSave(){const has=!!SV.S;$('saveLoaded').hidden=!has;$('drop').hid
   $('saveSlots').innerHTML=curCard(w)+[...SaveLib.SLOTS].sort((a,b)=>(slotNum(w,a)||99)-(slotNum(w,b)||99)).map(s=>{const i=SaveLib.SLOTS.indexOf(s),c=svCur(w,s),p=SV.pend[svKey(w,s)],r=SV.sp[w][s];
     const badge=p?(c.kits.length?(r.kits.length?'Changed':'New'):'Will be cleared'):'', dup=sigs[i]?sigs.findIndex((x,j)=>j!==i&&x===sigs[i]):-1;
     return `<div class="svcard${p?' pend':''}${c.kits.length?'':' empty0'}"><div class="hd"><b>${slotLbl(w,s)}${c.kits.length?' · '+esc(outName(c.label,c.name)):''}</b>${badge?`<span class="badge">${badge}</span>`:''}</div>${dup>=0?`<div class="meta" style="margin:0">Same pieces as ${slotLbl(w,SaveLib.SLOTS[dup]).toLowerCase()}</div>`:''}${(SV.active||{})[w]===s?'<div class="note">The character is wearing this outfit right now. The game manages it, so it can\'t be changed here.</div>':''}${issuesHtml(outfitIssues(w,c.kits,c.kits.length?s:(s===D.hiddenSlot?s:null)))}
-      ${c.kits.length?`<div class="rtop">${figure(c.kits)}${bodyMap(c.kits)}</div>`+(()=>{const big=c.kits.length>8&&!(SV.open||{})[svKey(w,s)]&&!(SV.ren||'').startsWith(w+'|'+s+'|');return `<ul class="svpieces">${(big?c.kits.slice(0,6):c.kits).map((k,j)=>pieceRow(w,s,k,j)).join('')}</ul>${big?`<button class="lnk" data-svshow="${w}|${s}">Show all ${c.kits.length} pieces</button>`:c.kits.length>8?`<button class="lnk" data-svhide="${w}|${s}">Show fewer</button>`:''}`})():`<div class="meta">${r.kits.length?'This outfit will be removed from the save.':'Empty slot'}</div>`}
+      ${c.kits.length?`<div class="rtop">${figure(c.kits)}${bodyMap(c.kits)}</div>`+(()=>{const big=c.kits.length>4&&!(SV.open||{})[svKey(w,s)]&&!(SV.ren||'').startsWith(w+'|'+s+'|');return `<ul class="svpieces">${(big?c.kits.slice(0,3):c.kits).map((k,j)=>pieceRow(w,s,k,j)).join('')}</ul>${big?`<button class="lnk" data-svshow="${w}|${s}">Show all ${c.kits.length} pieces</button>`:c.kits.length>4?`<button class="lnk" data-svhide="${w}|${s}">Show fewer</button>`:''}`})():`<div class="meta">${r.kits.length?'This outfit will be removed from the save.':'Empty slot'}</div>`}
       ${c.kits.length?`<label class="meta" style="margin:0;display:flex;gap:6px;align-items:center">Name in game <select data-svname="${w}|${s}" style="flex:1;min-height:34px;padding-block:3px;font-size:13px">${titleOpts(c.label)}</select></label>`:''}${c.kits.length&&!SIMPLE?`<div class="meta" style="margin:0">${c.flag?`<span class="tag x">Outfit number ${c.flag}</span>`:'<span class="tag">Outfit number 0</span>'}${SIMPLE?'':`<button class="lnk" data-svflag="${w}|${s}">Turn ${c.flag?'off':'on'}</button>`}</div>`:''}
       <div class="acts">${c.kits.length?`<button class="btn ghost" data-svedit="${w}|${s}">Edit</button>`:''}<select data-svput="${w}|${s}"${s===D.hiddenSlot?' disabled title="The hidden slot is never shown in the game"':''} aria-label="Put an outfit in slot ${i+1}"><option value="">${c.kits.length?'Replace with…':'Put an outfit here…'}</option><option value="__fit"${fitOk?'':' disabled'}>Fitting room${fitOk?'':` (build a ${whoName(w)} outfit first)`}</option>${lib.length?`<optgroup label="My outfits">${lib.map(o=>`<option value="${esc(o.id)}">${esc(o.name)}</option>`).join('')}</optgroup>`:''}<optgroup label="Ready-made outfits">${D.outfits.filter(o=>o.who===w).map(o=>`<option value="ro:${esc(o.id)}">${esc(o.name)}${o.src==='leonida'?' (mission look)':o.src==='modded'?' (community)':''}</option>`).join('')}</optgroup></select>${c.kits.length?`<select data-svmore="${w}|${s}" aria-label="More actions for slot ${i+1}"><option value="">More…</option><option value="copy">Save a copy to My outfits</option><option value="strip">Make a stripped copy (no top or bottom)</option><option value="tests">Make test copies (one piece removed each)</option><optgroup label="Swap with another slot">${SaveLib.SLOTS.map((t,n)=>t===s?'':`<option value="swap:${t}">${t===D.hiddenSlot?'(Slot 6 not shown in game) ':''}Swap with ${slotLbl(w,t).toLowerCase()} · ${svCur(w,t).kits.length?esc(outName(svCur(w,t).label,svCur(w,t).name)):'empty'}</option>`).join('')}</optgroup></select><button class="btn red" data-svclear="${w}|${s}">Clear</button>`:''}${p?`<button class="btn red" data-svundo="${w}|${s}">Undo</button>`:''}</div></div>`}).join('');
   const oth=(SV.other||{})[w]||[], none=!SaveLib.SLOTS.some(s=>SV.sp[w][s].kits.length);
@@ -698,7 +770,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(d.rf){RF=d.rf;renderReady();return}
   if(d.ropen||d.rkeep){const o=D.outfits.find(x=>x.id===(d.ropen||d.rkeep));if(!o)return;
     if(d.rkeep){st.lib.push({id:'r'+Date.now().toString(36),who:o.who,slot:o.slot,label:o.label||'cbe62f7c',name:o.name,kits:o.kits.map(k=>k.slice())});persist();renderTicket();flash(`"${o.name}" saved to My outfits.`);return}
-    setWho(o.who==='jason'?'J':'L');st.kits=o.kits.map(([id,state])=>({id,state}));st.kits.forEach(k=>resolve(k.id));$('oname').value=o.name;render();$('ticket').scrollIntoView({behavior:'smooth'});flash(`"${o.name}" is in the fitting room. Change anything, then save it.`);return}
+    setWho(o.who==='jason'?'J':'L');st.kits=o.kits.map(([id,state])=>({id,state}));st.kits.forEach(k=>resolve(k.id));$('oname').value=o.name;$('olabel').innerHTML=titleOpts(o.label||'cbe62f7c');render();$('ticket').scrollIntoView({behavior:'smooth'});flash(`"${o.name}" is in the fitting room. Change anything, then save it.`);return}
   if(d.svwho){if(st.who!==d.svwho)setWho(d.svwho);return}
   if(b.id==='linkStop'){SV.link=null;renderLink();return}
   if(b.id==='linkPut'){const L=SV.link;if(!L)return;if(!st.kits.length){flash('The fitting room is empty. To empty the slot, use Clear on it instead.');return}
@@ -738,9 +810,15 @@ $('type').onchange=e=>{st.type=e.target.value;st.shown=PAGE;render()};
 $('tests').onclick=()=>{for(const o of D.tests){st.lib=st.lib.filter(x=>x.id!==o.id);st.lib.push({...o})}persist();renderTicket();flash('Added 4 test outfits each for Jason and Lucia.');};
 $('more').onclick=()=>{st.shown+=PAGE;render()};
 $('barBtn').onclick=()=>$('ticket').scrollIntoView({behavior:'smooth'});
-$('rndBtn').onclick=()=>{if(!D)return;const w=whoKey(),L=D.outfits.filter(o=>o.who===w&&o.tested&&!/^Nudist/.test(o.name));if(!L.length)return;const o=L[Math.floor(Math.random()*L.length)];RF='all';renderReady();const b=document.querySelector('[data-ropen="'+o.id+'"]');if(b)b.click()};
+$('rndBtn').onclick=()=>{if(!D)return;const w=whoKey(),L=D.outfits.filter(o=>o.who===w&&o.tested&&!/^Nudist/.test(o.name));if(!L.length)return;const o=L[Math.floor(Math.random()*L.length)];RF='all';RQ='';$('rq').value='';renderReady();const b=document.querySelector('[data-ropen="'+o.id+'"]');if(b)b.click()};
 $('undo').onclick=()=>{const p=st.undo.pop();if(p){st.kits=JSON.parse(p);render()}};
 $('tpl').onchange=e=>{const o=D.outfits.find(x=>x.id===e.target.value);if(!o)return;push();st.kits=o.kits.map(([id,state])=>({id,state}));st.editing=null;$('oname').value=o.name+' remix';$('oslot').value=o.slot;e.target.value='';render();};
+function renderFit(){const w=whoKey(),n=st.kits.length;$('fitFig').innerHTML=figure(st.kits.map(k=>[k.id,k.state]));
+  $('fitTxt').innerHTML=n?`<b>${n} piece${n===1?'':'s'}</b>${bodyMap(st.kits.map(k=>[k.id,k.state]))}`:`<b>Dress ${WHO[st.who]}</b><span class="meta">Add pieces and watch the mannequin fill in.</span>`;
+  const el=$('fitPut');el.hidden=!SV.S;if(!SV.S)return;el.disabled=!n;
+  el.innerHTML='<option value="">Put in a save slot…</option>'+[...SaveLib.SLOTS].sort((a,b)=>(slotNum(w,a)||99)-(slotNum(w,b)||99)).map(s=>{const c=svCur(w,s),lock=(SV.active||{})[w]===s||s===D.hiddenSlot;return `<option value="${s}"${lock?' disabled':''}>${slotLbl(w,s)}${lock?'':' · '+(c.kits.length?esc(outName(c.label,c.name)):'empty')}</option>`}).join('')}
+$('fitPut').onchange=e=>{const s=e.target.value,w=whoKey();if(!s||!st.kits.length)return;svSet(w,s,st.kits.map(x=>[x.id,x.state]),$('olabel').value||'cbe62f7c',$('oname').value.trim()||'Custom outfit');flash(`Added to ${whoName(w)}'s ${slotLbl(w,s).toLowerCase()}. Download your save when you're done.`)};
+$('rq').oninput=e=>{RQ=e.target.value;if(D)renderReady()};
 $('clear').onclick=()=>{if(st.kits.length)push();st.kits=[];st.editing=null;render()};
 $('rawAdd').onclick=()=>{const v=$('raw').value.trim();if(!v)return;const id=/^(0x)?[0-9a-f]{8}$/i.test(v)?v.toLowerCase().replace(/^0x/,''):joaat(v);
   if(st.kits.some(k=>k.id===id))return flash('That piece is already in the outfit.');
@@ -771,7 +849,7 @@ async function saveBlob(name,blob){const dl=window.claude?await window.claude.us
   if(dl)return dl.save({filename:name,data:blob});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
 $('expBtn').onclick=async()=>{if(!st.lib.length){flash('No outfits to export yet.');return}
   const names={};for(const o of st.lib)for(const [id] of o.kits){const it=BY[id],k=it?gkey(it):id;if(st.nick[k])names[id]=st.nick[k]}
-  const data={app:'G6SE',version:'0.2.5',outfits:st.lib.map(o=>({id:o.id,who:o.who,slot:o.slot,name:o.name,label:o.label||'cbe62f7c',kits:o.kits})),names};
+  const data={app:'G6SE',version:'0.3.0',outfits:st.lib.map(o=>({id:o.id,who:o.who,slot:o.slot,name:o.name,label:o.label||'cbe62f7c',kits:o.kits})),names};
   try{await saveBlob('G6SE outfits.json',new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));flash(`Exported ${st.lib.length} outfit${st.lib.length===1?'':'s'}.`)}catch(e){flash(e&&e.code==='declined'?'Export cancelled.':'Export did not go through. Try on a computer browser.')}};
 $('impFile').onchange=e=>{importFiles([...e.target.files]);e.target.value=''};
 let XN=null;
@@ -789,4 +867,24 @@ fetch('catalog.json').then(r=>r.json()).then(d=>{D=d;TESTED=new Set(d.outfits.fi
   fill();render();
 }).catch(()=>{$('count').textContent='The catalogue could not load. Reload the page to try again.'});
 }
-</script></body></html>
+</script>
+<script>
+/* Screens, theme and docked bars. Presentation only: never touches save data. */
+(()=>{const $=id=>document.getElementById(id),V={save:'My save',outfits:'Outfits',build:'Builder',mine:'Collection'};
+const go=(v,push)=>{if(!V[v])v='save';const ch=document.body.dataset.view!==v;document.body.dataset.view=v;$('viewName').textContent=V[v];
+  for(const b of $('nav').children)b.dataset.go===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
+  if(ch)scrollTo(0,0);if(push&&ch)try{history.pushState(null,'','#/'+v)}catch(e){}};
+const fromHash=()=>go(location.hash.slice(2));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go,true)});
+addEventListener('popstate',fromHash);fromHash();
+const nat=Element.prototype.scrollIntoView;
+for(const [id,v] of [['savep','save'],['ticket','build'],['rack','build'],['lib','mine']])$(id).scrollIntoView=function(){go(v,true);if(id!=='savep')nat.call(this,{block:'start'})};
+$('saveDl').addEventListener('click',()=>{go('save',true);scrollTo(0,0)});
+$('themeBtn').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('ob-theme',t)}catch(e){}};
+const sync=()=>{const off=$('saveLoaded').hidden||$('saveActions').classList.contains('idle');if($('saveActions').hidden!==off)$('saveActions').hidden=off;$('navDot').hidden=off;document.body.classList.toggle('hasdock',!off);document.body.classList.toggle('loaded',!$('saveLoaded').hidden)};
+const mo=new MutationObserver(sync);mo.observe($('saveLoaded'),{attributes:true,attributeFilter:['hidden']});mo.observe($('saveActions'),{attributes:true,attributeFilter:['class']});sync();
+new MutationObserver(()=>$('bar').classList.toggle('none',/^No/.test($('barTxt').textContent))).observe($('barTxt'),{childList:true});$('bar').classList.add('none');
+const mq=matchMedia('(max-width:900px)'),ft=document.querySelector('.side-ft'),place=()=>(mq.matches?document.querySelector('.app'):document.querySelector('.side')).appendChild(ft);place();addEventListener('resize',place);
+})();
+</script>
+</body></html>

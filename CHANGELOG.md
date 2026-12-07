@@ -1,5 +1,15 @@
 # Changelog
 
+## Beta 0.3.0 (2026-12-07)
+
+- New look: dark sunset theme with a light mode button.
+- Four screens instead of one long page: My save, Outfits, Builder and Collection. Phones get a bottom bar.
+- Outfits are picture cards with search and clear "Tested on PS5" badges.
+- A mannequin in the Builder shows which body areas your outfit covers.
+- Put an outfit in a save slot straight from the Builder. A download bar stays in view while you have changes.
+- Customizing a ready-made outfit keeps its in-game name.
+- The code that reads and writes saves is unchanged.
+
 ## Beta 0.2.5 (2026-12-07)
 
 - 21 new story-mission looks built from the game's own outfits (VCIA Takedown, The End of the Road, The Cartel Heist, Fresh Evidence, Maritime Disputes and more), tagged "Not tested".

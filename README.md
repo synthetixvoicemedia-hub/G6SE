@@ -6,7 +6,7 @@
 
 **Use it now:** https://synthetixvoicemedia-hub.github.io/G6SE/
 
-**Status:** Beta 0.2.5 · free to use · [☕ Support G6SE](https://buymeacoffee.com/g6se) · [💬 Discord](https://discord.gg/YCwBGYkCqS)
+**Status:** Beta 0.3.0 · free to use · [☕ Support G6SE](https://buymeacoffee.com/g6se) · [💬 Discord](https://discord.gg/YCwBGYkCqS)
 
 ## What it does
 
@@ -21,7 +21,7 @@
 1. Back up your save first (PS Plus cloud or a copy on a PC).
 2. Decrypt your GTA VI save with GarlicSaves.
 3. Open G6SE and drop in the `.zip` GarlicSaves gives you.
-4. Edit any outfit slot, then download the updated `.zip`.
+4. Edit any slot in My save, or pick one from Outfits or the Builder, then download the updated `.zip`.
 5. Encrypt and resign it with GarlicSaves, then send it back with GarlicTransfer.
 
 ## How sure are we? Proof tags
