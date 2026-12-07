@@ -1,5 +1,12 @@
 # Changelog
 
+## Beta 0.2.5 (2026-12-07)
+
+- 21 new story-mission looks built from the game's own outfits (VCIA Takedown, The End of the Road, The Cartel Heist, Fresh Evidence, Maritime Disputes and more), tagged "Not tested".
+- Lucia's Coming Home look from Chapter 1 in two versions, tested on PS5 by Save Garage.
+- Jason's hospital gown (Discharge Time).
+- New note on masks: wear the outfit from a car trunk to keep them on.
+
 ## Beta 0.2.4 (2026-12-05)
 
 - 196 pieces are now added in the wear state the game itself uses for them (from Save Garage 1.51.0 data), so custom outfits are less likely to be hidden.

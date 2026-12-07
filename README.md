@@ -6,12 +6,12 @@
 
 **Use it now:** https://synthetixvoicemedia-hub.github.io/G6SE/
 
-**Status:** Beta 0.2.4 · free to use · [☕ Support G6SE](https://buymeacoffee.com/g6se) · [💬 Discord](https://discord.gg/YCwBGYkCqS)
+**Status:** Beta 0.2.5 · free to use · [☕ Support G6SE](https://buymeacoffee.com/g6se) · [💬 Discord](https://discord.gg/YCwBGYkCqS)
 
 ## What it does
 
 - Edits the 10 saved-outfit slots each for Jason and Lucia.
-- 61 ready-made outfits: mission looks, costumes and custom or modded builds, with a "Surprise me" button that picks a random tested one (Mascot with fox or cat head, Operation Savage Glory, Cartel Heist, Soldier, Diver and more).
+- 84 ready-made outfits: mission looks, costumes and custom or modded builds, with a "Surprise me" button that picks a random tested one (Mascot with fox or cat head, Operation Savage Glory, Cartel Heist, Soldier, Diver and more).
 - 6,300+ clothing pieces with the game's real names and colours.
 - Lets you name an outfit with any of 3,982 in-game text names.
 - Warns you about pieces known to hide an outfit.
