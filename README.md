@@ -2,11 +2,11 @@
 
 ![G6SE](banner.jpg)
 
-**G6SE** is a free, browser-based outfit editor for GTA VI saves on PS5. Drop in a decrypted save, edit Jason's and Lucia's saved-outfit slots, and download it back. Nothing is uploaded: the save is read and written in your browser.
+**G6SE** is a free, browser-based outfit and garage editor for GTA VI saves on PS5. Drop in a decrypted save, edit Jason's and Lucia's saved-outfit slots, add police cars to your garages, and download it back. Nothing is uploaded: the save is read and written in your browser.
 
 **Use it now:** https://synthetixvoicemedia-hub.github.io/G6SE/
 
-**Status:** Beta 0.3.0 · free to use · [☕ Support G6SE](https://buymeacoffee.com/g6se) · [💬 Discord](https://discord.gg/YCwBGYkCqS)
+**Status:** Beta 0.4.0 · free to use · [☕ Support G6SE](https://buymeacoffee.com/g6se) · [💬 Discord](https://discord.gg/YCwBGYkCqS)
 
 ## What it does
 
@@ -15,6 +15,7 @@
 - 6,300+ clothing pieces with the game's real names and colours.
 - Lets you name an outfit with any of 3,982 in-game text names.
 - Warns you about pieces known to hide an outfit.
+- **Garage (new, experimental):** add police cars to your garages (46 police looks: police, sheriff, highway patrol, slicktops, ambulance and fire), replace a car with one, add a garage to park it in, or turn a car you own into a real police car. Runs Save Garage's own garage engine, unchanged, in your browser.
 
 ## How to use it
 
@@ -65,3 +66,17 @@ G6SE uses data from GPL-3.0 projects, so it is shared under the [GNU GPL-3.0](LI
 ## Disclaimer
 
 Made by AnonP42. A fan-made tool, not affiliated with or endorsed by Rockstar Games, Take-Two Interactive or Sony. Grand Theft Auto is a trademark of Take-Two Interactive. This repository contains no game files. Use at your own risk and always keep a backup of your save.
+
+## Garage
+
+The Garage screen runs [Save Garage](https://github.com/NotHGM/save-garage)'s garage engine (`garage.py` and the modules it needs) unchanged, inside the browser with [Pyodide](https://pyodide.org) (Python compiled to WebAssembly). Opening it downloads about 15 MB once. Every change goes through the engine's own `apply()`, which checks its result before returning it; G6SE then re-reads the save and keeps your outfit changes on top, so cars and outfits download together in one save.
+
+- **Tested on PS5:** tested by Save Garage's players, not by G6SE.
+- **Not tested / Experimental:** the engine offers them, nobody has confirmed them in game. Experimental ones are hidden until you tick "Show experimental".
+- **Real police car** (police spec): the siren works, but it may not refuel or take mods.
+
+The engine files, Pyodide and their licences are in [`garage/`](garage/README.md).
+
+Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage)
+
+G6SE is not Save Garage. It is a separate tool that includes Save Garage's engine unchanged; it is not the official Save Garage app and is not made, checked or supported by NotHGM. Save Garage's police car research credits [Neon Tide](https://github.com/NeonTideVI/neon-tide).

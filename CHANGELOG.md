@@ -1,5 +1,12 @@
 # Changelog
 
+## Beta 0.4.0 (2026-12-09)
+
+- New Garage screen (experimental): add police cars to your garages, replace a car with one, add a garage to park it in, or turn a car you own into a real police car. 46 police looks, 6 of them tested on PS5 by Save Garage's players.
+- The Garage runs Save Garage 1.56.0's garage engine, unchanged, in the browser (Pyodide 314.0.8). Files and licences in `garage/`.
+- Car and outfit changes download together in one save (`<name>_g6se.zip` when cars changed).
+- Credits: the attribution Save Garage's licence asks for, in the footer and README.
+
 ## Beta 0.3.0 (2026-12-07)
 
 - New look: dark sunset theme with a light mode button.
