@@ -1,5 +1,9 @@
 # Changelog
 
+## Beta 0.4.1 (2026-12-09)
+
+- Garage: if the engine doesn't download, it retries without the browser cache, then falls back to backup copies (Pyodide's official server, and the engine from jsDelivr). The error now names the step and file that failed, and the browser.
+
 ## Beta 0.4.0 (2026-12-09)
 
 - New Garage screen (experimental): add police cars to your garages, replace a car with one, add a garage to park it in, or turn a car you own into a real police car. 46 police looks, 6 of them tested on PS5 by Save Garage's players.

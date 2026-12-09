@@ -6,7 +6,7 @@
 
 **Use it now:** https://synthetixvoicemedia-hub.github.io/G6SE/
 
-**Status:** Beta 0.4.0 · free to use · [☕ Support G6SE](https://buymeacoffee.com/g6se) · [💬 Discord](https://discord.gg/YCwBGYkCqS)
+**Status:** Beta 0.4.1 · free to use · [☕ Support G6SE](https://buymeacoffee.com/g6se) · [💬 Discord](https://discord.gg/YCwBGYkCqS)
 
 ## What it does
 

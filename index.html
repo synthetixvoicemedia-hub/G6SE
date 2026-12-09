@@ -204,7 +204,7 @@ body.hasdock .app{padding-bottom:110px}
 </style><script>try{document.documentElement.dataset.theme=localStorage.getItem('ob-theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script></head><body class="simple" data-view="save">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g6sun" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="245"><stop offset="0" stop-color="#ffb35c"/><stop offset=".45" stop-color="#ff4f9a"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs></svg>
 <header class="side">
-  <div class="brand"><h1>G6SE</h1><span class="badge-b">Beta 0.4.0</span></div>
+  <div class="brand"><h1>G6SE</h1><span class="badge-b">Beta 0.4.1</span></div>
   <nav id="nav" aria-label="Sections">
     <button data-go="save" aria-current="page"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5zM8 3v6h7V3M8 21v-7h8v7"/></svg><span>My save</span><i id="navDot" hidden></i></button>
     <button data-go="outfits"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Outfits</span></button>
@@ -354,7 +354,7 @@ body.hasdock .app{padding-bottom:110px}
     <div id="garChanges" style="margin-top:14px"></div>
   </div>
 </section></div>
-<footer class="v v-save v-mine v-garage"><p style="margin:0 0 12px"><a class="bmc" href="https://buymeacoffee.com/g6se" target="_blank" rel="noopener">☕ Support G6SE: buy me a coffee</a> <a class="dsc" href="https://discord.gg/YCwBGYkCqS" target="_blank" rel="noopener">💬 Join the Discord</a></p><b>G6SE</b> Beta 0.4.0 · <b>Free to use</b>, made by AnonP42. A fan-made tool, not affiliated with or endorsed by Rockstar Games, Take-Two or Sony. Grand Theft Auto is a trademark of Take-Two Interactive. Use at your own risk and keep a backup of your save.<br>Licence: G6SE uses data from GPL-3.0 projects, so G6SE is shared under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL-3.0</a>. Its full source is on <a href="https://github.com/synthetixvoicemedia-hub/G6SE">GitHub</a>.<br>
+<footer class="v v-save v-mine v-garage"><p style="margin:0 0 12px"><a class="bmc" href="https://buymeacoffee.com/g6se" target="_blank" rel="noopener">☕ Support G6SE: buy me a coffee</a> <a class="dsc" href="https://discord.gg/YCwBGYkCqS" target="_blank" rel="noopener">💬 Join the Discord</a></p><b>G6SE</b> Beta 0.4.1 · <b>Free to use</b>, made by AnonP42. A fan-made tool, not affiliated with or endorsed by Rockstar Games, Take-Two or Sony. Grand Theft Auto is a trademark of Take-Two Interactive. Use at your own risk and keep a backup of your save.<br>Licence: G6SE uses data from GPL-3.0 projects, so G6SE is shared under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL-3.0</a>. Its full source is on <a href="https://github.com/synthetixvoicemedia-hub/G6SE">GitHub</a>.<br>
 Wardrobe catalogue, ready-made outfits and PS5 test findings from <a href="https://github.com/NotHGM/save-garage">Save Garage</a> (GPL-3.0) by NotHGM and its contributors (outfit research by marczukmichal, outfits shared by slaysohard). Outfit research from <a href="https://github.com/NeonTideVI/neon-tide">Neon Tide</a> (GPL-3.0). "Player can wear" checks from <a href="https://six.mics.dev">GTA VI Explorer</a> by Mic Scripts.
 Names from the <a href="https://github.com/NotHGM/gta6-hash-database">GTA 6 hash database</a> (MIT). Wardrobe structure notes from <a href="https://github.com/holdmysocks/SixNG">SixNG</a>.
 Extra costume piece names cracked for this tool from public model names.<br>Based on Save Garage by NotHGM (<a href="https://github.com/NotHGM/save-garage">https://github.com/NotHGM/save-garage</a>). The Garage runs Save Garage's engine, unchanged, under its GPL-3.0 licence and the additional terms in its NOTICE file (copied in G6SE's garage folder). G6SE is not Save Garage and is not made, checked or supported by NotHGM. Police car research in Save Garage credits <a href="https://github.com/NeonTideVI/neon-tide">Neon Tide</a>. Python in the browser by <a href="https://pyodide.org">Pyodide</a> (MPL-2.0).</footer>
@@ -868,7 +868,7 @@ async function saveBlob(name,blob){const dl=window.claude?await window.claude.us
   if(dl)return dl.save({filename:name,data:blob});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
 $('expBtn').onclick=async()=>{if(!st.lib.length){flash('No outfits to export yet.');return}
   const names={};for(const o of st.lib)for(const [id] of o.kits){const it=BY[id],k=it?gkey(it):id;if(st.nick[k])names[id]=st.nick[k]}
-  const data={app:'G6SE',version:'0.4.0',outfits:st.lib.map(o=>({id:o.id,who:o.who,slot:o.slot,name:o.name,label:o.label||'cbe62f7c',kits:o.kits})),names};
+  const data={app:'G6SE',version:'0.4.1',outfits:st.lib.map(o=>({id:o.id,who:o.who,slot:o.slot,name:o.name,label:o.label||'cbe62f7c',kits:o.kits})),names};
   try{await saveBlob('G6SE outfits.json',new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));flash(`Exported ${st.lib.length} outfit${st.lib.length===1?'':'s'}.`)}catch(e){flash(e&&e.code==='declined'?'Export cancelled.':'Export did not go through. Try on a computer browser.')}};
 $('impFile').onchange=e=>{importFiles([...e.target.files]);e.target.value=''};
 let XN=null;
@@ -919,13 +919,20 @@ def g6_apply(u8, arg):
 `;
 const $g=id=>document.getElementById(id), msg=(t,bad)=>{const e=$g('garMsg');e.textContent=t||'';e.style.color=bad?'var(--bad)':''};
 const tick=()=>new Promise(r=>setTimeout(r,40));
-const addScript=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('could not load the Python engine'));document.head.appendChild(s)});
-async function where(){try{const r=await fetch('garage/VERSION.txt',{cache:'no-store'});if(r.ok)return 'garage/'}catch(e){}return SITE}
-async function start(){if(py)return py;if(boot)return boot;boot=(async()=>{const B=await where();
-    msg('Loading Python, about 15 MB the first time…');if(!window.loadPyodide)await addScript(B+'pyodide/pyodide.js');
-    const p=await loadPyodide({indexURL:new URL(B+'pyodide/',location.href).href});
-    msg('Loading the garage engine…');const z=new Uint8Array(await(await fetch(B+'sgengine.zip')).arrayBuffer());
-    p.FS.writeFile('/home/pyodide/sgengine.zip',z);await p.runPythonAsync(PYCODE);py=p;return p})();
+const addScript=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{s.remove();no(new Error('could not download '+src.split('?')[0].split('/').slice(-3).join('/')))};document.head.appendChild(s)});
+const PYS=['garage/pyodide/',SITE+'pyodide/','https://cdn.jsdelivr.net/pyodide/v314.0.8/full/'];
+const ENG=['garage/sgengine.zip',SITE+'sgengine.zip','https://cdn.jsdelivr.net/gh/synthetixvoicemedia-hub/G6SE@main/garage/sgengine.zip'];
+const browser=()=>((navigator.userAgent||'').match(/(CriOS|FxiOS|EdgiOS|Edg|Chrome|Firefox)\/[\d.]+|Version\/[\d.]+( Mobile\/\w+)? Safari/)||[''])[0];
+async function loadPy(){let last='';for(const b of PYS)for(const bust of ['','?r='+Date.now()]){try{
+    if(!window.loadPyodide)await addScript(b+'pyodide.js'+bust);return await loadPyodide({indexURL:new URL(b,location.href).href})}
+  catch(e){last=e.message||String(e)}}throw new Error('Python: '+last)}
+async function getEngine(){let last='';for(const u of ENG)for(const bust of ['','?r='+Date.now()]){try{
+    const r=await fetch(u+bust,{cache:bust?'no-store':'default'});if(!r.ok)throw new Error('HTTP '+r.status+' for '+u.split('/').slice(-2).join('/'));return new Uint8Array(await r.arrayBuffer())}
+  catch(e){last=e.message||String(e)}}throw new Error('engine: '+last)}
+async function start(){if(py)return py;if(boot)return boot;boot=(async()=>{
+    msg('Loading Python, about 15 MB the first time…');const p=await loadPy();
+    msg('Loading the garage engine…');const z=await getEngine();
+    p.FS.writeFile('/home/pyodide/sgengine.zip',z);msg('Starting the garage engine…');await p.runPythonAsync(PYCODE);py=p;return p})();
   try{return await boot}catch(e){boot=null;throw e}}
 function run(fn,arg){py.globals.set('G6_IN',SV.S.b);py.globals.set('G6_ARG',JSON.stringify(arg||{}));return JSON.parse(py.runPython(fn+'(G6_IN, G6_ARG)'))}
 function takeOut(){const pr=py.globals.get('G6_OUT'),buf=pr.getBuffer('u8'),d=buf.data.slice();buf.release();pr.destroy();return d}
@@ -980,7 +987,7 @@ function spec(key,on){const v=(R.vehicles||[]).find(x=>x.key===key);if(!v)return
   act(()=>{const ch=apply({specs:[{key,police:on}],experimental:on&&!v.specTested});if(ch!==false)SV.gar.push({short:`${v.label} → ${on?'police':'normal'}`,long:`${v.label} turned into a ${on?'real police car (siren works; it may not refuel or take mods)':'normal car again'}`});return ch},
     on?`${v.label} is now a real police car. Written when you download.`:`${v.label} is a normal car again.`)}
 document.addEventListener('click',e=>{const t=e.target.closest('#garStart,#garAdd,#garUndo,[data-garspec]');if(!t)return;
-  if(t.id==='garStart'){(async()=>{$g('garStart').disabled=true;try{await start();read();msg('')}catch(err){msg('The garage engine didn\'t load: '+(err.message||err)+'. Check your connection and try again.',true)}$g('garStart').disabled=false;render()})()}
+  if(t.id==='garStart'){(async()=>{$g('garStart').disabled=true;try{await start();read();msg('')}catch(err){msg('The garage engine didn\'t load ('+(err.message||err)+(browser()?' · '+browser():'')+'). Reload the page and tap Open the garage again. If it keeps happening, post a screenshot of this message on Discord.',true)}$g('garStart').disabled=false;render()})()}
   else if(t.id==='garAdd')add();
   else if(t.id==='garUndo'){if(SV.gb){SV.S=SaveLib.load(SV.gb);SV.sp=SaveLib.slots(SV.S.text)}SV.gar=[];SV.gb=null;read();render();renderSave();msg('Car changes undone. Your outfit changes are kept.')}
   else{const [k,on]=t.dataset.garspec.split('|');spec(k,on==='1')}});
