@@ -356,7 +356,7 @@ body.hasdock .app{padding-bottom:110px}
     <h3>Add a vehicle</h3>
     <div class="chips" id="garChips" role="group" aria-label="Kind of car"></div>
     <label style="display:flex;flex-direction:row;gap:10px;align-items:center;margin:8px 0;font-size:14px;color:var(--mute)"><input type="checkbox" id="garExp"> Also show experimental cars and spots</label>
-    <div id="garAddBox"><div class="garbar"><span class="meta" id="garPick">Pick a car below.</span><label>Where<select id="garWhere"></select></label><label>Plate (optional)<input type="text" id="garPlate" maxlength="9" placeholder="VCP 077" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button class="btn" id="garAdd" disabled>Add car</button></div>
+    <div id="garAddBox"><div class="garbar"><span class="meta" id="garPick">Pick a car below.</span><label>Where<select id="garWhere"></select></label><label>Plate (G6 SE if empty)<input type="text" id="garPlate" maxlength="9" placeholder="G6 SE" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button class="btn" id="garAdd" disabled>Add car</button></div>
     <div id="garInfo" class="meta" style="display:block"></div>
     <div class="pgrid" id="garGrid" role="group" aria-label="Police cars"></div>
     </div>
@@ -1059,7 +1059,7 @@ async function act(fn,done){if(busy)return;busy=true;$g('garAdd').disabled=true;
   try{const r=fn();if(r===false)msg('Nothing to change: the save already has that.');else{read();msg(done);renderSave()}}
   catch(e){msg(e.message||String(e),true)}busy=false;ARMED='';render()}
 function add(){const L=looks().find(x=>x.id===PICK);let w=$g('garWhere').value;if(!L){msg('Pick a car first.',true);return}
-  const plate=$g('garPlate').value.trim().toUpperCase();
+  const typed=$g('garPlate').value.trim().toUpperCase(),plate=typed||'G6 SE';
   if(w==='auto'){const free=(R.spots||[]).filter(s=>s.free&&(exp()||!s.experimental)),s=free.find(x=>!x.ambient)||free[0];
     if(!s){msg('There is no free garage spot. Under Where, pick a car to replace or a garage to add.',true);return}w='spot:'+s.id}
   const car=L.special?{model:L.model}:{model:L.model,police:true};if(L.variant)car.variant=L.variant;if(plate)car.plate=plate;
@@ -1073,7 +1073,7 @@ function add(){const L=looks().find(x=>x.id===PICK);let w=$g('garWhere').value;i
       try{if(!s)throw new Error('The new garage has no free spot.');apply({add:[{...car,spot:s.id}],experimental:xp})}
       catch(e){SV.S=SaveLib.load(back);SV.sp=SaveLib.slots(SV.S.text);SV.gb=gb;throw e}at=`in the new ${propName(id)}`}
     else{apply({add:[{...car,spot:id}],experimental:xp});at=`in ${spot?spot.label+', spot '+(spot.index+1):'your garage'}`}
-    SV.gar.push({short:L.label,long:`${L.label} added ${at}${plate?', plate '+plate:''}${L.tested?'':xp?' (experimental)':' (not tested)'}`});$g('garPlate').value=''},`${L.label} added. It's written into the save when you download.`)}
+    SV.gar.push({short:L.label,long:`${L.label} added ${at}${typed?', plate '+typed:''}${L.tested?'':xp?' (experimental)':' (not tested)'}`});$g('garPlate').value=''},`${L.label} added. It's written into the save when you download.`)}
 function spec(key,on){const v=(R.vehicles||[]).find(x=>x.key===key);if(!v)return;
   act(()=>{const ch=apply({specs:[{key,police:on}],experimental:on&&!v.specTested});if(ch!==false)SV.gar.push({short:`${v.label} → ${on?'police':'normal'}`,long:`${v.label} turned into a ${on?'real police car (siren works; it may not refuel or take mods)':'normal car again'}`});return ch},
     on?`${v.label} is now a real police car. Written when you download.`:`${v.label} is a normal car again.`)}
