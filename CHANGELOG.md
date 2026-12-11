@@ -4,6 +4,7 @@
 
 - Military: the Rhino Tank and the Mammoth Patriot ('92 Patriot) can be added from a new "Military" filter. Save Garage's players confirmed both on a PS5 (they show in the phone's vehicle app and can be called); G6SE has not tested them. The Rhino is too big to drive out of a garage: call it with the app.
 - Livery: once one of them is in the save, "My police and military vehicles" has a Livery choice for it (the game's own liveries for that model). Experimental: nobody has tested a livery change on a PS5.
+- A vehicle added without a typed plate now gets the plate G6 SE (it was SAV GAR).
 
 ## Beta 0.7.1 (not released; test build)
 
