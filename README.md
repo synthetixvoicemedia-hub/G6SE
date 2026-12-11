@@ -6,7 +6,7 @@
 
 **Use it now:** https://synthetixvoicemedia-hub.github.io/G6SE/
 
-**Status:** Beta 0.5.0 · free to use · [☕ Support G6SE](https://buymeacoffee.com/g6se) · [💬 Discord](https://discord.gg/YCwBGYkCqS)
+**Status:** Beta 0.6.0 · free to use · [☕ Support G6SE](https://buymeacoffee.com/g6se) · [💬 Discord](https://discord.gg/YCwBGYkCqS)
 
 ## What it does
 
@@ -15,7 +15,7 @@
 - 6,300+ clothing pieces with the game's real names and colours.
 - Lets you name an outfit with any of 3,982 in-game text names.
 - Warns you about pieces known to hide an outfit.
-- **Characters (new, experimental):** give Lucia or Jason the face, hair and body of another story character (12 looks for Lucia, 20 for Jason), and put their default look back. Not yet tested on a PS5 by G6SE.
+- **Characters (new, experimental):** give Lucia or Jason the face, hair and body of another story character (about 90 looks for Lucia and 200 for Jason), and put their default look back. Not yet tested on a PS5 by G6SE.
 - **Garage (experimental):** add police cars to your garages (46 police looks: police, sheriff, highway patrol, slicktops, ambulance and fire), replace a car with one, add a garage to park it in, or turn a car you own into a real police car. Runs Save Garage's own garage engine, unchanged, in your browser.
 
 ## How to use it
@@ -80,10 +80,10 @@ The engine files, Pyodide and their licences are in [`garage/`](garage/README.md
 
 ## Characters
 
-The Characters screen changes the look stored for Lucia or Jason in the save: the look records, and for three looks also the outfit she wears, the render cache and the two outfit pointers. The character model is never changed. The looks (`looks.json`) and the write method come from [Save Garage](https://github.com/NotHGM/save-garage) 1.57.0 (`engine/charlooks.py`, `charlooksdata.py`, `charlooksworn.py`), ported to JavaScript in `index.html`; this part of G6SE is a modified version of that code, not Save Garage's own. Real people who appear in the game are left out.
+The Characters screen changes the look stored for Lucia or Jason in the save: the look records, the outfit the character wears, a render-cache entry for each drawn piece and the two outfit pointers. The character model is never changed. The looks (`looks.json`), the render-cache entries (`lookcache.json`) and the write method come from [Save Garage](https://github.com/NotHGM/save-garage) 1.58.0 (`engine/charlooks.py`, `charlooksdata.py`, `charlooksworn.py`, `charlooksnpc.py`, `charlookscache.py`), ported to JavaScript in `index.html`; this part of G6SE is a modified version of that code, not Save Garage's own. Real people who appear in the game are left out.
 
 - **Matches a working save:** written the same way as a community save that players report working. Not tested by G6SE.
-- **Not tested:** only the look records are written. The game may show it wrongly or put the old look back.
+- **Not tested:** built from the game's data and written the same fuller way. Nobody has confirmed these on a console.
 
 ## Pictures
 
