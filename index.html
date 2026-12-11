@@ -140,7 +140,7 @@ footer{max-width:1300px;margin:-64px auto 0;padding:0 max(5vw,16px) 110px;font-s
 body{background:radial-gradient(900px 480px at 85% -140px,var(--glow),transparent) no-repeat var(--bg)}
 h2,.side h1,#viewName,.rname{font-family:var(--disp);font-style:italic;font-weight:800;letter-spacing:.005em}
 h2{font-size:30px}
-body[data-view=save] .v:not(.v-save),body[data-view=outfits] .v:not(.v-outfits),body[data-view=build] .v:not(.v-build),body[data-view=mine] .v:not(.v-mine),body[data-view=garage] .v:not(.v-garage){display:none!important}
+body[data-view=save] .v:not(.v-save),body[data-view=outfits] .v:not(.v-outfits),body[data-view=build] .v:not(.v-build),body[data-view=mine] .v:not(.v-mine),body[data-view=garage] .v:not(.v-garage),body[data-view=chars] .v:not(.v-chars){display:none!important}
 .side{position:fixed;left:0;top:0;bottom:0;width:224px;background:var(--side);border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:28px;z-index:8}
 .side .brand{margin:0;padding:0 10px;gap:8px}.side h1{font-size:40px;line-height:1;background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:5px}
 #nav{display:grid;gap:4px}#nav button{position:relative;display:flex;align-items:center;gap:12px;border:0;background:none;color:var(--mute);font:600 15px Inter,sans-serif;padding:0 12px;min-height:48px;border-radius:12px;cursor:pointer;text-align:left}
@@ -155,7 +155,7 @@ body[data-view=save] .v:not(.v-save),body[data-view=outfits] .v:not(.v-outfits),
 .who button{min-width:84px}.who button[aria-pressed=true]{background:var(--sun);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35)}
 .hero,.savewrap,main,footer{padding-left:32px;padding-right:32px}.savewrap{padding-top:8px;padding-bottom:8px}
 .hero{order:1;padding-top:4px}.hero img{aspect-ratio:4.2/1;border-radius:20px}body.loaded .hero{display:none}
-.topbar{order:0}.sv-main{order:2}.sv-safe{order:1}main,.v-outfits,.v-mine,.v-garage{order:2}footer.v{order:9;margin-top:24px;padding-bottom:40px}
+.topbar{order:0}.sv-main{order:2}.sv-safe{order:1}main,.v-outfits,.v-mine,.v-garage,.v-chars{order:2}footer.v{order:9;margin-top:24px;padding-bottom:40px}
 .panel{border:1px solid var(--line);border-radius:20px}
 #readyp,#savep{padding:24px}
 .safety{border:0;border-left:4px solid #ffb35c;border-radius:14px}
@@ -186,7 +186,7 @@ body.hasdock .app{padding-bottom:110px}
 #saveStatus{margin:0 0 12px}
 @media(max-width:900px){
  .side{left:0;right:0;top:auto;bottom:0;width:auto;padding:0 8px env(safe-area-inset-bottom);border:0;border-top:1px solid var(--line);display:block}.side .brand{display:none}
- #nav{grid-template-columns:repeat(5,1fr);gap:0}#nav button{flex-direction:column;gap:2px;font-size:11px;padding:8px 0;min-height:60px;justify-content:center}#nav button[aria-current],#nav button:hover{background:none}#navDot{position:absolute;top:8px;left:calc(50% + 12px)}
+ #nav{grid-template-columns:repeat(6,1fr);gap:0}#nav button{flex-direction:column;gap:2px;font-size:11px;padding:8px 0;min-height:60px;justify-content:center}#nav button[aria-current],#nav button:hover{background:none}#navDot{position:absolute;top:8px;left:calc(50% + 12px)}
  .app>.side-ft{order:8;margin-top:16px;padding:0 16px}
  .app{margin-left:0;padding-bottom:90px}.topbar{padding:10px 16px}.who button{min-width:70px}.hero,.savewrap,main,footer{padding-left:16px;padding-right:16px}.hero img{aspect-ratio:3/1}
  .drop{padding:22px 18px}.howto{grid-template-columns:1fr}.panel{padding:16px}#savep{padding:16px}#areas{margin:10px -16px;padding:2px 16px}
@@ -204,13 +204,14 @@ body.hasdock .app{padding-bottom:110px}
 </style><script>try{document.documentElement.dataset.theme=localStorage.getItem('ob-theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script></head><body class="simple" data-view="save">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g6sun" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="245"><stop offset="0" stop-color="#ffb35c"/><stop offset=".45" stop-color="#ff4f9a"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs></svg>
 <header class="side">
-  <div class="brand"><h1>G6SE</h1><span class="badge-b">Beta 0.4.1</span></div>
+  <div class="brand"><h1>G6SE</h1><span class="badge-b">Beta 0.5.0</span></div>
   <nav id="nav" aria-label="Sections">
     <button data-go="save" aria-current="page"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5zM8 3v6h7V3M8 21v-7h8v7"/></svg><span>My save</span><i id="navDot" hidden></i></button>
     <button data-go="outfits"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Outfits</span></button>
     <button data-go="build"><svg viewBox="0 0 24 24"><path d="M10 7a2 2 0 1 1 2 2v3M12 12l9 6H3z"/></svg><span>Builder</span></button>
     <button data-go="mine"><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/></svg><span>Collection</span></button>
     <button data-go="garage"><svg viewBox="0 0 24 24"><path d="M3 13l2-6h14l2 6v6h-3v-2H6v2H3zM3 13h18M7 16h1M16 16h1"/></svg><span>Garage</span></button>
+    <button data-go="chars"><svg viewBox="0 0 24 24"><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 3-5 6-5s6 2 6 5M17 11a3 3 0 1 0 0-6M17 15c3 0 5 2 5 5"/></svg><span>Characters</span></button>
   </nav>
   <div class="side-ft">
     <div class="seg" id="mode" role="group" aria-label="Mode"><button data-mode="simple" aria-pressed="true">Simple</button><button data-mode="adv" aria-pressed="false">Advanced</button></div>
@@ -354,10 +355,24 @@ body.hasdock .app{padding-bottom:110px}
     <div id="garChanges" style="margin-top:14px"></div>
   </div>
 </section></div>
-<footer class="v v-save v-mine v-garage"><p style="margin:0 0 12px"><a class="bmc" href="https://buymeacoffee.com/g6se" target="_blank" rel="noopener">☕ Support G6SE: buy me a coffee</a> <a class="dsc" href="https://discord.gg/YCwBGYkCqS" target="_blank" rel="noopener">💬 Join the Discord</a></p><b>G6SE</b> Beta 0.4.1 · <b>Free to use</b>, made by AnonP42. A fan-made tool, not affiliated with or endorsed by Rockstar Games, Take-Two or Sony. Grand Theft Auto is a trademark of Take-Two Interactive. Use at your own risk and keep a backup of your save.<br>Licence: G6SE uses data from GPL-3.0 projects, so G6SE is shared under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL-3.0</a>. Its full source is on <a href="https://github.com/synthetixvoicemedia-hub/G6SE">GitHub</a>.<br>
+<div class="savewrap v v-chars"><section class="panel" id="chrp" aria-label="Characters"><h2>Play as another character</h2>
+  <p class="meta" style="display:block">Give Lucia or Jason the face, hair and body of another character from the story. The character itself is never swapped: only the look stored in your save changes, so missions and progress stay as they are. The looks and the method come from <a href="https://github.com/NotHGM/save-garage" target="_blank" rel="noopener">Save Garage</a> 1.57.0. Your save never leaves your device.</p>
+  <p class="note" style="display:block;margin:8px 0">🧪 Experimental. G6SE has not tested any of these on a PS5 yet. "Matches a working save" means the look is written the same way as a community save that players report working. "Not tested" looks may show wrongly, or the game may put the old look back. Keep a copy of your original save: that copy is the sure way back.</p>
+  <div id="chrNo" class="meta">Open your save on <button class="lnk" data-go="save">My save</button> first.</div>
+  <div id="chrMsg" role="status" class="meta" style="display:block"></div>
+  <div id="chrMain" hidden>
+    <label class="meta" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="chrOk"> I have a backup of this save and want to try experimental looks</label>
+    <h3>Lucia</h3><div id="chrNowL" class="meta" style="display:block"></div>
+    <div class="garform"><label>Look<select id="chrSelL"></select></label><button class="btn" id="chrGoL" data-chr="lucia" disabled>Apply to Lucia</button></div>
+    <h3>Jason</h3><div id="chrNowJ" class="meta" style="display:block"></div>
+    <div class="garform"><label>Look<select id="chrSelJ"></select></label><button class="btn" id="chrGoJ" data-chr="jason" disabled>Apply to Jason</button></div>
+    <div id="chrChanges" style="margin-top:14px"></div>
+  </div>
+</section></div>
+<footer class="v v-save v-mine v-garage v-chars"><p style="margin:0 0 12px"><a class="bmc" href="https://buymeacoffee.com/g6se" target="_blank" rel="noopener">☕ Support G6SE: buy me a coffee</a> <a class="dsc" href="https://discord.gg/YCwBGYkCqS" target="_blank" rel="noopener">💬 Join the Discord</a></p><b>G6SE</b> Beta 0.5.0 · <b>Free to use</b>, made by AnonP42. A fan-made tool, not affiliated with or endorsed by Rockstar Games, Take-Two or Sony. Grand Theft Auto is a trademark of Take-Two Interactive. Use at your own risk and keep a backup of your save.<br>Licence: G6SE uses data from GPL-3.0 projects, so G6SE is shared under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL-3.0</a>. Its full source is on <a href="https://github.com/synthetixvoicemedia-hub/G6SE">GitHub</a>.<br>
 Wardrobe catalogue, ready-made outfits and PS5 test findings from <a href="https://github.com/NotHGM/save-garage">Save Garage</a> (GPL-3.0) by NotHGM and its contributors (outfit research by marczukmichal, outfits shared by slaysohard). Outfit research from <a href="https://github.com/NeonTideVI/neon-tide">Neon Tide</a> (GPL-3.0). "Player can wear" checks from <a href="https://six.mics.dev">GTA VI Explorer</a> by Mic Scripts.
 Names from the <a href="https://github.com/NotHGM/gta6-hash-database">GTA 6 hash database</a> (MIT). Wardrobe structure notes from <a href="https://github.com/holdmysocks/SixNG">SixNG</a>.
-Extra costume piece names cracked for this tool from public model names.<br>Based on Save Garage by NotHGM (<a href="https://github.com/NotHGM/save-garage">https://github.com/NotHGM/save-garage</a>). The Garage runs Save Garage's engine, unchanged, under its GPL-3.0 licence and the additional terms in its NOTICE file (copied in G6SE's garage folder). G6SE is not Save Garage and is not made, checked or supported by NotHGM. Police car research in Save Garage credits <a href="https://github.com/NeonTideVI/neon-tide">Neon Tide</a>. Python in the browser by <a href="https://pyodide.org">Pyodide</a> (MPL-2.0).</footer>
+Extra costume piece names cracked for this tool from public model names.<br>Character looks (Characters screen): data and write method from Save Garage 1.57.0, ported to JavaScript for this tool.<br>Based on Save Garage by NotHGM (<a href="https://github.com/NotHGM/save-garage">https://github.com/NotHGM/save-garage</a>). The Garage runs Save Garage's engine, unchanged, under its GPL-3.0 licence and the additional terms in its NOTICE file (copied in G6SE's garage folder). G6SE is not Save Garage and is not made, checked or supported by NotHGM. Police car research in Save Garage credits <a href="https://github.com/NeonTideVI/neon-tide">Neon Tide</a>. Python in the browser by <a href="https://pyodide.org">Pyodide</a> (MPL-2.0).</footer>
 </div>
 <div class="svdock" id="saveActions"><span id="svCount" class="meta" style="margin:0">No changes yet</span>
       <div class="row" style="margin:0"><button class="btn red" id="saveReset">Undo all</button><button class="btn" id="saveDl">Download updated save</button></div></div>
@@ -806,7 +821,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
     $('oname').value=outName(c.label,c.name);$('oslot').value=slot;if([...$('olabel').options].some(o=>o.value===c.label))$('olabel').value=c.label;
     SV.link={w,s:slot,label:c.label,flag:c.flag};render();$('ticket').scrollIntoView({behavior:'smooth'});}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.svnick!==undefined){e.preventDefault();const b=document.querySelector('[data-svnicksave]');if(b)b.click()}});
-$('saveReset').onclick=()=>{SV.pend={};SV.warn=false;if(SV.gb){SV.S=SaveLib.load(SV.gb);SV.sp=SaveLib.slots(SV.S.text)}SV.gar=[];SV.gb=null;if(window.G6Garage)G6Garage.refresh();renderSave();svStatus('All changes undone.')};
+$('saveReset').onclick=()=>{SV.pend={};SV.warn=false;if(SV.gb){SV.S=SaveLib.load(SV.gb);SV.sp=SaveLib.slots(SV.S.text)}SV.gar=[];SV.gb=null;if(window.G6Garage)G6Garage.refresh();if(window.G6Chars)G6Chars.render();renderSave();svStatus('All changes undone.')};
 $('saveImport').onclick=()=>{let n=0;for(const w of ['jason','lucia'])for(const s of SaveLib.SLOTS){const c=svCur(w,s);if(!c.kits.length)continue;const id='save-'+w[0]+'-'+s;st.lib=st.lib.filter(x=>x.id!==id);
   st.lib.push({id,who:w,slot:s,label:c.label,name:outName(c.label,c.name)+' ('+slotLbl(w,s).toLowerCase()+')',kits:c.kits});n++}persist();renderTicket();renderSave();svStatus(`Copied ${n} outfit${n===1?'':'s'} to My outfits.`)};
 $('saveDl').onclick=async()=>{const writes=Object.entries(SV.pend).map(([k,p])=>{const [who,slot]=k.split('|');return{who,slot,kits:p.kits,label:p.label,flag:p.flag||0}});
@@ -868,7 +883,7 @@ async function saveBlob(name,blob){const dl=window.claude?await window.claude.us
   if(dl)return dl.save({filename:name,data:blob});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
 $('expBtn').onclick=async()=>{if(!st.lib.length){flash('No outfits to export yet.');return}
   const names={};for(const o of st.lib)for(const [id] of o.kits){const it=BY[id],k=it?gkey(it):id;if(st.nick[k])names[id]=st.nick[k]}
-  const data={app:'G6SE',version:'0.4.1',outfits:st.lib.map(o=>({id:o.id,who:o.who,slot:o.slot,name:o.name,label:o.label||'cbe62f7c',kits:o.kits})),names};
+  const data={app:'G6SE',version:'0.5.0',outfits:st.lib.map(o=>({id:o.id,who:o.who,slot:o.slot,name:o.name,label:o.label||'cbe62f7c',kits:o.kits})),names};
   try{await saveBlob('G6SE outfits.json',new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));flash(`Exported ${st.lib.length} outfit${st.lib.length===1?'':'s'}.`)}catch(e){flash(e&&e.code==='declined'?'Export cancelled.':'Export did not go through. Try on a computer browser.')}};
 $('impFile').onchange=e=>{importFiles([...e.target.files]);e.target.value=''};
 let XN=null;
@@ -962,7 +977,7 @@ function cars(){const vs=(R.vehicles||[]).filter(v=>v.where==='garage');
     const already=v.policeLook||v.policeVariant,conv=v.specEdit&&!v.policeSpec&&!already?`<button class="btn ghost" data-garspec="${esc(v.key)}|1">Make it a real police car</button>${v.specTested?'':' <span class="tag x">Experimental</span>'}`:
       v.specEdit&&v.policeSpec?`<button class="btn ghost" data-garspec="${esc(v.key)}|0">Make it a normal car again</button>`:'';
     return `<div class="svcard"><div class="hd"><b>${esc(v.label)}</b>${pol?`<span class="badge">${esc(pol)}</span>`:''}</div><div class="meta" style="margin:0">${esc(propName(v.property))}, spot ${(+v.spot||0)+1}${v.plate?' · plate '+esc(v.plate):''}</div>${conv?`<div class="acts">${conv}</div>`:''}</div>`}).join(''):'<p class="meta">No cars in your garages yet.</p>';
-  const g=SV.gar||[];$g('garChanges').innerHTML=g.length?`<b>Car changes, written when you download:</b><ul class="meta" style="display:block;margin:6px 0">${g.map(x=>`<li>${esc(x.long)}</li>`).join('')}</ul><button class="btn red" id="garUndo">Undo car changes</button>`:''}
+  const g=SV.gar||[];$g('garChanges').innerHTML=g.length?`<b>Car and character changes, written when you download:</b><ul class="meta" style="display:block;margin:6px 0">${g.map(x=>`<li>${esc(x.long)}</li>`).join('')}</ul><button class="btn red" id="garUndo">Undo car changes</button>`:''}
 function render(){const has=!!(SV&&SV.S);$g('garNo').hidden=has;$g('garBoot').hidden=!has||!!R;$g('garMain').hidden=!has||!R;if(!has||!R)return;
   const n=(R.vehicles||[]).length,f=(R.spots||[]).filter(s=>s.free&&!s.experimental).length;
   $g('garSum').innerHTML=R.problem?`<span class="note">The engine found a problem with this save's garage data, so cars can't be added: ${esc(R.problem)}</span>`:`${n} of the ${R.maxVehicles||40} vehicles the phone lists · ${f} free garage spot${f===1?'':'s'}`;
@@ -989,19 +1004,217 @@ function spec(key,on){const v=(R.vehicles||[]).find(x=>x.key===key);if(!v)return
 document.addEventListener('click',e=>{const t=e.target.closest('#garStart,#garAdd,#garUndo,[data-garspec]');if(!t)return;
   if(t.id==='garStart'){(async()=>{$g('garStart').disabled=true;try{await start();read();msg('')}catch(err){msg('The garage engine didn\'t load ('+(err.message||err)+(browser()?' · '+browser():'')+'). Reload the page and tap Open the garage again. If it keeps happening, post a screenshot of this message on Discord.',true)}$g('garStart').disabled=false;render()})()}
   else if(t.id==='garAdd')add();
-  else if(t.id==='garUndo'){if(SV.gb){SV.S=SaveLib.load(SV.gb);SV.sp=SaveLib.slots(SV.S.text)}SV.gar=[];SV.gb=null;read();render();renderSave();msg('Car changes undone. Your outfit changes are kept.')}
+  else if(t.id==='garUndo'){if(SV.gb){SV.S=SaveLib.load(SV.gb);SV.sp=SaveLib.slots(SV.S.text)}SV.gar=[];SV.gb=null;read();render();renderSave();if(window.G6Chars)G6Chars.render();msg('Car and character changes undone. Your outfit changes are kept.')}
   else{const [k,on]=t.dataset.garspec.split('|');spec(k,on==='1')}});
 document.addEventListener('change',e=>{if(!R)return;if(e.target.id==='garExp')fill();else if(e.target.id==='garLook'||e.target.id==='garWhere')info()});
 function refresh(){if(py&&SV.S){try{read()}catch(e){R=null}}else R=py?R:null;if(!SV.S)R=null;render()}
 return {render,refresh};})();
 window.G6Garage=Garage;
+/* ===== Characters (Beta 0.5.0, experimental) ===== */
+/* Character looks (experimental). A JavaScript port of the write in Save Garage 1.57.0's engine/charlooks.py
+   (GPL-3.0, NotHGM, https://github.com/NotHGM/save-garage). Data: looks.json, built from Save Garage's data files.
+   The character model is never changed: only the look records, the worn record, the render cache and the two
+   outfit pointers of the character's own entry. */
+function makeCharLooks(L, SaveLib) {
+  const GROUP = { head: 'face', eyes: 'face', eyecaps: 'face', teeth: 'face', brows: 'face', lashes: 'face', overlay: 'face',
+    complexion: 'face', decal: 'face', hair: 'hair', haircolour: 'hair', hands: 'body', feet: 'body', build: 'body', shape: 'body', tattoo: 'body' };
+  const GROUPS = ['face', 'hair', 'body'], BASE = '44e21c90', WORN = '9d26590d';
+  const WHOKEY = { jason: '0x072b3ff4', lucia: '0xd058819f' };
+  const OUTFIT_SLOTS = new Set(['563e915a', '6d89bedc', '880274e1', '9c0b9d3b', '9dc7a0b3', 'a1205245', 'b8a05664', 'ca6379ea', 'e251a9c6', 'fd375f91', 'fefd631d']);
+  const KEEP_ROLES = new Set(['overlay', 'eyecaps', 'teeth', 'decal', 'tattoo']), KEEP_KITS = new Set(['c4a50ff5', '776b20b8', '72c83830']);
+  const K_ACTIVE = '$0x6a7e136d', K_LAST = '$0x8272bc03', K_CACHE = '$0xcabbe057';
+  const CA = 12, CB = 10, CN = 23;
+  const EMPTY = '{"$0x65121749":{"$data":"0x00000000"},"$0x080eec39":{"$data":"0x00000000"},"$0xebacf18c":[],"$0xb53667be":{"$data":"0x00000000"},"$0x5ecf9331":{"$data":"0x00000000"},"$0xc4d75d79":255,"$0xf4fb3dec":255,"$0xab5d2a85":255,"$0xa41d353b":15,"$0xe13ebaf8":{"$data":"0x00000000"},"$0x12f85293":[],"$0x9a289423":[]}';
+  const HAIR = new Set(L.hair), BEARD = new Set(L.beard), FACE = new Set(L.face);
+  const PRESETS = {}, PRESET_KITS = {}, CW = L.presets.filter(p => p.confirmed);
+  for (const p of L.presets) { PRESETS[p.who + '|' + p.id] = p; for (const g of GROUPS) for (const [k] of p[g]) if (!(k in PRESET_KITS)) PRESET_KITS[k] = g; }
+  const CW_CACHE = L.cache, inCache = k => Object.prototype.hasOwnProperty.call(CW_CACHE, k) || LOOK_ONLY.has(k);
+  const LOOK_ONLY = new Set(L.lookOnly);                      // kits of a confirmed look that G6SE doesn't offer: removed, never written
+  const CW_LOOK = new Set([...LOOK_ONLY]); for (const p of CW) for (const g of GROUPS) for (const [k] of p[g]) CW_LOOK.add(k);
+  const ZRANK = {}, ARANK = {};
+  for (const p of CW) { p.zone.forEach((k, i) => { if (!(k in ZRANK)) ZRANK[k] = i; }); p.after.forEach((k, i) => { if (!(k in ARANK)) ARANK[k] = i; }); }
+  const err = (code, detail) => Object.assign(new Error(code), { code, detail });
+  const roleOf = (who, k) => L.own[who][k] || L.roles[k];
+  function groupOf(who, k) {
+    const r = roleOf(who, k); if (r) return GROUP[r];
+    if (k in PRESET_KITS) return PRESET_KITS[k];
+    if (who === 'jason' && BEARD.has(k)) return 'face';
+    if (HAIR.has(k) || BEARD.has(k)) return 'hair';
+    if (FACE.has(k)) return 'face';
+    return null;
+  }
+  const lookGroup = (who, k, p) => (p.confirmed && (KEEP_KITS.has(k) || KEEP_ROLES.has(L.own[who][k]))) ? null : groupOf(who, k);
+  const isHead = (who, k) => { const r = roleOf(who, k); return r === 'head' || r === 'eyes'; };
+  const kitText = ([k, s]) => '{"$0x65121749":{"$data":"0x' + k + '"},"$0x3eaddcd7":{"$data":"0x' + s + '"}}';
+  const same = (a, b) => a.length === b.length && a.every((x, i) => x[0] === b[i][0] && x[1] === b[i][1]);
+  function reskin(who, kits, p, parts) {
+    const out = [], done = new Set();
+    for (const [k, s] of kits) {
+      const g = lookGroup(who, k, p);
+      if (g && parts.includes(g)) { if (!done.has(g)) { done.add(g); for (const x of p[g]) out.push([x[0], x[1]]); } continue; }
+      out.push([k, s]);
+    }
+    return out;
+  }
+  function wornFor(who, kits, p, parts) {
+    const groups = parts.filter(g => GROUPS.includes(g));
+    if (!p.confirmed) {
+      if (kits.some(([k]) => isHead(who, k) && !CW_LOOK.has(k))) return reskin(who, kits, p, groups);
+      return kits.filter(([k]) => !(CW_LOOK.has(k) && groups.includes(PRESET_KITS[k] || GROUP[L.roles[k]])));
+    }
+    const drop = new Set(kits.filter(([k]) => groups.includes(lookGroup(who, k, p))).map(x => x[0]));
+    if (parts.includes('outfit')) for (const [k] of kits) if (lookGroup(who, k, p) === null) drop.add(k);
+    const out = kits.filter(([k]) => !drop.has(k)), have = new Set(out.map(x => x[0])), fit = new Set(p.outfit);
+    for (const x of p.worn) if (!have.has(x[0]) && (fit.has(x[0]) ? parts.includes('outfit') : groups.includes(PRESET_KITS[x[0]]))) out.push([x[0], x[1]]);
+    return out;
+  }
+  const kitId = e => { const m = /^\{"\$0x65121749":\{"\$data":"0x([0-9a-f]{8})"\}/.exec(e); if (!m) throw err('looks_layout', 'cache'); return m[1]; };
+  function cacheFor(entries, worn) {
+    if (entries.length < CN) throw err('looks_layout', 'cache');
+    const ours = [...new Set(worn.map(x => x[0]))].filter(k => Object.prototype.hasOwnProperty.call(CW_CACHE, k));
+    let d = null, best = -1;
+    for (const p of CW) { const s = new Set([...p.zone, ...p.after]); const n = ours.filter(k => s.has(k)).length; if (n > best) { best = n; d = p; } }
+    const zr = {}, ar = {}; if (d) { d.zone.forEach((k, i) => zr[k] = i); d.after.forEach((k, i) => ar[k] = i); }
+    const inZone = k => (k in zr || k in ar) ? (k in zr) : (k in ZRANK);
+    const rank = (a, b) => (a[0] - b[0]) || (a[1] - b[1]);
+    const zone = ours.filter(inZone).map((k, i) => [[zr[k] ?? 99, ZRANK[k] ?? 99, i], k]).sort((a, b) => rank(a[0], b[0]) || a[0][2] - b[0][2]).map(x => x[1]);
+    const after = ours.filter(k => !inZone(k)).map((k, i) => [[ar[k] ?? 99, ARANK[k] ?? 99, i], k]).sort((a, b) => rank(a[0], b[0]) || a[0][2] - b[0][2]).map(x => x[1]);
+    const rest = entries.slice(CA, CA + CB).concat(entries.slice(CA + CB + 1));
+    const user = rest.filter(e => kitId(e) !== '00000000' && !inCache(kitId(e)));
+    const seq = zone.map(k => CW_CACHE[k]).concat(user, after.map(k => CW_CACHE[k]));
+    const zb = seq.slice(0, CB); while (zb.length < CB) zb.push(EMPTY);
+    return entries.slice(0, CA).concat(zb, [entries[CA + CB]], seq.slice(CB));
+  }
+  function splitList(t, open) {                                // top-level elements of the JSON array that opens at t[open] === '['
+    const els = []; let depth = 0, st = open + 1, i = open + 1, str = false;
+    for (; i < t.length; i++) {
+      const c = t[i];
+      if (str) { if (c === '\\') i++; else if (c === '"') str = false; continue; }
+      if (c === '"') str = true;
+      else if (c === '{' || c === '[') depth++;
+      else if (c === '}' || c === ']') { if (depth === 0) { if (i > st) els.push(t.slice(st, i)); return { els, end: i + 1 }; } depth--; }
+      else if (c === ',' && depth === 0) { els.push(t.slice(st, i)); st = i + 1; }
+    }
+    throw err('looks_layout', 'cache');
+  }
+  function entryOf(text, sp, who) {                             // where this character's cache and pointers are
+    const recs = sp[who], lastZ = Math.max(...Object.values(recs).map(r => r.z));
+    const limit = who === 'jason' ? Math.min(...Object.values(sp.lucia).map(r => r.a)) : text.length;
+    const out = { ptr: {}, cache: null };
+    for (const k of [K_ACTIVE, K_LAST]) {
+      const re = new RegExp('"' + k.replace('$', '\\$') + '":\\{"\\$data":"0x([0-9a-f]{8})"\\}', 'g'); re.lastIndex = lastZ;
+      const m = re.exec(text); if (m && m.index < limit) out.ptr[k] = { a: m.index, z: m.index + m[0].length, v: m[1] };
+    }
+    const tag = '"' + K_CACHE + '":[', c = text.indexOf(tag, lastZ);
+    if (c >= 0 && c < limit) { const open = c + tag.length - 1, r = splitList(text, open); out.cache = { a: open, z: r.end, els: r.els }; }
+    return out;
+  }
+  function lookRecords(sp, who) {
+    return Object.entries(sp[who]).filter(([slot, r]) => !OUTFIT_SLOTS.has(slot) && slot !== WORN && r.kits.some(([k]) => isHead(who, k))).map(([slot, r]) => ({ slot, r }));
+  }
+  function now(sp, who) {
+    const recs = lookRecords(sp, who); if (!recs.length) return null;
+    const heads = new Set(); for (const { r } of recs) for (const [k] of r.kits) if (isHead(who, k)) heads.add(k);
+    const found = new Set();
+    for (const p of L.presets) if (p.who === who && p.id !== 'own' && p.face.some(([k]) => roleOf(who, k) === 'head' && heads.has(k))) found.add(p.id);
+    if (found.size === 1) return [...found][0];
+    if (found.size) return 'mixed';
+    const foreign = recs.some(({ r }) => r.kits.some(([k]) => (k in PRESET_KITS || CW_LOOK.has(k)) && !(k in L.own[who])));
+    return foreign ? 'mixed' : 'own';
+  }
+  function read(S) {
+    const sp = SaveLib.slots(S.text), out = {};
+    for (const who of ['lucia', 'jason']) {
+      const recs = lookRecords(sp, who);
+      out[who] = { records: recs.map(x => x.slot), now: now(sp, who), problem: recs.length ? null : 'no_look' };
+    }
+    return out;
+  }
+  const recText = (slot, r, kits) => '{"$key":"0x' + slot + '","$0xfb5bb20d":[' + kits.map(kitText).join(',') + '],"$0x890aca98":[],"$0xce95106e":{"$data":"0x' + r.label + '"},"$0xd690d968":' + r.flag + '}';
+  function planFor(text, who, p) {
+    const sp = SaveLib.slots(text), parts = p.confirmed ? ['face', 'hair', 'body', 'outfit'] : ['face', 'hair', 'body'];
+    const recs = lookRecords(sp, who); if (!recs.length) throw err('no_look');
+    const cuts = [], want = {};
+    for (const { slot, r } of recs) { const neu = reskin(who, r.kits, p, GROUPS); if (!same(neu, r.kits)) { cuts.push([r.a, r.z, recText(slot, r, neu)]); want[slot] = neu; } }
+    const E = entryOf(text, sp, who), w = sp[who][WORN], info = {};
+    if (!w) { if (p.confirmed) throw err('looks_layout', WORN); return { cuts, want, info }; }
+    const neu = wornFor(who, w.kits, p, parts);
+    if (!same(neu, w.kits)) { cuts.push([w.a, w.z, recText(WORN, w, neu)]); want[WORN] = neu; }
+    if (E.cache) {
+      const had = E.cache.els.some(e => inCache(kitId(e)));
+      if (neu.some(([k]) => inCache(k)) || had) {
+        const got = cacheFor(E.cache.els, neu);
+        if (!had) { const back = cacheFor(got, neu.filter(x => !inCache(x[0]))); if (back.join(',') !== E.cache.els.join(',')) throw err('looks_layout', 'cache'); }
+        if (got.join(',') !== E.cache.els.join(',')) { cuts.push([E.cache.a, E.cache.z, '[' + got.join(',') + ']']); info.cache = got; }
+      }
+    } else if (neu.some(([k]) => inCache(k))) throw err('looks_layout', 'cache');
+    if (p.confirmed) for (const k of [K_ACTIVE, K_LAST]) if (E.ptr[k] && E.ptr[k].v !== WORN) { cuts.push([E.ptr[k].a, E.ptr[k].z, '"' + k + '":{"$data":"0x' + WORN + '"}']); (info.ptr = info.ptr || {})[k] = WORN; }
+    return { cuts, want, info };
+  }
+  function rebuild(S, t) {                                      // the save with its appearance section replaced (as SaveLib.write builds it)
+    const toBytes = s => { const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
+    const secs = S.secs.slice(); secs[S.idx] = toBytes(t);
+    let len = S.head.length; secs.forEach((s, i) => { len += s.length + (i < secs.length - 1 ? S.gaps[i].length : 0); }); len += S.tail.length;
+    const pad = 2 + ((-(len + 2)) % 16 + 16) % 16, total = Math.max(len + pad, S.b.length), out = new Uint8Array(total), dv = new DataView(out.buffer);
+    out.set(S.head, 0); let p = S.head.length; const ents = S.ents.map(e => e.slice());
+    secs.forEach((s, i) => { ents[i][3] = p; ents[i][4] = s.length; out.set(s, p); p += s.length; if (i < secs.length - 1) { out.set(S.gaps[i], p); p += S.gaps[i].length; } });
+    out.set(S.tail, p);
+    ents.forEach((e, i) => e.forEach((v, k) => dv.setUint32(16 + 20 * i + 4 * k, v, true)));
+    const back = SaveLib.load(out.buffer); if (back.text !== t) throw err('verify_failed');
+    for (let i = 0; i < secs.length; i++) if (i !== S.idx) { const a = back.secs[i], b = S.secs[i]; if (a.length !== b.length) throw err('verify_failed'); for (let j = 0; j < a.length; j++) if (a[j] !== b[j]) throw err('verify_failed'); }
+    return out;
+  }
+  function apply(S, who, id) {                                   // -> Uint8Array, or null when the save already holds that look
+    const p = PRESETS[who + '|' + id]; if (!p) throw err('not_offered');
+    if (id !== 'own' && now(SaveLib.slots(S.text), who) === id) return null;   // the save already holds this look: left as it is
+    const t = S.text, { cuts, want, info } = planFor(t, who, p);
+    if (!cuts.length) return null;
+    let t2 = t; for (const [a, z, neu] of cuts.slice().sort((x, y) => y[0] - x[0])) t2 = t2.slice(0, a) + neu + t2.slice(z);
+    let exp, got; try { exp = JSON.parse(t); got = JSON.parse(t2); } catch (e) { throw err('verify_failed'); }
+    const e = exp['$0x7a47cb05']['$0x9653b39d']['$0x32fe6867'].find(x => x['$key'] === WHOKEY[who]);
+    for (const r of e['$0x05d6ce7c']) { const s = r && r['$key'] ? r['$key'].slice(2) : null; if (s && want[s]) r['$0xfb5bb20d'] = want[s].map(([k, st]) => ({ '$0x65121749': { '$data': '0x' + k }, '$0x3eaddcd7': { '$data': '0x' + st } })); }
+    if (info.cache) e[K_CACHE] = info.cache.map(x => JSON.parse(x));
+    for (const k in (info.ptr || {})) e[k] = { '$data': '0x' + info.ptr[k] };
+    if (JSON.stringify(exp) !== JSON.stringify(got)) throw err('verify_failed');
+    if (planFor(t2, who, p).cuts.length) throw err('verify_failed');   // the same edit again changes nothing
+    return rebuild(S, t2);
+  }
+  return { read, apply, presets: who => L.presets.filter(p => p.who === who), find: (who, id) => PRESETS[who + '|' + id] };
+}
+const Chars=(()=>{let CL=null,loading=null,busy=false;
+const $c=id=>document.getElementById(id),msg=(t,bad)=>{const e=$c('chrMsg');e.textContent=t||'';e.style.color=bad?'var(--bad)':''};
+const ERR={no_look:'This save does not store a face for that character yet (it is from very early in the story). Play a little further, save, and try again.',
+  looks_layout:'This save\'s look data isn\'t shaped the way G6SE expects, so nothing was changed.',verify_failed:'G6SE\'s own check after the change failed, so nothing was changed.',not_offered:'That look isn\'t offered.'};
+const NAME={lucia:'Lucia',jason:'Jason'},SEL={lucia:'chrSelL',jason:'chrSelJ'},NOW={lucia:'chrNowL',jason:'chrNowJ'},GO={lucia:'chrGoL',jason:'chrGoJ'};
+function boot(){if(CL)return Promise.resolve(CL);if(!loading)loading=fetch('looks.json').then(r=>{if(!r.ok)throw new Error('the looks list did not download');return r.json()}).then(L=>{CL=makeCharLooks(L,SaveLib);return CL}).catch(e=>{loading=null;throw e});return loading}
+function fill(who){const sel=$c(SEL[who]),keep=sel.value,ps=CL.presets(who),opt=p=>`<option value="${esc(p.id)}">${esc(p.name)}${p.about?' ('+esc(p.about)+')':''}</option>`,grp=(t,a)=>a.length?`<optgroup label="${t}">${a.map(opt).join('')}</optgroup>`:'';
+  sel.innerHTML=grp('Matches a working save',ps.filter(p=>p.confirmed))+grp('Not tested yet',ps.filter(p=>!p.confirmed&&p.id!=='own'))+grp('Put back',ps.filter(p=>p.id==='own'));if(keep)sel.value=keep}
+function render(){const has=!!(SV&&SV.S);$c('chrNo').hidden=has;$c('chrMain').hidden=!has||!CL;if(!has){msg('');return}
+  if(!CL){msg('Loading the looks list…');boot().then(()=>{msg('');render()},e=>msg('The looks list didn\'t load ('+(e.message||e)+'). Check your connection and open this screen again.',true));return}
+  let st;try{st=CL.read(SV.S)}catch(e){msg(ERR.looks_layout,true);$c('chrMain').hidden=true;return}
+  const ok=$c('chrOk').checked;
+  for(const who of ['lucia','jason']){if(!$c(SEL[who]).options.length)fill(who);const c=st[who],p=c.now&&c.now!=='own'&&c.now!=='mixed'?CL.find(who,c.now):null;
+    $c(NOW[who]).textContent=c.problem?ERR.no_look:c.now==='own'?`${NAME[who]} has ${who==='lucia'?'her':'his'} own look in this save.`:p?`${NAME[who]} has the ${p.name} look in this save.`:`${NAME[who]} has a look G6SE doesn't know, or parts of several.`;
+    $c(GO[who]).disabled=!ok||busy||!!c.problem}
+  const g=(SV.gar||[]).filter(x=>x.chr);$c('chrChanges').innerHTML=g.length?`<b>Character changes, written when you download:</b><ul class="meta" style="display:block;margin:6px 0">${g.map(x=>`<li>${esc(x.long)}</li>`).join('')}</ul><p class="meta" style="display:block">To drop them, tap Undo all on My save.</p>`:''}
+function apply(who){if(busy||!CL||!SV.S)return;const id=$c(SEL[who]).value,p=CL.find(who,id);if(!p){msg('Pick a look first.',true);return}
+  busy=true;msg('Working…');setTimeout(()=>{try{const out=CL.apply(SV.S,who,id);
+      if(!out)msg(`Nothing to change: ${NAME[who]} already has that look in this save.`);
+      else{if(!SV.gb)SV.gb=SV.S.b.slice();SV.S=SaveLib.load(out.buffer);SV.sp=SaveLib.slots(SV.S.text);const _o=svOthers(SV.S.text);SV.other=_o;SV.active=_o.active;
+        (SV.gar=SV.gar||[]).push({chr:true,short:`${NAME[who]} → ${p.name}`,long:`${NAME[who]}: ${p.name}${id==='own'?'':' look'} (${p.confirmed?'matches a working save, not tested by G6SE':'not tested'})`});
+        if(window.G6Garage)G6Garage.refresh();renderSave();msg(`${p.name}${id==='own'?'':' look'} set for ${NAME[who]}. It's written into the save when you download on My save.`)}}
+    catch(e){msg(ERR[e.code]||('Something went wrong ('+(e.message||e)+'). Nothing was changed.'),true)}busy=false;render()},40)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-chr]');if(t)apply(t.dataset.chr)});
+document.addEventListener('change',e=>{if(e.target.id==='chrOk')render()});
+return {render};})();
+window.G6Chars=Chars;
 
 }
 </script>
 <script>
 /* Screens, theme and docked bars. Presentation only: never touches save data. */
-(()=>{const $=id=>document.getElementById(id),V={save:'My save',outfits:'Outfits',build:'Builder',mine:'Collection',garage:'Garage'};
-const go=(v,push)=>{if(!V[v])v='save';const ch=document.body.dataset.view!==v;document.body.dataset.view=v;$('viewName').textContent=V[v];if(v==='garage'&&window.G6Garage)G6Garage.render();
+(()=>{const $=id=>document.getElementById(id),V={save:'My save',outfits:'Outfits',build:'Builder',mine:'Collection',garage:'Garage',chars:'Characters'};
+const go=(v,push)=>{if(!V[v])v='save';const ch=document.body.dataset.view!==v;document.body.dataset.view=v;$('viewName').textContent=V[v];if(v==='garage'&&window.G6Garage)G6Garage.render();if(v==='chars'&&window.G6Chars)G6Chars.render();
   for(const b of $('nav').children)b.dataset.go===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
   if(ch)scrollTo(0,0);if(push&&ch)try{history.pushState(null,'','#/'+v)}catch(e){}};
 const fromHash=()=>go(location.hash.slice(2));

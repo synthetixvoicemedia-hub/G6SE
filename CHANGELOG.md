@@ -1,5 +1,14 @@
 # Changelog
 
+## Beta 0.5.0 (2026-12-10)
+
+- New Characters screen (experimental): give Lucia or Jason the face, hair and body of another story character. 12 looks for Lucia and 20 for Jason, plus each one's default look to put back.
+- Three of Lucia's looks (Mandy, Vicki, Valentina) are written the same way as community saves that players report working: look records, the outfit she wears, the render cache and the two outfit pointers. The rest write the look records only and are marked "Not tested".
+- G6SE has not tested any look on a PS5 yet. Every change is checked before it is kept: only the planned records, cache and pointers may differ, and every other part of the save must be byte for byte the same.
+- The looks and the write method come from Save Garage 1.57.0 (GPL-3.0), ported to JavaScript so the screen needs no extra download. Data in `looks.json`.
+- Real people who appear in the game are not offered.
+- Character, car and outfit changes download together in one save. Undo all drops them together.
+
 ## Beta 0.4.1 (2026-12-09)
 
 - Garage: if the engine doesn't download, it retries without the browser cache, then falls back to backup copies (Pyodide's official server, and the engine from jsDelivr). The error now names the step and file that failed, and the browser.
