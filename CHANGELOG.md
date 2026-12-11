@@ -10,6 +10,7 @@
 - My save opens with the drop box first; the backup note and the tested list sit under it.
 - Characters and police cars are picked from cards. Police car cards show a picture of the model (from GTA Wiki by way of Save Garage; each is credited in `art/CREDITS.md`). Character cards have a picture slot waiting for testers' screenshots.
 - Screens use plain `#name` addresses (old `#/name` links still open).
+- A short note on every page load says G6SE is free and offers an optional tip. It closes with one tap and locks nothing.
 - Character, car and outfit changes download together in one save. Undo all drops them together.
 
 ## Beta 0.4.1 (2026-12-09)
