@@ -217,12 +217,13 @@ body.hasdock .app{padding-bottom:110px}
 .garbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin:8px 0}
 .garbar>.meta{flex:1 1 100%;margin:0;font-weight:600;color:var(--ink)}.garbar label{flex:1 1 140px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}.garbar .btn{flex:1 1 120px}
 #garp h3{margin:18px 0 4px;font-size:17px}#garChips{flex-wrap:nowrap;overflow-x:auto;margin:8px -20px;padding:2px 20px;scrollbar-width:none}#garChips::-webkit-scrollbar{display:none}#garChips .chip{flex:none}#garChips .chip span{opacity:.6;font-variant-numeric:tabular-nums}
-.polcar label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}.polcar .row{display:flex;gap:6px}.polcar .row input{flex:1 1 90px;min-width:0;text-transform:uppercase}.polcar select{width:100%;flex:none}.svcard .acts{align-items:center}.svcard .acts .tag{align-self:center}#garPlate{text-transform:uppercase}#garPlate::placeholder{text-transform:none}
+.polcar label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}.polcar .row{display:flex;gap:6px}.polcar .row input{flex:1 1 90px;min-width:0;text-transform:uppercase}.polcar select{width:100%;flex:none}.tune{border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:8px}.tune[open]{padding-bottom:10px}.tune summary{cursor:pointer;font-weight:600;font-size:14px;min-height:30px;display:flex;align-items:center;gap:6px}.tune summary small{margin-left:auto;font-weight:400;color:var(--mute)}.tune label{margin-top:6px}.tune .btn{margin-top:8px;width:100%}
+.svcard .acts{align-items:center}.svcard .acts .tag{align-self:center}#garPlate{text-transform:uppercase}#garPlate::placeholder{text-transform:none}
 #garNo[hidden],#garBoot[hidden],#garMain[hidden],#garOther[hidden]{display:none!important}
 </style><script>try{document.documentElement.dataset.theme=localStorage.getItem('ob-theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script></head><body class="simple" data-view="save">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g6sun" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="245"><stop offset="0" stop-color="#ffb35c"/><stop offset=".45" stop-color="#ff4f9a"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs></svg>
 <header class="side">
-  <div class="brand"><h1>G6SE</h1><span class="badge-b">Beta 0.7.2</span></div>
+  <div class="brand"><h1>G6SE</h1><span class="badge-b">Beta 0.8.0</span></div>
   <nav id="nav" aria-label="Sections">
     <button data-go="save" aria-current="page"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5zM8 3v6h7V3M8 21v-7h8v7"/></svg><span>My save</span><i id="navDot" hidden></i></button>
     <button data-go="outfits"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Outfits</span></button>
@@ -344,8 +345,8 @@ body.hasdock .app{padding-bottom:110px}
       <p class="meta" style="display:block">Names here are the game's internal ones. Shop names such as "Suede Sneakers" exist in the game's text, but nobody has linked them to item hashes yet, and no public image set is keyed by hash. Use Rename on any piece once you have seen it in the game; your names are saved in this browser and included in the export. For photos by shop name, see <a href="https://game8.co/games/GTA-6/archives/637324">Game8's list of all clothes</a>.</p>
     </details>
 </section></div>
-<div class="savewrap v v-garage"><section class="panel" id="garp" aria-label="Police cars"><h2>Police and military</h2>
-  <p class="meta" style="display:block">Add police, emergency and military vehicles to your garages, then change their plate, markings, livery and light bar. Everything runs inside your browser, so your save never leaves your device.</p>
+<div class="savewrap v v-garage"><section class="panel" id="garp" aria-label="Police cars"><h2>Garage</h2>
+  <p class="meta" style="display:block">Add police, emergency and military vehicles, turn your own cars into cop cars, and tune any car in your garage: engine, transmission, turbo and nitrous. Everything runs inside your browser, so your save never leaves your device.</p>
   <p class="note" style="display:block;margin:8px 0">🧪 Experimental in G6SE. Back up your save first and try cars on a spare save. "Tested on PS5" means other players tested it, not G6SE.</p>
   <div id="garNo" class="meta">Open your save on <button class="lnk" data-go="save">My save</button> first.</div>
   <div id="garBoot" hidden><button class="btn" id="garStart">Open the garage</button><p class="meta" style="display:block">The first time, this downloads about 15 MB (a small Python engine). Your browser keeps it after that. It can take a minute on a phone.</p></div>
@@ -362,7 +363,7 @@ body.hasdock .app{padding-bottom:110px}
     </div>
     <h3>My police and military vehicles</h3>
     <div id="garMine" class="svgrid"></div>
-    <details class="more" id="garOther"><summary>Other cars in your garages</summary><div id="garCars" class="svgrid" style="margin-top:10px"></div></details>
+    <details class="more" id="garOther" open><summary>My other cars: tune them or make them cop cars</summary><div id="garCars" class="svgrid" style="margin-top:10px"></div></details>
     <div id="garChanges" style="margin-top:14px"></div>
   </div>
 </section></div>
@@ -401,7 +402,7 @@ body.hasdock .app{padding-bottom:110px}
   <a class="bmc" id="tipGo" href="https://buymeacoffee.com/g6se" target="_blank" rel="noopener">☕ Leave a tip</a>
   <button type="button" class="later" id="tipLater">Maybe later</button>
 </div></div>
-<footer class="v v-save v-mine v-garage v-chars"><p style="margin:0 0 14px;display:flex;flex-wrap:wrap;gap:10px"><a class="bmc" href="https://buymeacoffee.com/g6se" target="_blank" rel="noopener">☕ Support G6SE: buy me a coffee</a> <a class="dsc" href="https://discord.gg/YCwBGYkCqS" target="_blank" rel="noopener">💬 Join the Discord</a></p><b>G6SE</b> Beta 0.7.2 · <b>Free to use</b>, made by AnonP42. A fan-made tool, not affiliated with or endorsed by Rockstar Games, Take-Two or Sony. Grand Theft Auto is a trademark of Take-Two Interactive. Use at your own risk and keep a backup of your save.<br>Licence: G6SE uses data from GPL-3.0 projects, so G6SE is shared under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL-3.0</a>. Its full source is on <a href="https://github.com/synthetixvoicemedia-hub/G6SE">GitHub</a>.<details class="more" id="credits" style="margin-top:10px"><summary>Credits and licences</summary><div style="margin-top:8px">Wardrobe catalogue, ready-made outfits and PS5 test findings from <a href="https://github.com/NotHGM/save-garage">Save Garage</a> (GPL-3.0) by NotHGM and its contributors (outfit research by marczukmichal, outfits shared by slaysohard). Outfit research from <a href="https://github.com/NeonTideVI/neon-tide">Neon Tide</a> (GPL-3.0). "Player can wear" checks from <a href="https://six.mics.dev">GTA VI Explorer</a> by Mic Scripts.
+<footer class="v v-save v-mine v-garage v-chars"><p style="margin:0 0 14px;display:flex;flex-wrap:wrap;gap:10px"><a class="bmc" href="https://buymeacoffee.com/g6se" target="_blank" rel="noopener">☕ Support G6SE: buy me a coffee</a> <a class="dsc" href="https://discord.gg/YCwBGYkCqS" target="_blank" rel="noopener">💬 Join the Discord</a></p><b>G6SE</b> Beta 0.8.0 · <b>Free to use</b>, made by AnonP42. A fan-made tool, not affiliated with or endorsed by Rockstar Games, Take-Two or Sony. Grand Theft Auto is a trademark of Take-Two Interactive. Use at your own risk and keep a backup of your save.<br>Licence: G6SE uses data from GPL-3.0 projects, so G6SE is shared under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL-3.0</a>. Its full source is on <a href="https://github.com/synthetixvoicemedia-hub/G6SE">GitHub</a>.<details class="more" id="credits" style="margin-top:10px"><summary>Credits and licences</summary><div style="margin-top:8px">Wardrobe catalogue, ready-made outfits and PS5 test findings from <a href="https://github.com/NotHGM/save-garage">Save Garage</a> (GPL-3.0) by NotHGM and its contributors (outfit research by marczukmichal, outfits shared by slaysohard). Outfit research from <a href="https://github.com/NeonTideVI/neon-tide">Neon Tide</a> (GPL-3.0). "Player can wear" checks from <a href="https://six.mics.dev">GTA VI Explorer</a> by Mic Scripts.
 Names from the <a href="https://github.com/NotHGM/gta6-hash-database">GTA 6 hash database</a> (MIT). Wardrobe structure notes from <a href="https://github.com/holdmysocks/SixNG">SixNG</a>.
 Extra costume piece names cracked for this tool from public model names.<br>Character looks (Characters screen): data and write method from Save Garage 1.58.0, ported to JavaScript for this tool.<br>Vehicle pictures: GTA Wiki uploaders, by way of Save Garage; each is credited in <a href="art/CREDITS.md" target="_blank" rel="noopener">art/CREDITS.md</a>. They show GTA VI, © Rockstar Games, and are not covered by the GPL.<br>Like the original? <a href="https://savegarage.dev/support" target="_blank" rel="noopener">Support Save Garage</a> (that goes to its developer, not to G6SE).<br>Based on Save Garage by NotHGM (<a href="https://github.com/NotHGM/save-garage">https://github.com/NotHGM/save-garage</a>). The Garage runs Save Garage's engine, unchanged, under its GPL-3.0 licence and the additional terms in its NOTICE file (copied in G6SE's garage folder). G6SE is not Save Garage and is not made, checked or supported by NotHGM. Police car research in Save Garage credits <a href="https://github.com/NeonTideVI/neon-tide">Neon Tide</a>. Python in the browser by <a href="https://pyodide.org">Pyodide</a> (MPL-2.0).</div></details></footer>
 </div>
@@ -955,7 +956,14 @@ sys.path.insert(0, '/home/pyodide/sgengine.zip')
 import garage, featurelib as fl
 G6_OUT = None
 G6_VKEYS = ('guid', 'key', 'label', 'model', 'where', 'property', 'spot', 'spotId', 'record', 'plate', 'plateEdit', 'plateTested', 'plateWhy',
-            'policeLook', 'policeVariant', 'policeVariantLabel', 'policeSpec', 'specEdit', 'specTested', 'sirenEdit', 'sirenWhy', 'siren', 'heldBack', 'modEdit', 'modWhy')
+            'policeLook', 'policeVariant', 'policeVariantLabel', 'policeSpec', 'specEdit', 'specTested', 'sirenEdit', 'sirenWhy', 'siren', 'heldBack', 'modEdit', 'modWhy', 'trackerKind', 'trackerEdit', 'slotModel')
+G6_TUNE = ('engine', 'transmission', 'induction', 'boost')
+G6_ARMED = {0x2189d250: ('Armed APC', 'apc'), 0xd80f4a44: ("Armed Mammoth Patriot ('92)", 'patriot3')}
+def g6_tune(v):
+    if not v.get('modEdit'):
+        return {}
+    sl = (v.get('mods') or {}).get('slots') or {}
+    return {s: {'part': sl[s].get('part'), 'locked': bool(sl[s].get('locked'))} for s in G6_TUNE if s in sl}
 G6_SPECIAL = {0x2ea68690: ('Rhino Tank', 'rhino'), 0xd80f4a44: ("Mammoth Patriot ('92)", 'patriot3')}
 def g6_livery(v):
     sl = ((v.get('mods') or {}).get('slots') or {}).get('livery')
@@ -963,7 +971,7 @@ def g6_livery(v):
 def g6_read(u8, arg):
     r = garage.read(bytes(u8.to_py()))
     out = {k: r.get(k) for k in ('spots', 'maxVehicles', 'problem', 'properties', 'policeLooks', 'sirens', 'numberClashes')}
-    out['vehicles'] = [dict({k: v.get(k) for k in G6_VKEYS}, livery=g6_livery(v)) for v in (r.get('vehicles') or [])]
+    out['vehicles'] = [dict({k: v.get(k) for k in G6_VKEYS}, livery=g6_livery(v), tune=g6_tune(v)) for v in (r.get('vehicles') or [])]
     out['special'] = [{'model': x['model'], 'tested': bool(x.get('tested')), 'label': G6_SPECIAL[int(x['model'], 16)][0], 'modelName': G6_SPECIAL[int(x['model'], 16)][1]}
                       for x in (r.get('special') or []) if int(x['model'], 16) in G6_SPECIAL]
     mods, liv = r.get('mods') or {}, {}
@@ -974,6 +982,19 @@ def g6_read(u8, arg):
                     liv[mh] = {'options': sl.get('options') or [], 'nullable': bool(sl.get('nullable'))}
     want = {h for v in liv.values() for h in v['options']}
     out['liveries'] = {'models': liv, 'names': {h: n for h, n in (mods.get('names') or {}).items() if h in want}}
+    tune = {}
+    for mh, slots in (mods.get('models') or {}).items():
+        t = {sl['slot']: {'options': sl.get('options') or []} for sl in slots if sl.get('slot') in G6_TUNE}
+        if t:
+            tune[mh] = t
+    twant = {h for t in tune.values() for x in t.values() for h in x['options']}
+    out['tune'] = {'models': tune, 'names': {h: n for h, n in (mods.get('names') or {}).items() if h in twant}}
+    cat = r.get('catalogue') or []
+    free = [c for c in cat if c.get('slotCar') and not c.get('owned')]
+    pick = next((c for c in free if c.get('model') == r.get('slotDefault')), free[0] if free else None)
+    out['armed'] = [{'model': c['model'], 'label': G6_ARMED[int(c['model'], 16)][0], 'modelName': G6_ARMED[int(c['model'], 16)][1],
+                     'slot': pick['model'], 'slotLabel': pick.get('label') or pick.get('name') or 'another car'}
+                    for c in cat if int(c['model'], 16) in G6_ARMED and c.get('armed') and c.get('callable')] if pick else []
     return json.dumps(out, default=str)
 def g6_apply(u8, arg):
     global G6_OUT
@@ -1014,8 +1035,9 @@ const propName=id=>{const p=(R.properties||[]).find(x=>x.id===id);return p?p.lab
 const lookTag=L=>L.tested?'<span class="tag ok">✓ Tested on PS5</span>':L.experimental?'<span class="tag x">Experimental</span>':'<span class="tag x">Not tested</span>';
 const GROUPS=[['all','All'],['police','Police'],['sheriff_highway','Sheriff and highway patrol'],['slicktop','Slicktops (unmarked)'],['military','Military'],['fire_ems','Fire and EMS'],['other','Other']];
 const SPNOTE={'2ea68690':'Call it with the phone\'s vehicle app. Too big to drive out of a garage.','d80f4a44':'Call it with the phone\'s vehicle app.'};
-const specials=()=>(R.special||[]).map(x=>({id:'sp:'+x.model,model:x.model,variant:null,label:x.label,modelLabel:'Military',modelName:x.modelName,group:'military',tested:x.tested,experimental:false,special:true,note:SPNOTE[x.model]||''}));
-const isSp=v=>(R.special||[]).some(x=>x.model===v.model);
+const specials=()=>(R.special||[]).map(x=>({id:'sp:'+x.model,model:x.model,variant:null,label:x.label,modelLabel:'Military',modelName:x.modelName,group:'military',tested:x.tested,experimental:false,special:true,note:SPNOTE[x.model]||''}))
+  .concat((R.armed||[]).map(x=>({id:'arm:'+x.model,model:x.model,variant:null,label:x.label,modelLabel:'Military',modelName:x.modelName,group:'military',tested:false,experimental:true,special:true,armed:true,slot:x.slot,note:`Weapon mounts fitted. Call it with the phone's vehicle app, where it is listed as "${x.slotLabel}".`})));
+const isSp=v=>(R.special||[]).some(x=>x.model===v.model)||(R.armed||[]).some(x=>x.model===v.model);
 function looks(){return (R.policeLooks||[]).filter(L=>!L.policeSpec&&L.group!=='police_spec'&&(exp()||!L.experimental)).concat(specials())}
 const where=v=>`${esc(propName(v.property))}${v.spot==null?'':', spot '+((+v.spot||0)+1)}`;
 function fill(){const all=looks(),ls=GROUP==='all'?all:all.filter(L=>L.group===GROUP),keepW=$g('garWhere').value;
@@ -1033,22 +1055,37 @@ function fill(){const all=looks(),ls=GROUP==='all'?all:all.filter(L=>L.group===G
 function info(){const L=looks().find(x=>x.id===PICK),w=$g('garWhere').value;$g('garPick').textContent=L?'Picked: '+L.label:'Pick a car below.';$g('garAdd').disabled=!L||busy||!!R.problem;
   $g('garInfo').innerHTML=!L?'':(w.startsWith('rep:')?'The car in that spot is taken out of the save and the police car goes in its place.':w.startsWith('give:')?'The garage is added to your save for free, then the car is parked in it.':'')}
 const sel=(attr,cur,opts)=>`<select ${attr}>${opts.map(([v,t])=>`<option value="${esc(v)}"${v===(cur||'')?' selected':''}>${esc(t)}</option>`).join('')}</select>`;
+const TS=[['engine','Engine'],['transmission','Transmission'],['induction','Turbo or supercharger'],['boost','Nitrous or boost']],OPENT=new Set();
+const tname=n=>String(n||'').replace(/^(Engine|Transmission) Upgrade /,'').replace(/ Upgrade$/,'');
+const tuneRows=v=>{const T=v.tune||{},C=((R.tune||{}).models||{})[v.model]||{};return v.key?TS.filter(([sl])=>T[sl]&&!T[sl].locked&&C[sl]&&C[sl].options.length).map(([sl,lab])=>({sl,lab,part:T[sl].part,options:C[sl].options})):[]};
+function maxSet(v){const N=(R.tune||{}).names||{},set={},top=(o,re)=>o.map(h=>[h,+((N[h]||'').match(re)||[0,0])[1]]).sort((a,b)=>b[1]-a[1])[0];
+  for(const r of tuneRows(v)){let want=null;
+    if(r.sl==='engine'){const t=top(r.options,/Stage (\d+)/);want=t&&t[1]?t[0]:null}
+    else if(r.sl==='transmission'){const t=top(r.options,/Level (\d+)/);want=t&&t[1]?t[0]:null}
+    else if(r.sl==='induction')want=r.options.includes('03b0dbd7')?'03b0dbd7':null;
+    else if(r.sl==='boost')want=r.options.includes('587b20f4')?'587b20f4':r.options.includes('1b6f6504')?'1b6f6504':null;
+    if(want&&want!==r.part)set[r.sl]=want}
+  return Object.keys(set).length?set:null}
+function tuneOf(v){const rows=tuneRows(v),N=(R.tune||{}).names||{};if(!rows.length)return '';const best=maxSet(v),on=rows.filter(r=>r.part).length;
+  return `<details class="tune" data-gartune="${esc(v.key)}"${OPENT.has(v.key)?' open':''}><summary>Tune <span class="tag x">Experimental</span> <small>${on?on+' of '+rows.length+' upgraded':'standard'}</small></summary>`
+    +rows.map(r=>`<label>${r.lab}${sel(`data-gartset="${esc(v.key)}|${r.sl}"`,r.part||'stock',[['stock','Standard']].concat(r.options.map(h=>[h,tname(N[h])||'Option '+h])))}</label>`).join('')
+    +(best?`<button class="btn" data-garmax="${esc(v.key)}">⚡ Max performance</button>`:'<p class="meta" style="display:block;margin:0">Everything here is at its highest.</p>')
+    +'<p class="meta" style="display:block;margin:0">These are the game\'s own shop parts. A save holds parts, not speed numbers, so this is as fast as the game allows.</p></details>'}
 function mine(){const vs=(R.vehicles||[]).filter(v=>v.where==='garage'),pol=vs.filter(v=>v.policeLook||v.policeVariant||v.policeSpec||isSp(v)),rest=vs.filter(v=>!pol.includes(v));
   const S=R.sirens||{},deps=S.departments||{},dn=a=>(a||[]).map(d=>deps[d]||d).join(', ')||'Markings';
-  $g('garMine').innerHTML=pol.length?pol.map(v=>{const id=v.key||v.spotId||'',kit=(S.kits||{})[v.model]||null,sr=v.siren||{};
-    const kind=isSp(v)?'Military':v.policeVariantLabel||(v.policeSpec&&!v.policeLook?'Unmarked police car':'Police look');
+  const card=v=>{const id=v.key||v.spotId||'',kit=(S.kits||{})[v.model]||null,sr=v.siren||{},isPol=v.policeLook||v.policeVariant||v.policeSpec;
+    const kind=isSp(v)?'Military':v.policeVariantLabel||(v.policeSpec&&!v.policeLook?'Cop car':isPol?'Police look':'');
     const LV=((R.liveries||{}).models||{})[v.model],LN=(R.liveries||{}).names||{},lv=v.livery||{};
     const mliv=isSp(v)&&v.key&&v.modEdit&&lv.has&&LV&&LV.options.length?`<label><span>Livery <span class="tag x">Experimental</span></span>${sel(`data-garmliv="${esc(v.key)}"`,lv.part||'stock',(LV.nullable||!lv.part?[['stock','Standard']]:[]).concat(LV.options.map((h,i)=>[h,LN[h]||'Livery '+(i+1)])))}</label>`:'';
     const plate=v.key&&v.plateEdit?`<label>Plate<span class="row"><input type="text" maxlength="9" value="${esc((v.plate||'').replace(/\s+/g,' ').trim())}" data-garplate="${esc(v.key)}" autocapitalize="characters" autocomplete="off" spellcheck="false"><button class="btn ghost" data-garplatego="${esc(v.key)}">Save plate</button></span></label>`:'';
-    const liv=v.key&&v.sirenEdit&&kit&&(kit.liveries||[]).length?`<label><span>Markings <span class="tag x">Experimental</span></span>${sel(`data-garliv="${esc(v.key)}"`,sr.livery,[['','Keep as it is']].concat(kit.liveries.map(l=>[l.hash,dn(l.departments)])))}</label>`:'';
-    const bar=v.key&&v.sirenEdit&&(S.options||[]).length?`<label><span>Roof light bar <span class="tag x">Experimental</span></span>${sel(`data-garbar="${esc(v.key)}"`,sr.bar||'none',[['none','No light bar']].concat(S.options.map(o=>[o.hash,o.name])))}</label>`:'';
-    const conv=v.specEdit&&v.policeSpec?`<button class="btn ghost" data-garspec="${esc(v.key)}|0">Make it a normal car again</button>`:v.specEdit&&!v.policeSpec?`<button class="btn ghost" data-garspec="${esc(v.key)}|1">Make it a real police car</button>${v.specTested?'':' <span class="tag x">Experimental</span>'}`:'';
+    const liv=isPol&&v.key&&v.sirenEdit&&kit&&(kit.liveries||[]).length?`<label><span>Markings <span class="tag x">Experimental</span></span>${sel(`data-garliv="${esc(v.key)}"`,sr.livery,[['','Keep as it is']].concat(kit.liveries.map(l=>[l.hash,dn(l.departments)])))}</label>`:'';
+    const bar=isPol&&v.key&&v.sirenEdit&&(S.options||[]).length?`<label><span>Roof light bar <span class="tag x">Experimental</span></span>${sel(`data-garbar="${esc(v.key)}"`,sr.bar||'none',[['none','No light bar']].concat(S.options.map(o=>[o.hash,o.name])))}</label>`:'';
+    const conv=v.key&&v.specEdit&&v.policeSpec?`<button class="btn ghost" data-garspec="${esc(v.key)}|0">Make it a normal car again</button>`:v.key&&v.specEdit&&!v.policeSpec?`<button class="btn ghost" data-garspec="${esc(v.key)}|1">🚨 Make it a cop car</button>${v.specTested?'<span class="tag ok">✓ Tested on PS5</span>':'<span class="tag x">Experimental</span>'}`:'';
+    const trk=v.key&&v.trackerKind&&v.trackerEdit?`<button class="btn ghost" data-garuntrack="${esc(v.key)}">Remove tracker</button><span class="tag x">Experimental</span>`:'';
     const rm=id?`<button class="btn red" data-garrm="${esc(id)}">${ARMED===id?'Tap again to remove':'Remove'}</button>`:'';
-    return `<div class="svcard polcar"><div class="hd"><b>${esc(v.label)}</b><span class="badge">${esc(kind)}</span></div><div class="meta" style="margin:0">${where(v)}${v.plate?' · plate '+esc(v.plate):''}</div>${plate}${liv}${mliv}${bar}<div class="acts">${conv}${rm}</div></div>`}).join('')
-    :'<p class="meta" style="display:block">No police or military vehicles in your garages yet. Pick one above and tap Add car.</p>';
-  $g('garOther').hidden=!rest.length;
-  $g('garCars').innerHTML=rest.map(v=>{const conv=v.specEdit&&!v.policeSpec?`<button class="btn ghost" data-garspec="${esc(v.key)}|1">Make it a real police car</button>${v.specTested?'':' <span class="tag x">Experimental</span>'}`:'';
-    return `<div class="svcard"><div class="hd"><b>${esc(v.label)}</b></div><div class="meta" style="margin:0">${where(v)}${v.plate?' · plate '+esc(v.plate):''}</div>${conv?`<div class="acts">${conv}</div>`:''}</div>`}).join('');
+    return `<div class="svcard polcar"><div class="hd"><b>${esc(v.label)}</b>${kind?`<span class="badge">${esc(kind)}</span>`:''}</div><div class="meta" style="margin:0">${where(v)}${v.plate?' · plate '+esc(v.plate):''}${v.slotModel?' · listed as '+esc(v.slotModel)+' in the phone\'s vehicle app':''}</div>${plate}${liv}${mliv}${bar}${tuneOf(v)}<div class="acts">${conv}${trk}${rm}</div></div>`};
+  $g('garMine').innerHTML=pol.length?pol.map(card).join(''):'<p class="meta" style="display:block">No police or military vehicles in your garages yet. Pick one above and tap Add car, or turn one of your cars into a cop car below.</p>';
+  $g('garOther').hidden=!rest.length;$g('garCars').innerHTML=rest.map(card).join('');
   const c=R.numberClashes,cn=c&&+c.count||0;$g('garClash').innerHTML=cn?`<p class="note" style="display:block;margin:8px 0">${cn} added car${cn===1?' shares':'s share'} a record number with another car. The game may deliver the wrong one. <button class="btn ghost" id="garFix">Give each its own number</button> <span class="tag x">Experimental</span></p>`:'';
   const g=SV.gar||[];$g('garChanges').innerHTML=g.length?`<b>Car and character changes, written when you download:</b><ul class="meta" style="display:block;margin:6px 0">${g.map(x=>`<li>${esc(x.long)}</li>`).join('')}</ul><button class="btn red" id="garUndo">Undo car and character changes</button>`:''}
 function render(){const has=!!(SV&&SV.S);$g('garNo').hidden=has;$g('garBoot').hidden=!has||!!R;$g('garMain').hidden=!has||!R;if(!has||!R)return;
@@ -1062,10 +1099,11 @@ function add(){const L=looks().find(x=>x.id===PICK);let w=$g('garWhere').value;i
   const typed=$g('garPlate').value.trim().toUpperCase(),plate=typed||'G6 SE';
   if(w==='auto'){const free=(R.spots||[]).filter(s=>s.free&&(exp()||!s.experimental)),s=free.find(x=>!x.ambient)||free[0];
     if(!s){msg('There is no free garage spot. Under Where, pick a car to replace or a garage to add.',true);return}w='spot:'+s.id}
-  const car=L.special?{model:L.model}:{model:L.model,police:true};if(L.variant)car.variant=L.variant;if(plate)car.plate=plate;
+  const car=L.armed?{model:L.model,slotModel:L.slot,armed:true}:L.special?{model:L.model}:{model:L.model,police:true};if(L.variant)car.variant=L.variant;
+  if(L.armed&&!/^(auto|spot):/.test(w)){msg('An armed vehicle needs a free garage spot. Under Where, pick "First free spot" or a free spot.',true);return}if(plate)car.plate=plate;
   const [kind,id]=[w.slice(0,w.indexOf(':')),w.slice(w.indexOf(':')+1)];
   const spot=(R.spots||[]).find(s=>s.id===id),prop=(R.properties||[]).find(p=>p.id===id);
-  const xp=!!(L.experimental||L.variant||(spot&&spot.experimental)||(prop&&prop.experimental));
+  const xp=!!(L.armed||L.experimental||L.variant||(spot&&spot.experimental)||(prop&&prop.experimental));
   act(()=>{let at;
     if(kind==='rep'){const v=(R.vehicles||[]).find(x=>x.key===id);apply({replace:[{key:id,...car}],experimental:xp});at=`in place of the ${v?v.label:'car'} in ${v?propName(v.property):'your garage'}`}
     else if(kind==='give'){const back=SV.S.b.slice(),gb=SV.gb;apply({properties:{give:[id],ledger:true},experimental:xp});read();
@@ -1075,8 +1113,8 @@ function add(){const L=looks().find(x=>x.id===PICK);let w=$g('garWhere').value;i
     else{apply({add:[{...car,spot:id}],experimental:xp});at=`in ${spot?spot.label+', spot '+(spot.index+1):'your garage'}`}
     SV.gar.push({short:L.label,long:`${L.label} added ${at}${typed?', plate '+typed:''}${L.tested?'':xp?' (experimental)':' (not tested)'}`});$g('garPlate').value=''},`${L.label} added. It's written into the save when you download.`)}
 function spec(key,on){const v=(R.vehicles||[]).find(x=>x.key===key);if(!v)return;
-  act(()=>{const ch=apply({specs:[{key,police:on}],experimental:on&&!v.specTested});if(ch!==false)SV.gar.push({short:`${v.label} → ${on?'police':'normal'}`,long:`${v.label} turned into a ${on?'real police car (siren works; it may not refuel or take mods)':'normal car again'}`});return ch},
-    on?`${v.label} is now a real police car. Written when you download.`:`${v.label} is a normal car again.`)}
+  act(()=>{const ch=apply({specs:[{key,police:on}],experimental:on&&!v.specTested});if(ch!==false)SV.gar.push({short:`${v.label} → ${on?'police':'normal'}`,long:`${v.label} turned into a ${on?'cop car (siren works; it may not refuel or take mods)':'normal car again'}`});return ch},
+    on?`${v.label} is now a cop car. Written when you download.`:`${v.label} is a normal car again.`)}
 const car=id=>(R.vehicles||[]).find(x=>x.key===id||x.spotId===id);
 function plateGo(key){const v=car(key),inp=document.querySelector(`[data-garplate="${key}"]`);if(!v||!inp)return;const to=inp.value.trim().toUpperCase();if(!to){msg('Type a plate first.',true);return}
   act(()=>{const ch=apply({plates:[{key,from:v.plate||'',to}],experimental:!v.plateTested});if(ch!==false)SV.gar.push({short:`${v.label} plate`,long:`${v.label}: plate changed to ${to}`});return ch},`Plate set to ${to}. Written when you download.`)}
@@ -1084,7 +1122,8 @@ function siren(key,part,val,what){const v=car(key);if(!v)return;const s={key};s[
   act(()=>{const ch=apply({sirens:[s],experimental:true});if(ch!==false)SV.gar.push({short:`${v.label} ${what}`,long:`${v.label}: ${what} changed (experimental)`});return ch},`${v.label}: ${what} changed. Written when you download.`)}
 function remove(id){const v=car(id);if(!v)return;if(ARMED!==id){ARMED=id;mine();msg(`Tap Remove again to take the ${v.label} out of the save.`);return}
   act(()=>{const ch=apply({remove:[id],experimental:exp()});if(ch!==false)SV.gar.push({short:`${v.label} removed`,long:`${v.label} removed from ${propName(v.property)}`});return ch},`${v.label} removed. Written when you download.`)}
-document.addEventListener('click',e=>{const t=e.target.closest('#garStart,#garAdd,#garUndo,#garFix,[data-garspec],[data-garplatego],[data-garrm],[data-gargroup],[data-garcard]');if(!t)return;
+document.addEventListener('toggle',e=>{const k=e.target&&e.target.dataset&&e.target.dataset.gartune;if(k){if(e.target.open)OPENT.add(k);else OPENT.delete(k)}},true);
+document.addEventListener('click',e=>{const t=e.target.closest('#garStart,#garAdd,#garUndo,#garFix,[data-garspec],[data-garplatego],[data-garrm],[data-gargroup],[data-garcard],[data-garmax],[data-garuntrack]');if(!t)return;
   if(t.id==='garStart'){(async()=>{$g('garStart').disabled=true;try{await start();read();msg('')}catch(err){msg('The garage engine didn\'t load ('+(err.message||err)+(browser()?' · '+browser():'')+'). Reload the page and tap Open the garage again. If it keeps happening, post a screenshot of this message on Discord.',true)}$g('garStart').disabled=false;render()})();return}
   if(!R)return;
   if(t.id==='garAdd')add();
@@ -1093,11 +1132,14 @@ document.addEventListener('click',e=>{const t=e.target.closest('#garStart,#garAd
   else if(t.dataset.gargroup){GROUP=t.dataset.gargroup;fill()}
   else if(t.dataset.garcard){PICK=t.dataset.garcard;for(const b of $g('garGrid').querySelectorAll('.pcard'))b.setAttribute('aria-pressed',b===t);info()}
   else if(t.dataset.garplatego)plateGo(t.dataset.garplatego);
+  else if(t.dataset.garmax){const v=car(t.dataset.garmax),set=v&&maxSet(v);if(set)act(()=>{const ch=apply({mods:[{key:v.key,set}],experimental:true});if(ch!==false)SV.gar.push({short:`${v.label} max performance`,long:`${v.label}: max performance (${Object.keys(set).join(', ')}; experimental)`});return ch},`${v.label}: max performance fitted. Written when you download.`)}
+  else if(t.dataset.garuntrack){const v=car(t.dataset.garuntrack);if(v)act(()=>{const ch=apply({untrack:[v.key],experimental:true});if(ch!==false)SV.gar.push({short:`${v.label} tracker removed`,long:`${v.label}: tracker removed (experimental)`});return ch},`${v.label}: tracker removed. Written when you download.`)}
   else if(t.dataset.garrm)remove(t.dataset.garrm);
   else{const [k,on]=t.dataset.garspec.split('|');spec(k,on==='1')}});
 document.addEventListener('change',e=>{if(!R)return;const d=e.target.dataset||{};
   if(e.target.id==='garExp')fill();else if(e.target.id==='garWhere')info();
   else if(d.garliv){if(e.target.value)siren(d.garliv,'livery',e.target.value,'markings')}
+  else if(d.gartset){const [k,sl]=d.gartset.split('|'),v=car(k),val=e.target.value,lab=(TS.find(x=>x[0]===sl)||[0,sl])[1];if(v)act(()=>{const set={};set[sl]=val==='stock'?null:val;const ch=apply({mods:[{key:k,set}],experimental:true});if(ch!==false)SV.gar.push({short:`${v.label} ${lab.toLowerCase()}`,long:`${v.label}: ${lab.toLowerCase()} changed (experimental)`});return ch},`${v.label}: ${lab.toLowerCase()} changed. Written when you download.`)}
   else if(d.garmliv){const v=car(d.garmliv),val=e.target.value;if(v)act(()=>{const ch=apply({mods:[{key:d.garmliv,set:{livery:val==='stock'?null:val}}],experimental:true});if(ch!==false)SV.gar.push({short:`${v.label} livery`,long:`${v.label}: livery changed (experimental)`});return ch},`${v.label}: livery changed. Written when you download.`)}
   else if(d.garbar)siren(d.garbar,'bar',e.target.value==='none'?null:e.target.value,'roof light bar')});
 function refresh(){if(py&&SV.S){try{read()}catch(e){R=null}}else R=py?R:null;if(!SV.S)R=null;render()}
@@ -1353,7 +1395,7 @@ function fill(who){const ps=CL.presets(who),q=Q[who].trim().toLowerCase(),hit=p=
   pickText(who)}
 function pickText(who){const p=CL.find(who,PICKED[who]);$c(PICK[who]).textContent=p?'Picked: '+p.name:'Pick a look below.';for(const b of $c(GRID[who]).querySelectorAll('.pcard'))b.setAttribute('aria-pressed',b.dataset.chrcard===who+'|'+PICKED[who])}
 function render(){const has=!!(SV&&SV.S);$c('chrNo').hidden=has;$c('chrMain').hidden=!has||!CL;if(!has){msg('');return}
-  if(!CL){msg('Loading the looks (about 5 MB the first time)…');boot().then(()=>{msg('');render()},e=>msg('The looks didn\'t load ('+(e.message||e)+'). Check your connection and open this screen again.',true));return}
+  if(!CL){msg('Loading the looks (about 8 MB the first time)…');boot().then(()=>{msg('');render()},e=>msg('The looks didn\'t load ('+(e.message||e)+'). Check your connection and open this screen again.',true));return}
   let st;try{st=CL.read(SV.S)}catch(e){msg(ERR.looks_layout,true);$c('chrMain').hidden=true;return}
   const ok=$c('chrOk').checked;
   for(const who of ['lucia','jason']){if(!$c(GRID[who]).children.length)fill(who);const c=st[who],p=c.now&&c.now!=='own'&&c.now!=='mixed'?CL.find(who,c.now):null;
