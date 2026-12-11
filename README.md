@@ -70,7 +70,7 @@ Made by AnonP42. A fan-made tool, not affiliated with or endorsed by Rockstar Ga
 
 ## Garage
 
-The Garage screen runs [Save Garage](https://github.com/NotHGM/save-garage)'s garage engine (`garage.py` and the modules it needs) unchanged, inside the browser with [Pyodide](https://pyodide.org) (Python compiled to WebAssembly). Opening it downloads about 15 MB once. Every change goes through the engine's own `apply()`, which checks its result before returning it; G6SE then re-reads the save and keeps your outfit changes on top, so cars and outfits download together in one save.
+The Garage screen runs [Save Garage](https://github.com/NotHGM/save-garage)'s garage engine (`garage.py` and the modules it needs) unchanged, inside the browser with [Pyodide](https://pyodide.org) (Python compiled to WebAssembly). Opening it downloads about 15 MB once. Every change goes through the engine's own `apply()`, which checks its result before returning it; G6SE then re-reads the save and keeps your outfit changes on top, so cars and outfits download together in one save. The 0.7.0 test build bundles Save Garage 1.58.0 and adds filters, one-tap add, plates, markings, roof light bars and remove.
 
 - **Tested on PS5:** tested by Save Garage's players, not by G6SE.
 - **Not tested / Experimental:** the engine offers them, nobody has confirmed them in game. Experimental ones are hidden until you tick "Show experimental".
