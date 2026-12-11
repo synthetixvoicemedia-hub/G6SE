@@ -13,6 +13,10 @@ links to its file page and names its uploader.
 
 A card for a police car may show the plain model when no picture of the police version exists; the card says so.
 
+## Lucia and Jason
+
+`art/people/lucia-avatar-256.webp` and `art/people/jason-avatar-256.webp`: GTA VI artwork from Rockstar Games' GTA VI website (https://www.rockstargames.com/VI), resized and re-encoded as WebP by Save Garage (`ui/art`). GTA VI artwork (c) Rockstar Games.
+
 ## Vehicles
 
 - 015A (`jet2-320.webp`, jet2): [File:015A-GTAVI-FrontQuarter.png](https://gta.wiki/w/File:015A-GTAVI-FrontQuarter.png), uploaded by Civicferret8403
