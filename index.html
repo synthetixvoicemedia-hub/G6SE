@@ -866,7 +866,8 @@ $('saveDl').onclick=async()=>{const writes=Object.entries(SV.pend).map(([k,p])=>
   const blob=SV.zipE?ZipIO.zip(SV.zipE.map((e,i)=>i===SV.zi?{...e,data:out}:e)):SaveLib.zip(SV.name,out);
   try{if(dl)await dl.save({filename:base+'.zip',data:blob});else{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=base+'.zip';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}if(SV.zipE)SV.zipE[SV.zi]={...SV.zipE[SV.zi],data:out};
     const S=SaveLib.load(out.buffer.slice(out.byteOffset,out.byteOffset+out.byteLength));{const _o=svOthers(S.text);Object.assign(SV,{S,sp:SaveLib.slots(S.text),other:_o,active:_o.active,pend:{},warn:false,gar:[],gb:null});}renderSave();
-    svStatus(SV.zipE?'Saved. It is the same zip as the one you dropped in, with your outfits written into the save. Transfer it back the way you usually do (for example Garlic). Further edits build on this version.':'Saved. Unzip it, then put the save back the way you usually do (for example Garlic transfer). Further edits build on this version.')}
+    svStatus(SV.zipE?'Saved. It is the same zip as the one you dropped in, with your outfits written into the save. Transfer it back the way you usually do (for example Garlic). Further edits build on this version.':'Saved. Unzip it, then put the save back the way you usually do (for example Garlic transfer). Further edits build on this version.');
+    setTimeout(()=>{try{window.G6Tip&&G6Tip.open('done')}catch(e){}},900)}
   catch(err){svStatus(err&&err.code==='declined'?'Download cancelled.':'The download did not go through ('+(err&&err.code||'error')+'). Try again on a computer browser.',true)}};
 
 $('wJ').onclick=()=>setWho('J');$('wL').onclick=()=>setWho('L');
@@ -1440,10 +1441,13 @@ const mo=new MutationObserver(sync);mo.observe($('saveLoaded'),{attributes:true,
 new MutationObserver(()=>$('bar').classList.toggle('none',/^No/.test($('barTxt').textContent))).observe($('barTxt'),{childList:true});$('bar').classList.add('none');
 /* Tip prompt: shown once on every page load, never remembered, closes with the X, Maybe later, Esc or a tap outside. */
 {const ov=$('tipOv');let back=null;const shut=()=>{ov.hidden=true;if(back&&back.focus)try{back.focus()}catch(e){}};
- const open=()=>{back=document.activeElement;ov.hidden=false;try{$('tipGo').focus({preventScroll:true})}catch(e){}};
+ const T0={h:$('tipH').innerHTML,p:$('tipP').innerHTML,go:$('tipGo').textContent,later:$('tipLater').textContent};
+ const DONE={h:'Your save is ready 🎉',p:'Your changes are in the file you just downloaded. Put it back on your PS5 the way you usually do. G6SE did that for <b>free</b>: no paywall, no ads. If it saved you time, a coffee is the one thing that keeps it going.',go:'☕ Say thanks with a coffee',later:'Not this time'};
+ const open=kind=>{const t=kind==='done'?DONE:T0;$('tipH').innerHTML=t.h;$('tipP').innerHTML=t.p;$('tipGo').textContent=t.go;$('tipLater').textContent=t.later;back=document.activeElement;ov.hidden=false;try{$('tipGo').focus({preventScroll:true})}catch(e){}};
+ window.G6Tip={open};
  $('tipX').onclick=shut;$('tipLater').onclick=shut;$('tipGo').addEventListener('click',()=>setTimeout(shut,300));
  ov.addEventListener('click',e=>{if(e.target===ov)shut()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)shut()});
- setTimeout(open,700);}
+ setTimeout(()=>open(),700);}
 const mq=matchMedia('(max-width:900px)'),ft=document.querySelector('.side-ft'),lk=document.querySelector('.links'),place=()=>{(mq.matches?document.querySelector('.app'):document.querySelector('.side')).appendChild(ft);if(mq.matches)$('viewName').after(lk);else ft.appendChild(lk)};place();addEventListener('resize',place);
 })();
 </script>
