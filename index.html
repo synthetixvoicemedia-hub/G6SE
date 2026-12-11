@@ -981,7 +981,7 @@ const PYS=[ROOT+'garage/pyodide/',SITE+'pyodide/','https://cdn.jsdelivr.net/pyod
 const ENG=[ROOT+'garage/'+EZ,SITE+EZ,'https://cdn.jsdelivr.net/gh/synthetixvoicemedia-hub/G6SE@main/garage/'+EZ];
 const browser=()=>((navigator.userAgent||'').match(/(CriOS|FxiOS|EdgiOS|Edg|Chrome|Firefox)\/[\d.]+|Version\/[\d.]+( Mobile\/\w+)? Safari/)||[''])[0];
 async function loadPy(){let last='';for(const b of PYS)for(const bust of ['','?r='+Date.now()]){try{
-    if(!window.loadPyodide)await addScript(b+'pyodide.js'+bust);return await loadPyodide({indexURL:new URL(b,location.href).href})}
+    if(!window.loadPyodide)await addScript(b+'pyodide.js'+bust);return await loadPyodide({indexURL:new URL(b,document.baseURI).href})}
   catch(e){last=e.message||String(e)}}throw new Error('Python: '+last)}
 async function getEngine(){let last='';for(const u of ENG)for(const bust of ['','?r='+Date.now()]){try{
     const r=await fetch(u+bust,{cache:bust?'no-store':'default'});if(!r.ok)throw new Error('HTTP '+r.status+' for '+u.split('/').slice(-2).join('/'));return new Uint8Array(await r.arrayBuffer())}
