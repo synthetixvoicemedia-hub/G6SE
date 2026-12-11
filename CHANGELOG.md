@@ -1,6 +1,6 @@
 # Changelog
 
-## Beta 0.8.0 (test build)
+## Beta 0.8.0 (2026-12-11)
 
 All of this is experimental and not tested on a PS5 by G6SE. It uses the same bundled Save Garage 1.58.0 engine.
 
