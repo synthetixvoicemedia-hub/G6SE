@@ -85,6 +85,10 @@ The Characters screen changes the look stored for Lucia or Jason in the save: th
 - **Matches a working save:** written the same way as a community save that players report working. Not tested by G6SE.
 - **Not tested:** only the look records are written. The game may show it wrongly or put the old look back.
 
+## Pictures
+
+The vehicle pictures in `art/vehicles` show GTA VI, (c) Rockstar Games / Take-Two Interactive. They are not covered by the GPL. They come from GTA Wiki by way of Save Garage; `art/CREDITS.md` links each one to its file page and names its uploader.
+
 Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage)
 
 G6SE is not Save Garage. It is a separate tool that includes Save Garage's engine unchanged; it is not the official Save Garage app and is not made, checked or supported by NotHGM. Save Garage's police car research credits [Neon Tide](https://github.com/NeonTideVI/neon-tide).

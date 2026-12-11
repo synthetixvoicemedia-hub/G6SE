@@ -7,6 +7,9 @@
 - G6SE has not tested any look on a PS5 yet. Every change is checked before it is kept: only the planned records, cache and pointers may differ, and every other part of the save must be byte for byte the same.
 - The looks and the write method come from Save Garage 1.57.0 (GPL-3.0), ported to JavaScript so the screen needs no extra download. Data in `looks.json`.
 - Real people who appear in the game are not offered.
+- My save opens with the drop box first; the backup note and the tested list sit under it.
+- Characters and police cars are picked from cards. Police car cards show a picture of the model (from GTA Wiki by way of Save Garage; each is credited in `art/CREDITS.md`). Character cards have a picture slot waiting for testers' screenshots.
+- Screens use plain `#name` addresses (old `#/name` links still open).
 - Character, car and outfit changes download together in one save. Undo all drops them together.
 
 ## Beta 0.4.1 (2026-12-09)

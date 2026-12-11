@@ -105,8 +105,11 @@ body.simple .adv{display:none!important}body:not(.simple) .simple-only{display:n
 .dropic{width:52px;height:52px;border-radius:14px;background:var(--tint);color:var(--acc);display:grid;place-items:center;flex:none}
 body.dragging #savep{box-shadow:0 0 0 3px var(--acc)}
 .savetop{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:12px}
-#garp h3{font-size:17px;color:var(--ink);margin:20px 0 6px}#garp input[type=checkbox]{width:18px;height:18px;min-height:0;flex:none;margin:0;accent-color:var(--acc)}#garNo[hidden],#garBoot[hidden],#garMain[hidden]{display:none!important}.garform{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:6px 0}.garform label{display:flex;flex-direction:column;gap:4px;font-size:13px;flex:1 1 220px}.garform select{min-height:40px}.svgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+#garp h3{font-size:17px;color:var(--ink);margin:20px 0 6px}#garp input[type=checkbox]{width:18px;height:18px;min-height:0;flex:none;margin:0;accent-color:var(--acc)}#garNo[hidden],#garBoot[hidden],#garMain[hidden],#chrNo[hidden],#chrMain[hidden]{display:none!important}#chrp h3{font-size:17px;color:var(--ink);margin:20px 0 6px}#chrp input[type=checkbox]{width:18px;height:18px;min-height:0;flex:none;margin:0;accent-color:var(--acc)}.garform{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:6px 0}.garform label{display:flex;flex-direction:column;gap:4px;font-size:13px;flex:1 1 220px}.garform select{min-height:40px}.svgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
 .svcard{border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--card)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,150px),1fr));gap:10px;margin:8px 0 12px}.pgrid h4{grid-column:1/-1;margin:8px 0 0;font-size:13px;color:var(--mute);font-weight:600}
+.pcard{display:flex;flex-direction:column;gap:6px;align-items:stretch;text-align:left;border:1px solid var(--line);border-radius:14px;padding:8px;background:var(--card);color:var(--ink);cursor:pointer;font:inherit;min-height:0;height:auto}.pcard[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 3px var(--tint)}.pcard:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pcard img,.pcard .ph{display:block;width:100%;aspect-ratio:16/9;border-radius:9px;object-fit:cover;background:var(--fill)}.pcard .ph{display:grid;place-items:center;font:800 22px var(--disp);color:var(--mute)}.pcard b{font-size:14px;line-height:1.25;font-weight:600}.pcard small{font-size:12px;color:var(--mute);line-height:1.3}.pcard .tag{align-self:flex-start;white-space:normal}
 .svcard.pend{border-color:var(--acc);box-shadow:0 0 0 3px var(--tint)}
 .svcard.empty0{background:none;border-style:dashed}
 .svcard .hd{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
@@ -155,7 +158,7 @@ body[data-view=save] .v:not(.v-save),body[data-view=outfits] .v:not(.v-outfits),
 .who button{min-width:84px}.who button[aria-pressed=true]{background:var(--sun);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35)}
 .hero,.savewrap,main,footer{padding-left:32px;padding-right:32px}.savewrap{padding-top:8px;padding-bottom:8px}
 .hero{order:1;padding-top:4px}.hero img{aspect-ratio:4.2/1;border-radius:20px}body.loaded .hero{display:none}
-.topbar{order:0}.sv-main{order:2}.sv-safe{order:1}main,.v-outfits,.v-mine,.v-garage,.v-chars{order:2}footer.v{order:9;margin-top:24px;padding-bottom:40px}
+.topbar{order:0}.sv-main{order:1}.sv-safe{order:2}main,.v-outfits,.v-mine,.v-garage,.v-chars{order:2}footer.v{order:9;margin-top:24px;padding-bottom:40px}
 .panel{border:1px solid var(--line);border-radius:20px}
 #readyp,#savep{padding:24px}
 .safety{border:0;border-left:4px solid #ffb35c;border-radius:14px}
@@ -221,25 +224,13 @@ body.hasdock .app{padding-bottom:110px}
 <div class="app">
 <div class="topbar"><span id="viewName">My save</span><div class="seg who" role="group" aria-label="Character"><button id="wJ" aria-pressed="true">Jason</button><button id="wL" aria-pressed="false">Lucia</button></div></div>
 <div class="hero v v-save"><img src="banner.jpg" alt="G6SE Outfit Saves Editor, created by AnonP42" width="1800" height="600"></div>
-<div class="savewrap v v-save sv-safe"><section class="panel safety" aria-label="Before you start">
-  <b>⚠️ Before you start: back up your save.</b> Upload it to PS Plus cloud storage (or copy it to a PC) before you edit, so you can always go back. Test new outfits in a spare slot first. Use at your own risk.
-  <details><summary>What's tested on PS5</summary><ul>
-  <li>✓ The full trip: this editor, then GarlicSaves (encrypt and resign), then GarlicTransfer. Edited saves load fine.</li>
-  <li>✓ Outfits and pieces tagged "Tested on PS5". Everything else is untested: it may not show, or the game may swap it for default clothes.</li>
-  <li>✓ Slot 1 is the outfit being worn and the hidden slot never shows in game, so both are locked. Each character can show 10 saved outfits.</li>
-  <li>ℹ️ Tags tell you how sure we are: <b>✓ Tested on PS5</b> (seen working in game), <b>In player wardrobe</b> (in the character's own item list, should work), <b>Guess</b> (from a game file name, may not work).</li>
-  <li>⚠️ Game patch 1.003.000 changed how the game handles temporary clothing, and some players report saved outfits vanishing after it. Tests here were done before that patch. Xbox players also report that saved outfits with Ultimate Edition clothes disappear or get stuck in the car trunk since the patch, so keep edition clothes out of saved outfits for now. If outfits don't show, tell us your game version on <a href="https://discord.gg/YCwBGYkCqS" target="_blank" rel="noopener">Discord</a>.</li>
-  <li>🎭 Masks: a PS5 test (6 Dec) found every mask came off when the outfit was worn from Saved Outfits in the wardrobe, while glasses and caps stayed on. Add the outfit to a car trunk and wear it from there to keep masks, air tanks and bandanas.</li>
-  <li>🚓 Garage (new, experimental): police cars are added by Save Garage's own engine. Cars tagged "Tested on PS5" were tested by Save Garage's players, not by G6SE. Back up first and try them on a spare save.</li>
-  <li>✗ Pieces that belong only to NPCs are dropped by the game, so they are not listed. Pieces known only from game file names are hidden unless you switch to Advanced and pick "game files".</li>
-  </ul></details></section></div>
 <div class="savewrap v v-save sv-main"><section class="panel" id="savep" aria-label="Your save"><div id="saveStatus" role="status" class="meta"></div>
   <div id="drop" class="drop" tabindex="0" role="button" aria-label="Choose your decrypted save file">
     <div class="dropic" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></div>
     <div><b>Drop your decrypted save here</b><span>The .zip from GarlicSaves, or the save file inside it. Tap to choose. It's read in your browser and never uploaded.</span></div>
     <input id="savefile" type="file" hidden>
   </div>
-  <ol class="howto" id="howto"><li><b>Decrypt</b> your GTA VI save with GarlicSaves</li><li><b>Drop</b> the .zip it gives you above</li><li><b>Edit</b> any outfit slot</li><li><b>Download</b> the updated .zip</li><li><b>Encrypt, resign and transfer</b> it back with GarlicSaves</li></ol>
+  <ol class="howto" id="howto"><li><b>Decrypt</b> your GTA VI save with GarlicSaves</li><li><b>Drop</b> the .zip it gives you above</li><li><b>Edit</b> outfits, characters or police cars</li><li><b>Download</b> the updated .zip</li><li><b>Encrypt, resign and transfer</b> it back with GarlicSaves</li></ol>
   <div id="saveLoaded" hidden>
     <div class="savetop"><div><h2 style="margin:0" id="svHead">Your save</h2><div class="meta" id="saveInfo"></div></div>
       <div class="row" style="margin:0"><div class="seg who" role="group" aria-label="Character"><button data-svwho="J" id="svJ">Jason</button><button data-svwho="L" id="svL">Lucia</button></div>
@@ -348,31 +339,43 @@ body.hasdock .app{padding-bottom:110px}
     <div id="garSum" class="meta" style="display:block"></div>
     <h3>Add a police car</h3>
     <label class="meta" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="garExp"> Show experimental cars and spots (not tested on a PS5)</label>
-    <div class="garform"><label>Car<select id="garLook"></select></label><label>Where<select id="garWhere"></select></label><button class="btn" id="garAdd">Add car</button></div>
+    <div class="pgrid" id="garGrid" role="group" aria-label="Police cars"></div><p class="meta" style="display:block;margin:0 0 6px">Pictures: GTA Wiki, by way of Save Garage. <a href="art/CREDITS.md" target="_blank" rel="noopener">Picture credits</a>. GTA VI © Rockstar Games.</p><div class="garform"><label>Car<select id="garLook"></select></label><label>Where<select id="garWhere"></select></label><button class="btn" id="garAdd">Add car</button></div>
     <div id="garInfo" class="meta" style="display:block"></div>
     <h3>Your garage</h3>
     <div id="garCars" class="svgrid"></div>
     <div id="garChanges" style="margin-top:14px"></div>
   </div>
 </section></div>
+<div class="savewrap v v-save sv-safe"><section class="panel safety" aria-label="Before you start">
+  <b>⚠️ Back up your save first.</b> Keep a copy on PS Plus cloud storage or a PC so you can always go back. Use at your own risk.
+  <details><summary>What's tested on PS5, and known issues</summary><ul>
+  <li>✓ The full trip: this editor, then GarlicSaves (encrypt and resign), then GarlicTransfer. Edited saves load fine.</li>
+  <li>✓ Outfits and pieces tagged "Tested on PS5". Everything else is untested: it may not show, or the game may swap it for default clothes.</li>
+  <li>✓ Slot 1 is the outfit being worn and the hidden slot never shows in game, so both are locked. Each character can show 10 saved outfits.</li>
+  <li>ℹ️ Tags tell you how sure we are: <b>✓ Tested on PS5</b> (seen working in game), <b>In player wardrobe</b> (in the character's own item list, should work), <b>Guess</b> (from a game file name, may not work).</li>
+  <li>⚠️ Game patch 1.003.000 changed how the game handles temporary clothing, and some players report saved outfits vanishing after it. Tests here were done before that patch. Xbox players also report that saved outfits with Ultimate Edition clothes disappear or get stuck in the car trunk since the patch, so keep edition clothes out of saved outfits for now. If outfits don't show, tell us your game version on <a href="https://discord.gg/YCwBGYkCqS" target="_blank" rel="noopener">Discord</a>.</li>
+  <li>🎭 Masks: a PS5 test (6 Dec) found every mask came off when the outfit was worn from Saved Outfits in the wardrobe, while glasses and caps stayed on. Add the outfit to a car trunk and wear it from there to keep masks, air tanks and bandanas.</li>
+  <li>🚓 Garage (new, experimental): police cars are added by Save Garage's own engine. Cars tagged "Tested on PS5" were tested by Save Garage's players, not by G6SE. Back up first and try them on a spare save.</li>
+  <li>✗ Pieces that belong only to NPCs are dropped by the game, so they are not listed. Pieces known only from game file names are hidden unless you switch to Advanced and pick "game files".</li>
+  </ul></details></section></div>
 <div class="savewrap v v-chars"><section class="panel" id="chrp" aria-label="Characters"><h2>Play as another character</h2>
   <p class="meta" style="display:block">Give Lucia or Jason the face, hair and body of another character from the story. The character itself is never swapped: only the look stored in your save changes, so missions and progress stay as they are. The looks and the method come from <a href="https://github.com/NotHGM/save-garage" target="_blank" rel="noopener">Save Garage</a> 1.57.0. Your save never leaves your device.</p>
   <p class="note" style="display:block;margin:8px 0">🧪 Experimental. G6SE has not tested any of these on a PS5 yet. "Matches a working save" means the look is written the same way as a community save that players report working. "Not tested" looks may show wrongly, or the game may put the old look back. Keep a copy of your original save: that copy is the sure way back.</p>
   <div id="chrNo" class="meta">Open your save on <button class="lnk" data-go="save">My save</button> first.</div>
   <div id="chrMsg" role="status" class="meta" style="display:block"></div>
   <div id="chrMain" hidden>
-    <label class="meta" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="chrOk"> I have a backup of this save and want to try experimental looks</label>
+    <label style="display:flex;flex-direction:row;gap:10px;align-items:center;margin:8px 0;font-size:14px;color:var(--mute)"><input type="checkbox" id="chrOk"> I have a backup of this save and want to try experimental looks</label>
     <h3>Lucia</h3><div id="chrNowL" class="meta" style="display:block"></div>
-    <div class="garform"><label>Look<select id="chrSelL"></select></label><button class="btn" id="chrGoL" data-chr="lucia" disabled>Apply to Lucia</button></div>
+    <div class="pgrid" id="chrGridL" role="group" aria-label="Looks for Lucia"></div><select id="chrSelL" hidden aria-hidden="true"></select><div class="garform"><span class="meta" id="chrPickL" style="flex:1 1 200px"></span><button class="btn" id="chrGoL" data-chr="lucia" disabled>Apply to Lucia</button></div>
     <h3>Jason</h3><div id="chrNowJ" class="meta" style="display:block"></div>
-    <div class="garform"><label>Look<select id="chrSelJ"></select></label><button class="btn" id="chrGoJ" data-chr="jason" disabled>Apply to Jason</button></div>
+    <div class="pgrid" id="chrGridJ" role="group" aria-label="Looks for Jason"></div><select id="chrSelJ" hidden aria-hidden="true"></select><div class="garform"><span class="meta" id="chrPickJ" style="flex:1 1 200px"></span><button class="btn" id="chrGoJ" data-chr="jason" disabled>Apply to Jason</button></div>
     <div id="chrChanges" style="margin-top:14px"></div>
   </div>
 </section></div>
 <footer class="v v-save v-mine v-garage v-chars"><p style="margin:0 0 12px"><a class="bmc" href="https://buymeacoffee.com/g6se" target="_blank" rel="noopener">☕ Support G6SE: buy me a coffee</a> <a class="dsc" href="https://discord.gg/YCwBGYkCqS" target="_blank" rel="noopener">💬 Join the Discord</a></p><b>G6SE</b> Beta 0.5.0 · <b>Free to use</b>, made by AnonP42. A fan-made tool, not affiliated with or endorsed by Rockstar Games, Take-Two or Sony. Grand Theft Auto is a trademark of Take-Two Interactive. Use at your own risk and keep a backup of your save.<br>Licence: G6SE uses data from GPL-3.0 projects, so G6SE is shared under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL-3.0</a>. Its full source is on <a href="https://github.com/synthetixvoicemedia-hub/G6SE">GitHub</a>.<br>
 Wardrobe catalogue, ready-made outfits and PS5 test findings from <a href="https://github.com/NotHGM/save-garage">Save Garage</a> (GPL-3.0) by NotHGM and its contributors (outfit research by marczukmichal, outfits shared by slaysohard). Outfit research from <a href="https://github.com/NeonTideVI/neon-tide">Neon Tide</a> (GPL-3.0). "Player can wear" checks from <a href="https://six.mics.dev">GTA VI Explorer</a> by Mic Scripts.
 Names from the <a href="https://github.com/NotHGM/gta6-hash-database">GTA 6 hash database</a> (MIT). Wardrobe structure notes from <a href="https://github.com/holdmysocks/SixNG">SixNG</a>.
-Extra costume piece names cracked for this tool from public model names.<br>Character looks (Characters screen): data and write method from Save Garage 1.57.0, ported to JavaScript for this tool.<br>Based on Save Garage by NotHGM (<a href="https://github.com/NotHGM/save-garage">https://github.com/NotHGM/save-garage</a>). The Garage runs Save Garage's engine, unchanged, under its GPL-3.0 licence and the additional terms in its NOTICE file (copied in G6SE's garage folder). G6SE is not Save Garage and is not made, checked or supported by NotHGM. Police car research in Save Garage credits <a href="https://github.com/NeonTideVI/neon-tide">Neon Tide</a>. Python in the browser by <a href="https://pyodide.org">Pyodide</a> (MPL-2.0).</footer>
+Extra costume piece names cracked for this tool from public model names.<br>Character looks (Characters screen): data and write method from Save Garage 1.57.0, ported to JavaScript for this tool.<br>Vehicle pictures: GTA Wiki uploaders, by way of Save Garage; each is credited in <a href="art/CREDITS.md" target="_blank" rel="noopener">art/CREDITS.md</a>. They show GTA VI, © Rockstar Games, and are not covered by the GPL.<br>Based on Save Garage by NotHGM (<a href="https://github.com/NotHGM/save-garage">https://github.com/NotHGM/save-garage</a>). The Garage runs Save Garage's engine, unchanged, under its GPL-3.0 licence and the additional terms in its NOTICE file (copied in G6SE's garage folder). G6SE is not Save Garage and is not made, checked or supported by NotHGM. Police car research in Save Garage credits <a href="https://github.com/NeonTideVI/neon-tide">Neon Tide</a>. Python in the browser by <a href="https://pyodide.org">Pyodide</a> (MPL-2.0).</footer>
 </div>
 <div class="svdock" id="saveActions"><span id="svCount" class="meta" style="margin:0">No changes yet</span>
       <div class="row" style="margin:0"><button class="btn red" id="saveReset">Undo all</button><button class="btn" id="saveDl">Download updated save</button></div></div>
@@ -744,7 +747,7 @@ function renderSave(){const has=!!SV.S;$('saveLoaded').hidden=!has;$('drop').hid
   $('saveOther').hidden=!oth.length;
   $('saveOther').innerHTML=oth.length?`<summary>Other outfits the game keeps for ${whoName(w)} (${oth.length})</summary><p class="meta" style="display:block">These aren't saved-outfit slots. The game keeps them for things like what the character is wearing, swimwear and diving gear. They're read-only here: tap <b>Open</b> to load one into the fitting room, then put it in a slot above.</p><div class="svgrid">`+oth.map(o=>`<div class="svcard"><div class="hd"><b>${o.cur?'Wearing now':'Game outfit'}</b>${o.cur?'<span class="badge">Current</span>':''}</div>${bodyMap(o.kits)}<ul class="svpieces">${o.kits.map(([id,stt])=>{const it=resolve(id),nm=it.src==='x'?'Unknown piece '+id:label(it);return `<li><div class="nm"><span>${esc(nm)}</span><div class="meta" style="margin:0">${isOwn(it)?'<span class="tag own">Wardrobe</span>':'<span class="tag c">Modded</span>'}${stt!==BASE?`<span class="tag">${esc(stName(stt))}</span>`:''}${SIMPLE?'':`<code>${esc(id)}</code>`}</div></div></li>`}).join('')}</ul><div class="acts"><button class="btn ghost" data-svopen="${w}|${o.key}">Open</button></div></div>`).join('')+'</div>':'';
   const n=Object.keys(SV.pend).length+(SV.gar||[]).length;$('saveActions').classList.toggle('idle',!n);$('saveDl').disabled=!n;$('saveReset').disabled=!n;
-  const ch=Object.entries(SV.pend).map(([k,pp])=>{const [ww,ss]=k.split('|'),r=SV.sp[ww][ss];return `${ww==='jason'?'J':'L'}${slotNum(ww,ss)||'H'}: ${r.kits.length?outName(r.label,null):'empty'} → ${pp.kits.length?outName(pp.label,pp.name):'cleared'}`}).concat((SV.gar||[]).map(g=>'Car: '+g.short));
+  const ch=Object.entries(SV.pend).map(([k,pp])=>{const [ww,ss]=k.split('|'),r=SV.sp[ww][ss];return `${ww==='jason'?'J':'L'}${slotNum(ww,ss)||'H'}: ${r.kits.length?outName(r.label,null):'empty'} → ${pp.kits.length?outName(pp.label,pp.name):'cleared'}`}).concat((SV.gar||[]).map(g=>(g.chr?'Look: ':'Car: ')+g.short));
   $('svCount').textContent=n?`${n} change${n>1?'s':''}: ${ch.slice(0,3).join(' · ')}${n>3?` · +${n-3} more`:''}. Nothing is written until you download.`:'No changes yet. Edit, replace or clear any slot.';$('svCount').title=ch.join('\n');}
 function svOthers(text){const res={jason:[],lucia:[],active:{}};try{const j=JSON.parse(text),pl=j['$0x7a47cb05']['$0x9653b39d']['$0x32fe6867'],own=new Set(SaveLib.SLOTS);
   for(const e of pl){const w=e['$key']==='0x072b3ff4'?'jason':e['$key']==='0xd058819f'?'lucia':null;if(!w)continue;const cur=(e['$0x6a7e136d']||{})['$data'];res.active[w]=cur?String(cur).slice(2):null;
@@ -906,7 +909,9 @@ fetch('catalog.json').then(r=>r.json()).then(d=>{D=d;TESTED=new Set(d.outfits.fi
    keeps any outfit changes on top. Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage) */
 const Garage=(()=>{
 const SITE='https://synthetixvoicemedia-hub.github.io/G6SE/garage/';
-let py=null,boot=null,R=null,busy=false;
+let py=null,boot=null,R=null,busy=false,ART=null;
+fetch('art/vehicles.json').then(r=>r.ok?r.json():null).then(a=>{ART=a;if(R)fill()}).catch(()=>{});
+const artOf=L=>{if(!ART)return null;for(const k of [L.variant,L.model3d,L.modelName,L.model]){if(k&&ART[k])return {f:ART[k][1],exact:k===L.variant||k===L.model3d||/^police/i.test(ART[k][0])}}return null};
 const ERR={experimental_only:'That one is experimental. Tick "Show experimental" first.',no_police_build:'That model has no police build that can be added.',
   vehicle_limit:'This save already has 40 vehicles, the most the phone lists. Replace a car instead.',no_free_spot:'There is no free garage spot. Replace a car, or add a garage.',
   parking_only:'The only free spot is a story parking spot, which is experimental.',spot_taken:'That spot was just taken. Pick another.',bad_spot:'That spot can\'t be used.',
@@ -962,6 +967,8 @@ function fill(){const keepL=$g('garLook').value,keepW=$g('garWhere').value,ls=lo
   const grp=(t,a)=>a.length?`<optgroup label="${t}">${a.map(L=>`<option value="${esc(L.id)}">${esc(L.label)}</option>`).join('')}</optgroup>`:'';
   $g('garLook').innerHTML=grp('Tested on PS5',ls.filter(L=>L.tested))+grp('Not tested yet',ls.filter(L=>!L.tested&&!L.experimental))+grp('Experimental',ls.filter(L=>L.experimental));
   if([...$g('garLook').options].some(o=>o.value===keepL))$g('garLook').value=keepL;
+  const gc=L=>{const a=artOf(L);return `<button type="button" class="pcard" data-garcard="${esc(L.id)}" aria-pressed="${L.id===$g('garLook').value}">${a?`<img src="art/vehicles/${esc(a.f)}" alt="" loading="lazy" width="320" height="180">`:'<span class="ph" aria-hidden="true">🚓</span>'}<b>${esc(L.label)}</b>${a&&!a.exact?'<small>Picture shows the plain model</small>':''}${lookTag(L)}</button>`},gs=(t,a)=>a.length?`<h4>${t}</h4>${a.map(gc).join('')}`:'';
+  $g('garGrid').innerHTML=gs('Tested on PS5',ls.filter(L=>L.tested))+gs('Not tested yet',ls.filter(L=>!L.tested&&!L.experimental))+gs('Experimental',ls.filter(L=>L.experimental));
   const free=(R.spots||[]).filter(s=>s.free&&(exp()||!s.experimental)), cars=(R.vehicles||[]).filter(v=>v.where==='garage'&&v.key);
   const give=(R.properties||[]).filter(p=>!p.owned&&p.kind==='garage'&&!p.sold&&(exp()||!p.experimental));
   $g('garWhere').innerHTML=(free.length?`<optgroup label="Free spots">${free.map(s=>`<option value="spot:${esc(s.id)}">${esc(s.label)}, spot ${s.index+1}${s.ambient?' (story parking)':''}</option>`).join('')}</optgroup>`:'')
@@ -1006,7 +1013,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('#garStart,#garAd
   else if(t.id==='garAdd')add();
   else if(t.id==='garUndo'){if(SV.gb){SV.S=SaveLib.load(SV.gb);SV.sp=SaveLib.slots(SV.S.text)}SV.gar=[];SV.gb=null;read();render();renderSave();if(window.G6Chars)G6Chars.render();msg('Car and character changes undone. Your outfit changes are kept.')}
   else{const [k,on]=t.dataset.garspec.split('|');spec(k,on==='1')}});
-document.addEventListener('change',e=>{if(!R)return;if(e.target.id==='garExp')fill();else if(e.target.id==='garLook'||e.target.id==='garWhere')info()});
+document.addEventListener('change',e=>{if(!R)return;if(e.target.id==='garExp')fill();else if(e.target.id==='garLook'||e.target.id==='garWhere'){info();for(const b of $g('garGrid').querySelectorAll('.pcard'))b.setAttribute('aria-pressed',b.dataset.garcard===$g('garLook').value)}});
+document.addEventListener('click',e=>{const c=e.target.closest('[data-garcard]');if(c&&R){$g('garLook').value=c.dataset.garcard;info();for(const b of $g('garGrid').querySelectorAll('.pcard'))b.setAttribute('aria-pressed',b===c)}});
 function refresh(){if(py&&SV.S){try{read()}catch(e){R=null}}else R=py?R:null;if(!SV.S)R=null;render()}
 return {render,refresh};})();
 window.G6Garage=Garage;
@@ -1185,10 +1193,14 @@ const Chars=(()=>{let CL=null,loading=null,busy=false;
 const $c=id=>document.getElementById(id),msg=(t,bad)=>{const e=$c('chrMsg');e.textContent=t||'';e.style.color=bad?'var(--bad)':''};
 const ERR={no_look:'This save does not store a face for that character yet (it is from very early in the story). Play a little further, save, and try again.',
   looks_layout:'This save\'s look data isn\'t shaped the way G6SE expects, so nothing was changed.',verify_failed:'G6SE\'s own check after the change failed, so nothing was changed.',not_offered:'That look isn\'t offered.'};
+const GRID={lucia:'chrGridL',jason:'chrGridJ'},PICK={lucia:'chrPickL',jason:'chrPickJ'},initials=n=>n.replace(/\(.*?\)/g,'').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
 const NAME={lucia:'Lucia',jason:'Jason'},SEL={lucia:'chrSelL',jason:'chrSelJ'},NOW={lucia:'chrNowL',jason:'chrNowJ'},GO={lucia:'chrGoL',jason:'chrGoJ'};
 function boot(){if(CL)return Promise.resolve(CL);if(!loading)loading=fetch('looks.json').then(r=>{if(!r.ok)throw new Error('the looks list did not download');return r.json()}).then(L=>{CL=makeCharLooks(L,SaveLib);return CL}).catch(e=>{loading=null;throw e});return loading}
 function fill(who){const sel=$c(SEL[who]),keep=sel.value,ps=CL.presets(who),opt=p=>`<option value="${esc(p.id)}">${esc(p.name)}${p.about?' ('+esc(p.about)+')':''}</option>`,grp=(t,a)=>a.length?`<optgroup label="${t}">${a.map(opt).join('')}</optgroup>`:'';
-  sel.innerHTML=grp('Matches a working save',ps.filter(p=>p.confirmed))+grp('Not tested yet',ps.filter(p=>!p.confirmed&&p.id!=='own'))+grp('Put back',ps.filter(p=>p.id==='own'));if(keep)sel.value=keep}
+  sel.innerHTML=grp('Matches a working save',ps.filter(p=>p.confirmed))+grp('Not tested yet',ps.filter(p=>!p.confirmed&&p.id!=='own'))+grp('Put back',ps.filter(p=>p.id==='own'));if(keep)sel.value=keep;
+  const card=p=>`<button type="button" class="pcard" data-chrcard="${who}|${esc(p.id)}" aria-pressed="${p.id===sel.value}"><span class="ph" aria-hidden="true">${esc(initials(p.name))}</span><b>${esc(p.name)}</b>${p.about?`<small>${esc(p.about)}</small>`:''}<span class="tag ${p.confirmed?'ok':'x'}">${p.id==='own'?'Default look':p.confirmed?'Matches a working save':'Not tested'}</span></button>`,sec=(t,a)=>a.length?`<h4>${t}</h4>${a.map(card).join('')}`:'';
+  $c(GRID[who]).innerHTML=sec('Matches a working save',ps.filter(p=>p.confirmed))+sec('Not tested yet',ps.filter(p=>!p.confirmed&&p.id!=='own'))+sec('Put back',ps.filter(p=>p.id==='own'));pickText(who)}
+function pickText(who){const p=CL.find(who,$c(SEL[who]).value);$c(PICK[who]).textContent=p?'Picked: '+p.name:'Pick a look above.';for(const b of $c(GRID[who]).querySelectorAll('.pcard'))b.setAttribute('aria-pressed',b.dataset.chrcard===who+'|'+$c(SEL[who]).value)}
 function render(){const has=!!(SV&&SV.S);$c('chrNo').hidden=has;$c('chrMain').hidden=!has||!CL;if(!has){msg('');return}
   if(!CL){msg('Loading the looks list…');boot().then(()=>{msg('');render()},e=>msg('The looks list didn\'t load ('+(e.message||e)+'). Check your connection and open this screen again.',true));return}
   let st;try{st=CL.read(SV.S)}catch(e){msg(ERR.looks_layout,true);$c('chrMain').hidden=true;return}
@@ -1204,7 +1216,7 @@ function apply(who){if(busy||!CL||!SV.S)return;const id=$c(SEL[who]).value,p=CL.
         (SV.gar=SV.gar||[]).push({chr:true,short:`${NAME[who]} → ${p.name}`,long:`${NAME[who]}: ${p.name}${id==='own'?'':' look'} (${p.confirmed?'matches a working save, not tested by G6SE':'not tested'})`});
         if(window.G6Garage)G6Garage.refresh();renderSave();msg(`${p.name}${id==='own'?'':' look'} set for ${NAME[who]}. It's written into the save when you download on My save.`)}}
     catch(e){msg(ERR[e.code]||('Something went wrong ('+(e.message||e)+'). Nothing was changed.'),true)}busy=false;render()},40)}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-chr]');if(t)apply(t.dataset.chr)});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-chr]');if(t){apply(t.dataset.chr);return}const c=e.target.closest('[data-chrcard]');if(c&&CL){const [who,id]=c.dataset.chrcard.split('|');$c(SEL[who]).value=id;pickText(who)}});
 document.addEventListener('change',e=>{if(e.target.id==='chrOk')render()});
 return {render};})();
 window.G6Chars=Chars;
@@ -1216,10 +1228,12 @@ window.G6Chars=Chars;
 (()=>{const $=id=>document.getElementById(id),V={save:'My save',outfits:'Outfits',build:'Builder',mine:'Collection',garage:'Garage',chars:'Characters'};
 const go=(v,push)=>{if(!V[v])v='save';const ch=document.body.dataset.view!==v;document.body.dataset.view=v;$('viewName').textContent=V[v];if(v==='garage'&&window.G6Garage)G6Garage.render();if(v==='chars'&&window.G6Chars)G6Chars.render();
   for(const b of $('nav').children)b.dataset.go===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
-  if(ch)scrollTo(0,0);if(push&&ch)try{history.pushState(null,'','#/'+v)}catch(e){}};
-const fromHash=()=>go(location.hash.slice(2));
+  if(ch)scrollTo(0,0);if(push&&ch){navAt=Date.now();try{location.hash=v}catch(e){}}};
+let navAt=0;
+/* Plain #name routes (old #/name links still open). A hash event with no known screen right after a tap is the host page tidying the address, not the Back button: it is ignored. */
+const fromHash=()=>{const v=location.hash.replace(/^#\/?/,'');if(!V[v]&&Date.now()-navAt<1500)return;go(v)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go,true)});
-addEventListener('popstate',fromHash);fromHash();
+addEventListener('popstate',fromHash);addEventListener('hashchange',fromHash);fromHash();
 const nat=Element.prototype.scrollIntoView;
 for(const [id,v] of [['savep','save'],['ticket','build'],['rack','build'],['lib','mine']])$(id).scrollIntoView=function(){go(v,true);if(id!=='savep')nat.call(this,{block:'start'})};
 $('saveDl').addEventListener('click',()=>{go('save',true);scrollTo(0,0)});
