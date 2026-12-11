@@ -219,7 +219,7 @@ body.hasdock .app{padding-bottom:110px}
 #garp h3{margin:18px 0 4px;font-size:17px}#garChips{flex-wrap:nowrap;overflow-x:auto;margin:8px -20px;padding:2px 20px;scrollbar-width:none}#garChips::-webkit-scrollbar{display:none}#garChips .chip{flex:none}#garChips .chip span{opacity:.6;font-variant-numeric:tabular-nums}
 .polcar label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}.polcar .row{display:flex;gap:6px}.polcar .row input{flex:1 1 90px;min-width:0;text-transform:uppercase}.polcar select{width:100%;flex:none}.tune{border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:8px}.tune[open]{padding-bottom:10px}.tune summary{cursor:pointer;font-weight:600;font-size:14px;min-height:30px;display:flex;align-items:center;gap:6px}.tune summary small{margin-left:auto;font-weight:400;color:var(--mute)}.tune label{margin-top:6px}.tune .btn{margin-top:8px;width:100%}
 .svcard .acts{align-items:center}.svcard .acts .tag{align-self:center}#garPlate{text-transform:uppercase}#garPlate::placeholder{text-transform:none}
-#garNo[hidden],#garBoot[hidden],#garMain[hidden],#garOther[hidden]{display:none!important}
+#newhere[hidden],#garNo[hidden],#garBoot[hidden],#garMain[hidden],#garOther[hidden]{display:none!important}
 </style><script>try{document.documentElement.dataset.theme=localStorage.getItem('ob-theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script></head><body class="simple" data-view="save">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g6sun" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="245"><stop offset="0" stop-color="#ffb35c"/><stop offset=".45" stop-color="#ff4f9a"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs></svg>
 <header class="side">
@@ -247,6 +247,15 @@ body.hasdock .app{padding-bottom:110px}
     <input id="savefile" type="file" hidden>
   </div>
   <ol class="howto" id="howto"><li><b>Decrypt</b> your GTA VI save with GarlicSaves</li><li><b>Drop</b> the .zip it gives you above</li><li><b>Edit</b> outfits, characters or police cars</li><li><b>Download</b> the updated .zip</li><li><b>Encrypt, resign and transfer</b> it back with GarlicSaves</li></ol>
+  <details class="more" id="newhere" style="margin-top:10px"><summary>New here? Getting your save, step by step</summary><ol class="meta" style="display:block;margin:10px 0 0;padding-left:20px;line-height:1.55">
+    <li><b>What you need:</b> a PS5 with the game, a free account at <a href="https://garlicsaves.com" target="_blank" rel="noopener">garlicsaves.com</a>, and this page on a phone or computer. No jailbreak.</li>
+    <li><b>Save in the game</b> to a manual slot, then close the game.</li>
+    <li><b>Get the save off your PS5 and decrypted</b> with GarlicSaves. Follow the steps on their site. It gives you a .zip.</li>
+    <li><b>Check the file:</b> a decrypted save is about 2 MB and its folder has a file called <code>chives.dat</code>. If G6SE says "No decrypted save found", the save is still locked, so run it through GarlicSaves again.</li>
+    <li><b>Keep a copy</b> of that original .zip somewhere safe. It is your way back.</li>
+    <li><b>Drop the .zip above</b>, make your changes, and tap Download updated save.</li>
+    <li><b>Send it back:</b> give the new .zip to GarlicSaves to encrypt, resign and transfer to your PS5.</li>
+  </ol><p class="meta" style="display:block;margin:8px 0 0">GarlicSaves is a separate service and not part of G6SE. Stuck on a step? Ask in the <a href="https://discord.gg/YCwBGYkCqS" target="_blank" rel="noopener">Discord</a>.</p></details>
   <div id="saveLoaded" hidden>
     <div class="savetop"><div><h2 style="margin:0" id="svHead">Your save</h2><div class="meta" id="saveInfo"></div></div>
       <div class="row" style="margin:0"><div class="seg who" role="group" aria-label="Character"><button data-svwho="J" id="svJ">Jason</button><button data-svwho="L" id="svL">Lucia</button></div>
@@ -759,7 +768,7 @@ function renderLink(){const el=$('linkbar');if(!el)return;const L=SV.link;
   if(L&&(!SV.S||st.who!==(L.w==='jason'?'J':'L')))SV.link=null;
   if(!SV.link){el.innerHTML='';return}const n=slotNum(L.w,L.s);
   el.innerHTML=`<div class="linkbar"><span>Editing <b>${whoName(L.w)} · slot ${n}</b> from your save</span><span class="row" style="margin:0"><button class="btn" id="linkPut" style="min-height:38px;padding:6px 14px">Put back in slot ${n}</button><button class="btn red" id="linkStop" style="min-height:38px;padding:6px 10px">Stop</button></span></div>`}
-function renderSave(){const has=!!SV.S;$('saveLoaded').hidden=!has;$('drop').hidden=has;$('howto').hidden=has;renderLink();if(!has)return;
+function renderSave(){const has=!!SV.S;$('saveLoaded').hidden=!has;$('drop').hidden=has;$('howto').hidden=has;$('newhere').hidden=has;renderLink();if(!has)return;
   const w=whoKey(); SV.tab=w; const lib=st.lib.filter(o=>o.who===w), fitOk=st.who===(w==='jason'?'J':'L')&&st.kits.length;
   $('svJ').setAttribute('aria-pressed',w==='jason');$('svL').setAttribute('aria-pressed',w==='lucia');$('svHead').textContent=whoName(w)+"'s saved outfits";
   const used=x=>SaveLib.SLOTS.filter(s=>svCur(x,s).kits.length).length;
