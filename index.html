@@ -1192,7 +1192,8 @@ function makeCharLooks(L, SaveLib) {
   }
   return { read, apply, presets: who => L.presets.filter(p => p.who === who), find: (who, id) => PRESETS[who + '|' + id] };
 }
-const Chars=(()=>{let CL=null,loading=null,busy=false;
+const Chars=(()=>{let CL=null,loading=null,busy=false,PICS={};
+fetch('art/people.json').then(r=>r.ok?r.json():{}).then(j=>{PICS=j||{};if(CL&&SV&&SV.S){for(const w of ['lucia','jason'])fill(w)}}).catch(()=>{});
 const $c=id=>document.getElementById(id),msg=(t,bad)=>{const e=$c('chrMsg');e.textContent=t||'';e.style.color=bad?'var(--bad)':''};
 const ERR={no_look:'This save does not store a face for that character yet (it is from very early in the story). Play a little further, save, and try again.',
   looks_layout:'This save\'s look data isn\'t shaped the way G6SE expects, so nothing was changed.',verify_failed:'G6SE\'s own check after the change failed, so nothing was changed.',not_offered:'That look isn\'t offered.'};
@@ -1201,7 +1202,7 @@ const NAME={lucia:'Lucia',jason:'Jason'},SEL={lucia:'chrSelL',jason:'chrSelJ'},N
 function boot(){if(CL)return Promise.resolve(CL);if(!loading)loading=fetch('looks.json').then(r=>{if(!r.ok)throw new Error('the looks list did not download');return r.json()}).then(L=>{CL=makeCharLooks(L,SaveLib);return CL}).catch(e=>{loading=null;throw e});return loading}
 function fill(who){const sel=$c(SEL[who]),keep=sel.value,ps=CL.presets(who),opt=p=>`<option value="${esc(p.id)}">${esc(p.name)}${p.about?' ('+esc(p.about)+')':''}</option>`,grp=(t,a)=>a.length?`<optgroup label="${t}">${a.map(opt).join('')}</optgroup>`:'';
   sel.innerHTML=grp('Matches a working save',ps.filter(p=>p.confirmed))+grp('Not tested yet',ps.filter(p=>!p.confirmed&&p.id!=='own'))+grp('Put back',ps.filter(p=>p.id==='own'));if(keep)sel.value=keep;
-  const card=p=>`<button type="button" class="pcard" data-chrcard="${who}|${esc(p.id)}" aria-pressed="${p.id===sel.value}">${p.id==='own'?`<img src="art/people/${who}-avatar-256.webp" alt="" loading="lazy" width="256" height="256" style="object-position:50% 25%">`:`<span class="ph" aria-hidden="true">${esc(initials(p.name))}</span>`}<b>${esc(p.name)}</b>${p.about?`<small>${esc(p.about)}</small>`:''}<span class="tag ${p.confirmed?'ok':'x'}">${p.id==='own'?'Default look':p.confirmed?'Matches a working save':'Not tested'}</span></button>`,sec=(t,a)=>a.length?`<h4>${t}</h4>${a.map(card).join('')}`:'';
+  const card=p=>`<button type="button" class="pcard" data-chrcard="${who}|${esc(p.id)}" aria-pressed="${p.id===sel.value}">${PICS[who+'|'+p.id]?`<img src="art/people/${esc(PICS[who+'|'+p.id])}" alt="" loading="lazy" width="320" height="180" style="object-position:50% 25%">`:`<span class="ph" aria-hidden="true">${esc(initials(p.name))}</span>`}<b>${esc(p.name)}</b>${p.about?`<small>${esc(p.about)}</small>`:''}<span class="tag ${p.confirmed?'ok':'x'}">${p.id==='own'?'Default look':p.confirmed?'Matches a working save':'Not tested'}</span></button>`,sec=(t,a)=>a.length?`<h4>${t}</h4>${a.map(card).join('')}`:'';
   $c(GRID[who]).innerHTML=sec('Matches a working save',ps.filter(p=>p.confirmed))+sec('Not tested yet',ps.filter(p=>!p.confirmed&&p.id!=='own'))+sec('Put back',ps.filter(p=>p.id==='own'));pickText(who)}
 function pickText(who){const p=CL.find(who,$c(SEL[who]).value);$c(PICK[who]).textContent=p?'Picked: '+p.name:'Pick a look above.';for(const b of $c(GRID[who]).querySelectorAll('.pcard'))b.setAttribute('aria-pressed',b.dataset.chrcard===who+'|'+$c(SEL[who]).value)}
 function render(){const has=!!(SV&&SV.S);$c('chrNo').hidden=has;$c('chrMain').hidden=!has||!CL;if(!has){msg('');return}

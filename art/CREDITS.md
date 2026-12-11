@@ -17,6 +17,12 @@ A card for a police car may show the plain model when no picture of the police v
 
 `art/people/lucia-avatar-256.webp` and `art/people/jason-avatar-256.webp`: GTA VI artwork from Rockstar Games' GTA VI website (https://www.rockstargames.com/VI), resized and re-encoded as WebP by Save Garage (`ui/art`). GTA VI artwork (c) Rockstar Games.
 
+## Character cards
+
+`art/people/mandy.webp`, `vicki.webp`, `valentina.webp`, `andrea.webp` and `andy.webp`: cropped from pictures the
+project owner supplied on 11 December 2026 (in-game captures and GTA VI artwork). Their original sources are still to
+be added here. They show GTA VI, (c) Rockstar Games, and are not covered by the GPL.
+
 ## Vehicles
 
 - 015A (`jet2-320.webp`, jet2): [File:015A-GTAVI-FrontQuarter.png](https://gta.wiki/w/File:015A-GTAVI-FrontQuarter.png), uploaded by Civicferret8403
