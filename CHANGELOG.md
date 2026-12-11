@@ -1,5 +1,17 @@
 # Changelog
 
+## Beta 0.8.0 (2026-12-11)
+
+All of this is experimental and not tested on a PS5 by G6SE. It uses the same bundled Save Garage 1.58.0 engine.
+
+- Tune: every car in your garages that can take mods has a Tune drop-down with Engine (stages), Transmission (levels 1 to 3), Turbo or supercharger, and Nitrous or boost, plus a Max performance button. These are the game's own shop parts: a save holds parts, never a speed number. Save Garage's players confirmed the level 3 transmission on a PS5; the rest is not tested.
+- Cop cars: "Make it a cop car" now sits on each of your own cars (it was hidden under "Other cars"). The siren works; a converted car may not refuel or take mods. One model is PS5-tested by Save Garage's players; the rest say Experimental.
+- Armed military: Armed APC and Armed Mammoth Patriot under the Military filter. They are called with the phone's vehicle app, where they are listed under another car's name (the card says which). Not tested on a PS5.
+- Remove tracker: a button on cars that carry one.
+- 583 street faces for Jason (face and hair only, not tested), next to Lucia's 420.
+- No aircraft: they cannot be refuelled.
+- Looks data is now about 8 MB (loaded when the Characters screen opens).
+
 ## Beta 0.7.2 (2026-12-11)
 
 - Military: the Rhino Tank and the Mammoth Patriot ('92 Patriot) can be added from a new "Military" filter. Save Garage's players confirmed both on a PS5 (they show in the phone's vehicle app and can be called); G6SE has not tested them. The Rhino is too big to drive out of a garage: call it with the app.
