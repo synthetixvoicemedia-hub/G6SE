@@ -1,2 +1,2 @@
-save-garage 1ce831edcaaba47e45a57733a44b97c83ffeb064 1.56.0
+save-garage c363c6d6156289582c9a40691020e466f960ae3e 1.58.0
 pyodide 314.0.8

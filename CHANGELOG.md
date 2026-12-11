@@ -1,5 +1,15 @@
 # Changelog
 
+## Beta 0.7.0 (not released; test build)
+
+- Police cars screen rebuilt. Not tested on a PS5 by G6SE, and the new engine has not been run by G6SE yet: this build is for testing before it goes live.
+- Garage engine updated from Save Garage 1.56.0 to 1.58.0 (119 modules, unchanged, `garage/sgengine158.zip`). Among Save Garage's changes: every added car gets a record number no other car in the save has.
+- Filter buttons: All, Police, Sheriff and highway patrol, Slicktops (unmarked), Fire and EMS, Other. Each card shows "Tested on PS5", "Not tested" or "Experimental" (Save Garage's players' tests, not G6SE's).
+- One tap to add: pick a card and tap Add car. It goes in the first free garage spot. Choosing a spot, replacing a car or adding a garage is optional.
+- A plate can be typed when adding a car.
+- "My police cars": every police car in your garages, with Save plate, Markings (department livery, experimental), Roof light bar (experimental), and Remove (two taps).
+- When cars share a record number (older added cars), a button gives each its own (experimental).
+
 ## Beta 0.6.0 (2026-12-11)
 
 - Characters now writes every look the fuller way Save Garage 1.58.0 does: the look records, the outfit the character wears, a render-cache entry for each drawn piece, and the two outfit pointers. Save Garage's players reported that 0.5.0-style looks written into the look records alone (every "Not tested" look, all of Jason's) did not show in the game. Apply a look again in 0.6.0 to rewrite it this way.
