@@ -1,5 +1,11 @@
 # Changelog
 
+## Beta 0.9.2 (2026-12-11)
+
+Not tested on a PS5 by G6SE. Same bundled Save Garage 1.59.3 engine.
+
+- Characters: three of Save Garage's looks are back in the list: Sexyy Red (for Lucia), and Kodak and Niko Bellic (for Jason). They are written by the same unchanged look engine. Every other look built on a real person's face is still left out.
+
 ## Beta 0.9.0 (2026-12-11)
 
 Not tested on a PS5 by G6SE.
