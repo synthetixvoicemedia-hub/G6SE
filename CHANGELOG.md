@@ -1,5 +1,17 @@
 # Changelog
 
+## Beta 0.9.0 (test build)
+
+Not tested on a PS5 by G6SE.
+
+- Engine updated to Save Garage 1.59.3 (`garage/sgengine159.zip`).
+- Characters now runs Save Garage's own look engine in the browser, unchanged, instead of G6SE's JavaScript copy of it. So looks are written exactly as Save Garage 1.59.3 writes them: Jason's looks keep his own skin and wear the look's brows, a look with hair takes the barber's hairstyle row out as the game does, and Farm Monster Man is written as a working community save holds it. The Characters screen now loads the same engine as the Garage (about 15 MB the first time) and no longer downloads 8 MB of looks data.
+- Body sliders (experimental, from expcodes' fork by way of Save Garage; nobody has tested them on a console): 35 sliders per character for butt, chest, hips, thighs, and the muscle and weight of each body part, with Reset all to default.
+- Nicole (for Lucia) from a community save.
+- Putting a character's own look back now uses the copy of the original kept when the save was opened.
+- Police cars added from now on get their model's trunk, and a car is never put in outside parking by itself (both from Save Garage 1.59.x).
+- Left out: looks built on a real person's likeness. That includes Save Garage's new "Niko Bellic" look, which is made from a real person's face parts; the earlier generated Niko is replaced by it in the engine, so Niko is not listed in this build.
+
 ## Beta 0.8.0 (2026-12-11)
 
 All of this is experimental and not tested on a PS5 by G6SE. It uses the same bundled Save Garage 1.58.0 engine.
