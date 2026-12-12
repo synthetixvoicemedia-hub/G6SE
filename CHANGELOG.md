@@ -1,6 +1,6 @@
 # Changelog
 
-## Beta 0.9.0 (test build)
+## Beta 0.9.0 (2026-12-11)
 
 Not tested on a PS5 by G6SE.
 
