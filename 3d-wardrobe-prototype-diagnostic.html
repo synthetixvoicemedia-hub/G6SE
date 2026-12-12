@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G6SE · 3D Wardrobe Prototype</title>
+<style>
+:root{color-scheme:dark;--bg:#101411;--panel:#19211c;--panel2:#202b24;--line:#35453a;--text:#f2f4ef;--muted:#a9b5aa;--accent:#a8c4a4;--warn:#f0c47a;--bad:#f08f8f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:18px;margin:0}header p{margin:2px 0 0;color:var(--muted);font-size:12px}
+main{max-width:1440px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(300px,.8fr);gap:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
+.stage-head,.catalog-head{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.stage-head strong,.catalog-head strong{margin-right:auto}
+button,select,input{font:inherit;color:inherit;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+button{cursor:pointer}button:hover{border-color:var(--accent)}button:disabled{opacity:.45;cursor:not-allowed}
+button.active{background:#314236;border-color:var(--accent)}
+#stage{height:min(72vh,760px);min-height:420px;position:relative;background:radial-gradient(ellipse at 50% 42%,#334038 0,#1b241e 48%,#111713 100%)}
+#stage canvas{display:block;width:100%;height:100%}
+#status{padding:10px 14px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);min-height:40px}
+#status.error{color:var(--bad)}#status.warn{color:var(--warn)}
+#diagnostics{padding:10px 14px;border-top:1px solid var(--line);font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto}
+.diag-head{display:flex;align-items:center;gap:8px;padding:8px 14px;border-top:1px solid var(--line)}.diag-head strong{margin-right:auto;font-size:12px}.diag-head button{font-size:11px;padding:5px 8px}
+.controls{display:flex;gap:6px;flex-wrap:wrap}
+.catalog-head{align-items:stretch}
+.catalog-head input{flex:1;min-width:130px}
+#items{padding:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:calc(min(72vh,760px) - 110px);overflow:auto}
+.item{display:flex;flex-direction:column;gap:5px;text-align:left;min-height:72px}
+.item small{color:var(--muted);font-size:11px}
+.item .item-name{font-weight:600}
+.item.added{border-color:var(--accent);background:#29372d}
+.empty{grid-column:1/-1;color:var(--muted);padding:20px;text-align:center}
+.note{margin:14px 16px 18px;color:var(--muted);font-size:12px}
+.note strong{color:var(--text)}
+@media(max-width:850px){main{grid-template-columns:1fr}#stage{height:58vh;min-height:360px}#items{max-height:420px}}
+</style>
+
+</head>
+<body>
+<header>
+  <div><h1>G6SE · 3D Wardrobe Prototype</h1><p>Read-only technical preview · does not modify a save</p></div>
+  <div class="controls">
+    <select id="who" aria-label="Character"><option value="lucia">Lucia</option><option value="jason">Jason</option></select>
+    <button id="reset">Reset camera</button>
+    <button id="spin" class="active" aria-pressed="true">Turntable: on</button>
+  </div>
+</header>
+<main>
+  <section class="panel">
+    <div class="stage-head"><strong>Character preview</strong><div class="controls">
+      <button data-camera="full" class="active">Full body</button>
+      <button data-camera="face">Face</button>
+      <button data-camera="upper">Upper body</button>
+      <button data-camera="feet">Feet</button>
+    </div></div>
+    <div id="stage" aria-label="Interactive 3D character preview"></div>
+    <div id="status" role="status">Starting viewer…</div>
+    <div class="diag-head"><strong>Startup diagnostics</strong><button id="copyDiag" type="button">Copy diagnostics</button></div>
+    <pre id="diagnostics" aria-live="polite">Waiting for startup checks…</pre>
+    <p class="note"><strong>Prototype limitations:</strong> this first pass tests base-model loading and garment compatibility. Garment overlap masks, exact stance/pose handling, high-detail tiers and the full Save Garage wardrobe workflow are not implemented here.</p>
+  </section>
+  <section class="panel">
+    <div class="catalog-head">
+      <strong>Clothing catalogue</strong>
+      <select id="category" aria-label="Clothing category"><option value="">All categories</option></select>
+      <input id="search" type="search" placeholder="Search clothing…" aria-label="Search clothing">
+    </div>
+    <div id="items"><div class="empty">Waiting for the asset manifest…</div></div>
+    <div class="status" id="wornStatus"></div>
+  </section>
+</main>
+<script type="module">
+const ASSET_BASE='https://savegarage.dev/assets3d/';
+const $=id=>document.getElementById(id);
+const stage=$('stage'), status=$('status'), itemsEl=$('items'), diagEl=$('diagnostics');
+let THREE, OrbitControls, GLTFLoader, MeshoptDecoder;
+let renderer,scene,camera,controls,loader,manifest,catalog,baseRoot,baseBones=new Map(),activeCharacter='lucia';
+const worn=new Map();
+let spinning=true, frame=0;
+const diag=[];
+function log(msg){const line=`${new Date().toISOString().slice(11,19)}  ${msg}`;diag.push(line);if(diag.length>45)diag.shift();diagEl.textContent=diag.join('\n');}
+function say(msg,kind=''){status.textContent=msg;status.className=kind;log(msg);}
+function errorText(e){return e?.message||String(e)||'Unknown error';}
+async function loadModule(label,url){
+  log(`Loading module: ${label}`);
+  try{const mod=await import(url);log(`OK module: ${label}`);return mod;}
+  catch(e){log(`FAIL module: ${label} — ${errorText(e)}`);throw new Error(`${label} module failed to load from ${url}: ${errorText(e)}`);}
+}
+async function fetchJSON(url,label){
+  log(`Request: ${label} — ${url}`);
+  let r;
+  try{r=await fetch(url,{mode:'cors',credentials:'omit',cache:'no-store'});}
+  catch(e){log(`NETWORK FAIL: ${label} — ${errorText(e)}`);throw new Error(`${label} network request failed: ${errorText(e)} [${url}]`);}
+  log(`${label}: HTTP ${r.status} ${r.statusText||''}; type=${r.headers.get('content-type')||'unknown'}`);
+  if(!r.ok)throw new Error(`${label} request failed: HTTP ${r.status} [${url}]`);
+  try{return await r.json();}catch(e){throw new Error(`${label} returned a response that was not valid JSON: ${errorText(e)}`);}
+}
+async function fetchGLTF(url,label){
+  log(`Model request: ${label} — ${url}`);
+  let r;
+  try{r=await fetch(url,{mode:'cors',credentials:'omit',cache:'default'});}
+  catch(e){log(`MODEL NETWORK FAIL: ${label} — ${errorText(e)}`);throw new Error(`${label} could not be downloaded (network/CORS): ${errorText(e)} [${url}]`);}
+  log(`${label}: HTTP ${r.status}; type=${r.headers.get('content-type')||'unknown'}`);
+  if(!r.ok)throw new Error(`${label} download failed: HTTP ${r.status} [${url}]`);
+  let bytes;
+  try{bytes=await r.arrayBuffer();}catch(e){throw new Error(`${label} download started but body failed: ${errorText(e)}`);}
+  log(`${label}: downloaded ${(bytes.byteLength/1024/1024).toFixed(2)} MB; parsing GLB…`);
+  try{return await loader.parseAsync(bytes,new URL('.',url).href);}
+  catch(e){log(`GLB PARSE FAIL: ${label} — ${errorText(e)}`);throw new Error(`${label} downloaded but GLB parsing/decoding failed: ${errorText(e)}`);}
+}
+function initRenderer(){
+  try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});}
+  catch(e){throw new Error(`WebGL renderer could not start: ${errorText(e)}. Check Safari settings or try another browser.`);}
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(stage.clientWidth,stage.clientHeight,false);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;stage.appendChild(renderer.domElement);
+  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(32,stage.clientWidth/stage.clientHeight,.01,100);camera.position.set(1.5,1.1,3.6);
+  controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.target.set(0,.9,0);controls.minDistance=.65;controls.maxDistance=8;
+  scene.add(new THREE.HemisphereLight(0xffffff,0x4b554d,2));const key=new THREE.DirectionalLight(0xffe7ce,3.2);key.position.set(3,5,4);scene.add(key);const fill=new THREE.DirectionalLight(0xd7e4ff,1.2);fill.position.set(-4,2,-3);scene.add(fill);
+  const floor=new THREE.Mesh(new THREE.CircleGeometry(1.7,64),new THREE.MeshStandardMaterial({color:0x202922,roughness:.92}));floor.rotation.x=-Math.PI/2;floor.position.y=-.015;scene.add(floor);
+  loader=new GLTFLoader();loader.setMeshoptDecoder(MeshoptDecoder);
+  const resize=new ResizeObserver(()=>{if(!renderer)return;const w=stage.clientWidth,h=stage.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);});resize.observe(stage);
+  const animate=()=>{frame=requestAnimationFrame(animate);if(spinning){const offset=camera.position.clone().sub(controls.target);offset.applyAxisAngle(new THREE.Vector3(0,1,0),.0018);camera.position.copy(controls.target).add(offset);}controls.update();renderer.render(scene,camera);};animate();
+  log(`WebGL renderer initialized; canvas=${stage.clientWidth}x${stage.clientHeight}; DPR=${devicePixelRatio||1}`);
+}
+function clearCharacter(){for(const obj of [...worn.values()]){scene.remove(obj);dispose(obj);}worn.clear();if(baseRoot){scene.remove(baseRoot);dispose(baseRoot);baseRoot=null;}baseBones.clear();}
+function dispose(root){root?.traverse(o=>{o.geometry?.dispose?.();for(const m of [].concat(o.material||[])){for(const v of Object.values(m||{}))if(v?.isTexture)v.dispose();m?.dispose?.();}});}
+function mapBones(root){const map=new Map();root.traverse(o=>{if(o.isBone&&!map.has(o.name))map.set(o.name,o);});return map;}
+function bindGarmentToBase(root){root.traverse(o=>{if(!o.isSkinnedMesh||!o.skeleton)return;const old=o.skeleton;const bones=old.bones.map(b=>baseBones.get(b.name)||b);if(bones.some((b,i)=>b!==old.bones[i]))o.bind(new THREE.Skeleton(bones,old.boneInverses),o.bindMatrix);});}
+function frameObject(obj,mode='full'){const box=new THREE.Box3().setFromObject(obj),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());controls.target.copy(center);let y=center.y,dist=Math.max(size.x,size.y,size.z)*1.9;if(mode==='face'){y=box.min.y+size.y*.88;dist*=.28;}if(mode==='upper'){y=box.min.y+size.y*.68;dist*=.65;}if(mode==='feet'){y=box.min.y+size.y*.12;dist*=.38;}controls.target.set(center.x,y,center.z);const direction=new THREE.Vector3(.32,.1,1).normalize();camera.position.copy(controls.target).add(direction.multiplyScalar(Math.max(.5,dist)));camera.near=Math.max(.01,dist/100);camera.far=dist*30;camera.updateProjectionMatrix();controls.update();}
+async function loadCharacter(who){activeCharacter=who;clearCharacter();$('who').value=who;say(`Loading ${who} base model…`);const c=manifest.characters?.[who];if(!c?.base?.file)throw new Error(`No base model is listed for ${who}.`);const modelUrl=new URL(c.base.file,ASSET_BASE).href;const gltf=await fetchGLTF(modelUrl,`${who} base character`);baseRoot=gltf.scene;scene.add(baseRoot);baseBones=mapBones(baseRoot);if(c.hair?.file){try{const h=await fetchGLTF(new URL(c.hair.file,ASSET_BASE).href,`${who} base hair`);bindGarmentToBase(h.scene);scene.add(h.scene);worn.set('__base_hair',h.scene);}catch(e){log(`Hair model skipped: ${errorText(e)}`);}}frameObject(baseRoot,'full');renderCatalog();say(`${who[0].toUpperCase()+who.slice(1)} loaded. Choose a garment to test its model.`);}
+function getGarments(){return(manifest.garments||[]).filter(g=>g.character===activeCharacter&&g.file&&g.item_id);}
+function renderCatalog(){if(!manifest||!catalog)return;const garments=getGarments(),itemById=new Map((catalog.items||[]).map(i=>[String(i.id).toLowerCase(),i]));const enriched=garments.map(g=>({...g,item:itemById.get(String(g.item_id).toLowerCase())||null})).filter(g=>g.item);const cats=[...new Set(enriched.map(g=>g.item.cat).filter(Boolean))].sort();const cat=$('category'),old=cat.value;cat.innerHTML='<option value="">All categories</option>'+cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');if(cats.includes(old))cat.value=old;const q=$('search').value.trim().toLowerCase(),selected=cat.value;const list=enriched.filter(g=>(!selected||g.item.cat===selected)&&(!q||`${g.item.t||''} ${g.item.cn||''} ${g.item.cat||''} ${g.item.ty||''}`.toLowerCase().includes(q)));itemsEl.innerHTML='';if(!list.length){itemsEl.innerHTML='<div class="empty">No matching 3D garments in the current manifest.</div>';return;}const frag=document.createDocumentFragment();for(const g of list){const b=document.createElement('button');b.className='item'+(worn.has(g.slot)?' added':'');b.type='button';const name=g.item.t||g.item.ty||g.item_id;b.innerHTML=`<span class="item-name">${esc(name)}</span><small>${esc(g.item.cn||g.item.cat||g.slot)} · ${esc(g.item_id)}</small><small>${worn.has(g.slot)?'Previewed — click to remove':'Click to preview'}</small>`;b.addEventListener('click',()=>worn.has(g.slot)?removeGarment(g.slot):addGarment(g));frag.appendChild(b);}itemsEl.appendChild(frag);}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function addGarment(g){try{say(`Loading ${g.item?.t||g.item_id}…`);const gltf=await fetchGLTF(new URL(g.file,ASSET_BASE).href,`garment ${g.item_id}`);const root=gltf.scene;bindGarmentToBase(root);if(worn.has(g.slot))removeGarment(g.slot);scene.add(root);worn.set(g.slot,root);renderCatalog();$('wornStatus').textContent=`Previewed ${g.item?.t||g.item_id}. This is a visual-only preview; no save data was changed.`;say(`Loaded ${g.item?.t||g.item_id}.`);}catch(e){say(`Could not load this garment: ${errorText(e)}`,'error');}}
+function removeGarment(slot){const root=worn.get(slot);if(root){scene.remove(root);dispose(root);worn.delete(slot);}renderCatalog();$('wornStatus').textContent=`Removed preview for ${slot}.`;say('Garment preview removed.');}
+async function start(){
+  log(`Page: ${location.href}`);log(`Browser: ${navigator.userAgent}`);log(`Online: ${navigator.onLine}; WebGL available: ${!!(document.createElement('canvas').getContext('webgl2')||document.createElement('canvas').getContext('webgl'))}`);
+  try{
+    say('Loading 3D libraries…');
+    const three=await loadModule('Three.js','https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');THREE=three;
+    const orbit=await loadModule('OrbitControls','https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js');OrbitControls=orbit.OrbitControls;
+    const gltf=await loadModule('GLTFLoader','https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js');GLTFLoader=gltf.GLTFLoader;
+    const mesh=await loadModule('Meshopt decoder','https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/meshopt_decoder.module.js');MeshoptDecoder=mesh.MeshoptDecoder;
+    initRenderer();
+    say('Reading Save Garage 3D manifest…');manifest=await fetchJSON(ASSET_BASE+'manifest.json','Save Garage 3D manifest');
+    catalog=await fetchJSON(new URL('./catalog.json',location.href).href,'G6SE clothing catalogue');
+    if(manifest.format!=='save-garage-web3d/1')throw new Error(`Unexpected manifest format: ${manifest.format||'missing format field'}`);
+    if(!manifest.characters?.lucia?.base?.file)throw new Error('Manifest loaded but Lucia base model entry is missing.');
+    log(`Manifest parsed: ${manifest.garments?.length||0} garment records; catalogue items=${catalog.items?.length||0}`);
+    await loadCharacter('lucia');
+  }catch(e){say(`3D prototype could not start: ${errorText(e)}`,'error');itemsEl.innerHTML='<div class="empty">The viewer is read-only and has not changed your save. See Startup diagnostics for the exact failing step.</div>';log(`STARTUP FAILED: ${errorText(e)}`);console.error(e);}
+}
+$('who').addEventListener('change',e=>loadCharacter(e.target.value).catch(err=>say(err.message,'error')));
+$('search').addEventListener('input',renderCatalog);$('category').addEventListener('change',renderCatalog);$('reset').addEventListener('click',()=>baseRoot&&frameObject(baseRoot,'full'));
+$('spin').addEventListener('click',()=>{spinning=!spinning;$('spin').classList.toggle('active',spinning);$('spin').textContent=`Turntable: ${spinning?'on':'off'}`;$('spin').setAttribute('aria-pressed',String(spinning));});
+document.querySelectorAll('[data-camera]').forEach(b=>b.addEventListener('click',()=>{if(!baseRoot)return;document.querySelectorAll('[data-camera]').forEach(x=>x.classList.toggle('active',x===b));frameObject(baseRoot,b.dataset.camera);}));
+$('copyDiag').addEventListener('click',async()=>{const report=[`URL: ${location.href}`,`User-Agent: ${navigator.userAgent}`,...diag].join('\n');try{await navigator.clipboard.writeText(report);$('copyDiag').textContent='Copied';}catch(e){$('diagnostics').textContent=report+'\n\nClipboard unavailable in this browser. Select and copy this text manually.';}});
+start();
+</script>
+</body></html>
