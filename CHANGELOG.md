@@ -1,5 +1,14 @@
 # Changelog
 
+## Beta 0.9.3 (2026-12-12)
+
+Not tested on a PS5 by G6SE. The bundled Save Garage engine is now 1.60.1 (`garage/sgengine160.zip`, the same modules as before plus the four new ones they need, unchanged). The 1.59.3 engine stays in the repo and is used only if the new one can't be downloaded.
+
+- Characters: from Save Garage 1.60.0 and 1.60.1: with the Kodak look, Jason gets Kodak's chain from the outfit, Lucia's hair no longer comes out with extra hairstyle rows next to a look or story hairstyle, Niko Bellic's look is written the way players report working, and Body sliders keep Jason's beard.
+- Characters: Andrea, Nicole, Dre'Quan and Niko Bellic say "Confirmed by players on PS5", as Save Garage reports.
+- Characters: a look whose skin may not match the character says so, with a "Keep (name)'s own skin" box (experimental).
+- Garage: the same garage engine at 1.60.1, with Save Garage's fixes since 1.59.3.
+
 ## Beta 0.9.2 (2026-12-11)
 
 Not tested on a PS5 by G6SE. Same bundled Save Garage 1.59.3 engine.
